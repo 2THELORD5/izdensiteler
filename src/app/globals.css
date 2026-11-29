@@ -602,45 +602,149 @@ body.is-loading {
 }
 
 .portal-survey-wrap {
-  background: var(--paper);
+  background: transparent;
   padding: 1px 0 3rem;
 }
-.portal-survey-wrap .survey,
-.portal-survey-wrap .section-head,
-.portal-survey-wrap .survey-card {
-  color: #141414;
+
+/* Dark portal — teklif form matches black studio theme */
+.portal-dark .portal-survey-wrap {
+  background: #0a0a0b;
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 0.5rem 0 3.5rem;
 }
-.portal-survey-wrap .survey-card {
-  background: #fff;
-  border-color: var(--line);
+.portal-dark .portal-survey-wrap .survey {
+  color: #ececef;
+  padding: 3.5rem 0 1.5rem;
 }
-.portal-survey-wrap .survey-pane input,
-.portal-survey-wrap .survey-pane select,
-.portal-survey-wrap .survey-pane textarea {
-  background: #fff;
-  border-color: var(--line);
-  color: #141414;
+.portal-dark .portal-survey-wrap .section-head h2 {
+  color: #f4f4f6;
 }
-.portal-survey-wrap .chip {
-  border-color: var(--line);
-  color: #141414;
+.portal-dark .portal-survey-wrap .eyebrow {
+  color: rgba(232,232,234,.55);
+  letter-spacing: 0.16em;
 }
-.portal-survey-wrap .chip.is-on {
-  border-color: #111;
-  background: rgba(17,17,17,.06);
+.portal-dark .portal-survey-wrap .section-sub {
+  color: rgba(232,232,234,.55);
 }
-.portal-survey-wrap .btn-primary {
-  background: #111;
+.portal-dark .portal-survey-wrap .survey-card,
+.portal-dark .portal-survey-wrap .survey-done {
+  background: #121214;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 0;
+  color: #ececef;
+  box-shadow: none;
+}
+.portal-dark .portal-survey-wrap .survey-progress {
+  background: rgba(255,255,255,.08);
+}
+.portal-dark .portal-survey-wrap .survey-progress > div {
+  background: #f2f2f4;
+}
+.portal-dark .portal-survey-wrap .survey-steps button {
+  border-color: rgba(255,255,255,.12);
+  color: rgba(232,232,234,.55);
+  background: transparent;
+  border-radius: 0;
+  min-height: 64px;
+}
+.portal-dark .portal-survey-wrap .survey-steps button span {
+  color: rgba(242,242,244,.45);
+}
+.portal-dark .portal-survey-wrap .survey-steps .is-active {
+  color: #f4f4f6;
+  border-color: rgba(255,255,255,.55);
+  background: rgba(255,255,255,.04);
+}
+.portal-dark .portal-survey-wrap .survey-steps .is-active span {
+  color: #f2f2f4;
+}
+.portal-dark .portal-survey-wrap .survey-steps .is-done {
+  color: rgba(232,232,234,.7);
+  border-color: rgba(255,255,255,.22);
+}
+.portal-dark .portal-survey-wrap .survey-pane label,
+.portal-dark .portal-survey-wrap .survey-pane fieldset {
+  color: rgba(232,232,234,.58);
+}
+.portal-dark .portal-survey-wrap .survey-help {
+  color: rgba(232,232,234,.5);
+}
+.portal-dark .portal-survey-wrap .survey-pane input,
+.portal-dark .portal-survey-wrap .survey-pane select,
+.portal-dark .portal-survey-wrap .survey-pane textarea {
+  background: #0a0a0b;
+  border: 1px solid rgba(255,255,255,.14);
+  color: #f2f2f4;
+  border-radius: 0;
+}
+.portal-dark .portal-survey-wrap .survey-pane input::placeholder,
+.portal-dark .portal-survey-wrap .survey-pane textarea::placeholder {
+  color: rgba(232,232,234,.35);
+}
+.portal-dark .portal-survey-wrap .survey-pane input:focus,
+.portal-dark .portal-survey-wrap .survey-pane select:focus,
+.portal-dark .portal-survey-wrap .survey-pane textarea:focus {
+  border-color: rgba(255,255,255,.45);
+  outline: none;
+}
+.portal-dark .portal-survey-wrap .survey-pane select {
+  color-scheme: dark;
+}
+.portal-dark .portal-survey-wrap .chip {
+  border-color: rgba(255,255,255,.16);
+  color: rgba(232,232,234,.78);
+  background: transparent;
+  border-radius: 999px;
+  min-height: 44px;
+}
+.portal-dark .portal-survey-wrap .chip.is-on {
+  border-color: #f2f2f4;
+  background: #f2f2f4;
+  color: #0a0a0b;
+}
+.portal-dark .portal-survey-wrap .btn-primary {
+  background: #f2f2f4;
+  color: #0a0a0b;
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 0 1.4rem;
+}
+.portal-dark .portal-survey-wrap .btn-primary:hover {
+  background: #ffffff;
+}
+.portal-dark .portal-survey-wrap .btn-ghost {
+  border-color: rgba(255,255,255,.2);
+  color: rgba(232,232,234,.78);
+  border-radius: 999px;
+  min-height: 48px;
+}
+.portal-dark .portal-survey-wrap .btn-ghost:hover {
+  border-color: rgba(255,255,255,.45);
   color: #fff;
 }
-.portal-survey-wrap .btn-ghost {
-  border-color: var(--line);
-  color: #141414;
+.portal-dark .portal-survey-wrap .survey-check {
+  color: rgba(232,232,234,.55);
 }
-.portal-survey-wrap .eyebrow { color: var(--red); }
-.portal-survey-wrap .section-sub,
-.portal-survey-wrap .survey-steps button {
-  color: var(--muted);
+.portal-dark .portal-survey-wrap .survey-check a {
+  color: #f2f2f4;
+}
+.portal-dark .portal-survey-wrap .survey-check input {
+  accent-color: #f2f2f4;
+}
+.portal-dark .portal-survey-wrap .survey-error {
+  color: #ff8a8a;
+}
+@media (max-width: 560px) {
+  .portal-dark .portal-survey-wrap .survey {
+    padding: 2.6rem 0 1rem;
+  }
+  .portal-dark .portal-survey-wrap .survey-card {
+    width: min(100%, calc(100% - 1.5rem));
+    padding: 1.1rem;
+  }
+  .portal-dark .portal-survey-wrap .survey-steps {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .portal-foot {
