@@ -501,14 +501,14 @@ export const SITES: Site[] = [
   {
     slug: "kimi",
     name: "GRIDO1",
-    tagline: "Driver profile — sticky stack + season chapters.",
+    tagline: "Kimi Antonelli — helmet veil, sticky stack, season chapters.",
     category: "Motorsport",
     accent: "#02d2e3",
-    preview: "/previews/kimi.jpg?v=20261130",
+    preview: "/previews/kimi.jpg?v=20261130b",
     externalUrl: "http://127.0.0.1:5275",
     localPath: "/demos/kimi/index.html",
     order: 3,
-    metric: "Sticky stack",
+    metric: "Helmet + stack",
     lane: "film",
   },
 ];
