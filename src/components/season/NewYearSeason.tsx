@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 const END = Date.parse("2026-12-31T23:59:59+03:00") + 1000;
 const START = Date.parse("2026-11-24T00:00:00+03:00");
-const STORAGE_SNOW = "izden-yb-kar";
 const STORAGE_STRIP = "izden-yb-serit";
 
 function campaignOpen(now = Date.now()) {
@@ -14,21 +13,15 @@ function campaignOpen(now = Date.now()) {
 export function NewYearSeason() {
   const [open, setOpen] = useState(false);
   const [stripClosed, setStripClosed] = useState(false);
-  const [snowOn, setSnowOn] = useState(true);
   const [left, setLeft] = useState({ d: 0, h: 0, m: 0, s: 0 });
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lightsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const reduce =
-      typeof matchMedia === "function" &&
-      matchMedia("(prefers-reduced-motion: reduce)").matches;
     try {
       if (sessionStorage.getItem(STORAGE_STRIP) === "kapali") setStripClosed(true);
-      const pref = localStorage.getItem(STORAGE_SNOW);
-      setSnowOn(pref ? pref === "acik" : !reduce);
     } catch {
-      setSnowOn(!reduce);
+      /* ignore */
     }
     if (!campaignOpen()) return;
     document.documentElement.classList.add("yilbasi-acik");
@@ -57,16 +50,27 @@ export function NewYearSeason() {
     if (!open || !lightsRef.current) return;
     const host = lightsRef.current;
     const draw = () => {
-      const gap = innerWidth < 640 ? 46 : 58;
-      const n = Math.ceil(innerWidth / gap) + 1;
+      const w = Math.max(320, innerWidth);
+      const n = Math.min(26, Math.max(11, Math.round(w / 60)));
       const colors = ["s", "k", "s", "y"] as const;
-      host.innerHTML = Array.from({ length: n }, (_, i) => {
+      const bulbs = Array.from({ length: n }, (_, i) => {
+        const t = i / Math.max(1, n - 1);
+        const x = 40 + t * 920;
+        const yCable = 18 + Math.sin(Math.PI * t) * 70;
+        const hang = 14;
         const c = colors[i % 4];
-        const leftPx = i * gap + gap / 2;
         const delay = ((i * 0.73) % 3.1).toFixed(2);
-        const dur = (2.4 + ((i * 0.37) % 1.6)).toFixed(2);
-        return `<i class="${c}" style="left:${leftPx}px;animation-delay:-${delay}s;animation-duration:${dur}s"></i>`;
+        const dur = (2.6 + ((i * 0.31) % 1.4)).toFixed(2);
+        return `<g class="yb-bulb ${c}" style="animation-delay:-${delay}s;animation-duration:${dur}s">
+          <line x1="${x}" y1="${yCable}" x2="${x}" y2="${yCable + hang}" stroke="#6a5a48" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="${x}" cy="${yCable + hang + 10}" rx="8" ry="10" />
+        </g>`;
       }).join("");
+      host.innerHTML = `<svg class="yb-cable-svg" viewBox="0 0 1000 120" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <path d="M24 20 Q 500 110 976 20" fill="none" stroke="#1a1510" stroke-width="6" stroke-linecap="round"/>
+        <path d="M24 20 Q 500 110 976 20" fill="none" stroke="#8a7a66" stroke-width="2.6" stroke-linecap="round"/>
+        ${bulbs}
+      </svg>`;
     };
     draw();
     let t = 0;
@@ -82,22 +86,22 @@ export function NewYearSeason() {
   }, [open]);
 
   useEffect(() => {
-    if (!open || !snowOn) {
-      const c = canvasRef.current;
-      if (c) c.hidden = true;
-      return;
-    }
+    if (!open) return;
+    const reduce =
+      typeof matchMedia === "function" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    canvas.hidden = false;
 
     type Flake = { x: number; y: number; r: number; v: number; f: number; s: number; k: number };
     const layers = [
-      { r: [0.6, 1.1] as const, v: [14, 26] as const, a: 0.32, pay: 0.5 },
-      { r: [1.2, 1.9] as const, v: [26, 44] as const, a: 0.5, pay: 0.33 },
-      { r: [2.0, 3.0] as const, v: [44, 70] as const, a: 0.72, pay: 0.17 },
+      { r: [0.55, 1.0] as const, v: [12, 22] as const, a: 0.32, pay: 0.55 },
+      { r: [1.1, 1.7] as const, v: [22, 36] as const, a: 0.48, pay: 0.3 },
+      { r: [1.8, 2.5] as const, v: [36, 52] as const, a: 0.65, pay: 0.15 },
     ];
     let flakes: Flake[] = [];
     let sprites: HTMLCanvasElement[] = [];
@@ -114,23 +118,23 @@ export function NewYearSeason() {
       const x = s.getContext("2d")!;
       const g = x.createRadialGradient(d / 2, d / 2, 0, d / 2, d / 2, d / 2);
       g.addColorStop(0, "rgba(255,255,255,1)");
-      g.addColorStop(0.45, "rgba(255,255,255,.85)");
+      g.addColorStop(0.45, "rgba(255,255,255,.8)");
       g.addColorStop(1, "rgba(255,255,255,0)");
       x.fillStyle = g;
       x.fillRect(0, 0, d, d);
       return s;
     };
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
       w = innerWidth;
       h = innerHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
-      sprites = layers.map((k) => makeSprite(k.r[1] * 1.6));
+      sprites = layers.map((k) => makeSprite(k.r[1] * 1.5));
       const mobile = w < 640;
-      const n = Math.round(Math.min(mobile ? 50 : 130, (w * h) / (mobile ? 9500 : 12000)));
+      const n = Math.round(Math.min(mobile ? 26 : 64, (w * h) / (mobile ? 17000 : 19000)));
       flakes = [];
       layers.forEach((k, ki) => {
         for (let i = 0; i < Math.round(n * k.pay); i++) {
@@ -141,7 +145,7 @@ export function NewYearSeason() {
             r: rnd(k.r[0], k.r[1]),
             v: rnd(k.v[0], k.v[1]),
             f: Math.random() * 6.28,
-            s: rnd(0.4, 1.1),
+            s: rnd(0.4, 1.0),
           });
         }
       });
@@ -152,12 +156,12 @@ export function NewYearSeason() {
       last = t;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const wind = Math.sin(t / 7000) * 8;
+      const wind = Math.sin(t / 8000) * 6;
       for (const p of flakes) {
         const k = layers[p.k];
         p.f += dt * p.s;
         p.y += p.v * dt;
-        p.x += (Math.sin(p.f) * 10 * (p.k + 1) / 3 + wind) * dt;
+        p.x += (Math.sin(p.f) * 8 * (p.k + 1) / 3 + wind) * dt;
         if (p.y > h + 6) {
           p.y = -6;
           p.x = Math.random() * w;
@@ -165,7 +169,7 @@ export function NewYearSeason() {
         if (p.x > w + 6) p.x = -6;
         else if (p.x < -6) p.x = w + 6;
         const sp = sprites[p.k];
-        const d = p.r * 3.2 * dpr;
+        const d = p.r * 3 * dpr;
         ctx.globalAlpha = k.a;
         ctx.drawImage(sp, p.x * dpr - d / 2, p.y * dpr - d / 2, d, d);
       }
@@ -175,7 +179,7 @@ export function NewYearSeason() {
     let rz = 0;
     const onResize = () => {
       clearTimeout(rz);
-      rz = window.setTimeout(resize, 180);
+      rz = window.setTimeout(resize, 200);
     };
     addEventListener("resize", onResize);
     return () => {
@@ -183,7 +187,7 @@ export function NewYearSeason() {
       clearTimeout(rz);
       removeEventListener("resize", onResize);
     };
-  }, [open, snowOn]);
+  }, [open]);
 
   if (!open) return null;
   const pad = (n: number) => (n < 10 ? `0${n}` : String(n));
@@ -221,29 +225,8 @@ export function NewYearSeason() {
           </div>
         </div>
       ) : null}
-      <div ref={lightsRef} className="yb-isiklar" aria-hidden />
+      <div ref={lightsRef} className="yb-isiklar yb-isiklar--cable" aria-hidden />
       <canvas ref={canvasRef} className="yb-kar" aria-hidden />
-      <button
-        type="button"
-        className="yb-kar-dugme"
-        aria-pressed={snowOn}
-        aria-label={snowOn ? "Kar yağışını kapat" : "Kar yağışını aç"}
-        onClick={() => {
-          const next = !snowOn;
-          setSnowOn(next);
-          try {
-            localStorage.setItem(STORAGE_SNOW, next ? "acik" : "kapali");
-          } catch {
-            /* ignore */
-          }
-        }}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-          <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" />
-          <path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2M3.6 10.2l3.1-.5-1.1-3M20.4 13.8l-3.1.5 1.1 3M3.6 13.8l3.1.5-1.1 3M20.4 10.2l-3.1-.5 1.1-3" />
-        </svg>
-        <span>Kar: {snowOn ? "açık" : "kapalı"}</span>
-      </button>
     </>
   );
 }

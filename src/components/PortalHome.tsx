@@ -6,12 +6,13 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import GlyphPortal from "@/components/ui/glyph-portal";
 import { WebShotButton } from "@/components/ui/web-shot-button";
+import Endless from "@/components/ui/endless";
 import { PORTAL_SITES, siteEmbedSrc, type Site } from "@/lib/sites";
 import { Logo } from "@/components/Logo";
 import { SurveyForm } from "@/components/SurveyForm";
 import { AiAssistant } from "@/components/AiAssistant";
-import { GlyphEarthField } from "@/components/GlyphEarthField";
 import { NewYearSeason } from "@/components/season/NewYearSeason";
+import { SantaHat } from "@/components/season/SantaHat";
 
 const GLYPH_FACE = '"Arial Black", Arial, sans-serif';
 
@@ -68,7 +69,6 @@ function scrollToHashTarget() {
   if (id === "anket") id = "teklif";
   const el = document.getElementById(id);
   if (!el) return;
-  // Glyph portal creates a long sticky scroll — jump past it to the section.
   requestAnimationFrame(() => {
     el.scrollIntoView({ behavior: "auto", block: "start" });
   });
@@ -87,7 +87,6 @@ export function PortalHome() {
   const [bootPct, setBootPct] = useState(8);
 
   useEffect(() => {
-    // Kill orphaned preview chrome from prior incele visits
     document.getElementById("izden-preview-chrome")?.remove();
     document.querySelectorAll(".preview-bar").forEach((el) => el.remove());
     document.documentElement.classList.remove("is-preview", "preview-immersive");
@@ -132,6 +131,7 @@ export function PortalHome() {
     Promise.all([
       document.fonts?.ready?.catch?.(() => undefined) ?? Promise.resolve(),
       loadImg("/brand/logo-mark.svg"),
+      loadImg("/previews/kumrucu.jpg"),
       new Promise<void>((resolve) => {
         if (document.readyState === "complete") resolve();
         else {
@@ -183,7 +183,7 @@ export function PortalHome() {
   }, []);
 
   return (
-    <div className="portal-light">
+    <div className="portal-dark">
       <NewYearSeason />
       {booting ? (
         <div className="portal-loader" data-iz-boot role="status" aria-live="polite" aria-label="Yükleniyor">
@@ -209,18 +209,34 @@ export function PortalHome() {
         annotations={false}
         enterLabel="Örneklere geç"
         style={{
-          "--gp-paper": "#ffffff",
-          "--gp-ink": "#111111",
-          "--gp-field": "#111111",
-          "--gp-foreground": "#141414",
+          "--gp-paper": "#0a0a0b",
+          "--gp-ink": "#8b8b8e",
+          "--gp-field": "#111114",
+          "--gp-foreground": "#e8e8ea",
         }}
-        background={<GlyphEarthField />}
+        background={
+          <div
+            aria-hidden
+            className="gp-field-photo gp-field-void"
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "radial-gradient(ellipse 60% 50% at 50% 45%, #1a1a1e 0%, #0a0a0b 70%)",
+              transform: "scale(var(--gp-field-scale, 1))",
+              transformOrigin: "center center",
+            }}
+          />
+        }
         front={
           <>
             <div className="gp-top">
-              <Logo variant="light" className="gp-brand-logo" priority />
+              <Logo variant="white" className="gp-brand-logo" priority />
               <span className="gp-cat">İzden Creative</span>
             </div>
+            <span className="gp-santa-hat" aria-hidden>
+              <SantaHat />
+            </span>
             <p className="gp-eye gp-fade">Örnek site portföyü</p>
             <p className="gp-support gp-fade">
               Canlı demoları inceleyin, beğendiğinizi işaretleyin, teklif alın.
@@ -229,10 +245,11 @@ export function PortalHome() {
           </>
         }
       >
+        <Endless />
         <div className="portal-after">
           <header className="portal-bar">
             <Link href="/" className="portal-brand" aria-label="İzden Siteler">
-              <Logo variant="light" className="portal-brand-img" />
+              <Logo variant="white" className="portal-brand-img" />
             </Link>
             <nav className="portal-nav-desktop" aria-label="Ana">
               {PORTAL_NAV.map((item) => (
@@ -311,7 +328,7 @@ export function PortalHome() {
             </ol>
             <div className="portal-cta-row">
               <WebShotButton
-                color="#111111"
+                color="#ffffff"
                 size="lg"
                 onClick={() => {
                   document.getElementById("teklif")?.scrollIntoView({ behavior: "smooth" });
@@ -328,7 +345,7 @@ export function PortalHome() {
           </div>
 
           <footer className="portal-foot">
-            <Logo variant="light" className="foot-logo" />
+            <Logo variant="white" className="foot-logo" />
             <div className="portal-foot__links">
               <a href="https://www.izdencreative.com" target="_blank" rel="noreferrer">
                 izdencreative.com
