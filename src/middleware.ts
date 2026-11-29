@@ -22,6 +22,13 @@ const BLOCKED = [
   /^\/debug\//i,
   /^\/telescope/i,
   /^\/_profiler/i,
+  /^\/cgi-bin/i,
+  /^\/\.DS_Store/i,
+  /^\/backup/i,
+  /^\/\.htaccess/i,
+  /^\/\.htpasswd/i,
+  /^\/admin\.php/i,
+  /^\/composer\.(json|lock)$/i,
 ];
 
 const HONEYPOT_SET = new Set<string>(HONEYPOT_PATHS);
@@ -42,7 +49,9 @@ export function middleware(req: NextRequest) {
   if (
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
-    pathname === "/favicon.ico"
+    pathname === "/favicon.ico" ||
+    pathname === "/favicon.svg" ||
+    pathname === "/.well-known/security.txt"
   ) {
     return NextResponse.next();
   }
@@ -53,7 +62,7 @@ export function middleware(req: NextRequest) {
     url.pathname = "/tarpit";
     url.searchParams.set("from", pathname);
     const res = NextResponse.rewrite(url);
-    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, noai, noimageai");
     res.headers.set("Cache-Control", "no-store");
     return res;
   }
@@ -63,7 +72,7 @@ export function middleware(req: NextRequest) {
     const url = req.nextUrl.clone();
     url.pathname = "/tarpit";
     const res = NextResponse.rewrite(url);
-    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, noai, noimageai");
     res.headers.set("Cache-Control", "no-store");
     return res;
   }
@@ -72,12 +81,16 @@ export function middleware(req: NextRequest) {
     const res = NextResponse.next();
     res.headers.set("Cache-Control", "no-store, max-age=0");
     res.headers.set("Pragma", "no-cache");
-    res.headers.set("X-Robots-Tag", "noindex");
+    res.headers.set("X-Robots-Tag", "noindex, noai, noimageai");
     return res;
   }
 
   const res = NextResponse.next();
   res.headers.set("X-Robots-Tag", "noai, noimageai");
+  // Soft anti-hotlink signal for media-heavy paths
+  if (pathname.startsWith("/demos/") || pathname.startsWith("/previews/")) {
+    res.headers.set("X-Content-Type-Options", "nosniff");
+  }
   return res;
 }
 

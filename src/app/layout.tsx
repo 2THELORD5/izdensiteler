@@ -13,6 +13,15 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/favicon.svg" }],
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
+  other: {
+    copyright: "© İzden Creative / izdemo. All rights reserved.",
+    googlebot: "noai, noimageai",
+  },
 };
 
 export const viewport: Viewport = {

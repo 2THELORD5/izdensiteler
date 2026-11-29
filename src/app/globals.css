@@ -1683,3 +1683,16 @@ html.yilbasi-acik:not(:has(.yb-serit)) { --yb-strip: 0px; }
 @media (prefers-reduced-motion: reduce) {
   .yb-isiklar i { animation: none; }
 }
+
+/* Soft content protection — brand / media */
+img,
+video,
+canvas {
+  -webkit-user-drag: none;
+}
+.gp-top,
+.gp-mark,
+[data-brand] {
+  -webkit-user-select: none;
+  user-select: none;
+}

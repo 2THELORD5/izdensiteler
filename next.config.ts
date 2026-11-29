@@ -62,6 +62,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  productionSourceMaps: false,
   // minimatch@11 (security override) breaks eslint's CJS default import during lint;
   // production bundle is unaffected. Lint locally with a patched toolchain when needed.
   eslint: {
