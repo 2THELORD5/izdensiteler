@@ -29,7 +29,9 @@ export type SiteSlug =
   | "solace"
   | "forge"
   | "rivet"
-  | "amber";
+  | "amber"
+  | "balora-glass"
+  | "izden-atelier";
 
 /** film = scroll/scrub led; motion = section animation, short or no scrub */
 export type SiteLane = "film" | "motion";
@@ -463,13 +465,26 @@ export const SITES: Site[] = [
     name: "Balora Glass Desk",
     tagline: "Cinematic hero + glass folder packs — Balora studio lane.",
     category: "Ajans · Motion",
-    accent: "#ff4829",
+    accent: "#e8e8ea",
     preview: "/previews/lumen.jpg?v=20261118",
     externalUrl: "http://127.0.0.1:5260",
     localPath: "/demos/balora-glass/index.html",
     order: 31,
     metric: "Glass folders",
     lane: "motion",
+  },
+  {
+    slug: "izden-atelier",
+    name: "İzden Atelier",
+    tagline: "Sticky film scrub + chapter stages — İzden Creative scroll lane.",
+    category: "Ajans · Film",
+    accent: "#e8e4dc",
+    preview: "/previews/noir.jpg?v=20261118",
+    externalUrl: "http://127.0.0.1:5261",
+    localPath: "/demos/izden-atelier/index.html",
+    order: 0,
+    metric: "Film scrub",
+    lane: "film",
   },
 ];
 
