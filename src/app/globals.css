@@ -1519,8 +1519,13 @@ html.yilbasi-acik .portal-dark .portal-bar {
   margin-top: var(--yb-strip, 0px);
 }
 html.yilbasi-acik .portal-dark .gp-top {
-  top: calc(var(--yb-strip, 0px) + max(12px, env(safe-area-inset-top, 0px) + 8px));
+  /* keep logo above strip; lights hang below logo row */
+  top: calc(var(--yb-strip, 0px) + max(10px, env(safe-area-inset-top, 0px) + 6px));
   z-index: 95;
+}
+html.yilbasi-acik .portal-dark .gp-caption {
+  /* clear hanging lights on mobile */
+  padding-top: 0.35rem;
 }
 .portal-dark .portal-nav-desktop a,
 .portal-dark .portal-link,
@@ -1588,8 +1593,12 @@ html.yilbasi-acik .portal-dark .gp-top {
   }
 }
 
-/* —— Yılbaşı season —— */
-html.yilbasi-acik { --yb-strip: 36px; }
+/* —— Yılbaşı season (Lansman Studio: strip + cable lights + snow) —— */
+html.yilbasi-acik {
+  --yb-strip: 36px;
+  /* hang cable under gp-top / logo row (not through the mark) */
+  --yb-nav: 5.5rem;
+}
 html.yilbasi-acik body { padding-top: var(--yb-strip); }
 html.yilbasi-acik:not(:has(.yb-serit)) { --yb-strip: 0px; }
 .yb-serit {
@@ -1614,7 +1623,63 @@ html.yilbasi-acik:not(:has(.yb-serit)) { --yb-strip: 0px; }
   border: 0; background: transparent; color: rgba(255,240,230,.7);
   font-size: 18px; line-height: 1; cursor: pointer; width: 28px; height: 28px;
 }
-.yb-kar { position: fixed; inset: 0; z-index: 85; pointer-events: none; }
+
+.yb-isiklar {
+  --yb-aralik: 58px;
+  --yb-isik: #ffd98a;
+  position: fixed;
+  left: 0; right: 0;
+  top: calc(var(--yb-strip, 0px) + var(--yb-nav, 3.25rem));
+  height: 24px;
+  z-index: 92;
+  pointer-events: none;
+  overflow: hidden;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 14' preserveAspectRatio='none'%3E%3Cpath d='M0 1Q29 14 58 1' fill='none' stroke='%236a6560' stroke-width='1.2'/%3E%3C/svg%3E")
+    repeat-x 0 0 / var(--yb-aralik, 58px) 14px;
+}
+.yb-isiklar i {
+  position: absolute;
+  top: 6px;
+  width: 6px; height: 9px;
+  margin-left: -3px;
+  border-radius: 50% 50% 46% 46% / 38% 38% 62% 62%;
+  background: var(--yb-isik);
+  box-shadow: rgba(255, 217, 138, 0.55) 0 0 6px 1px;
+  animation: yb-yan 2.8s ease-in-out infinite;
+  will-change: opacity;
+}
+.yb-isiklar i::before {
+  content: "";
+  position: absolute;
+  left: 1px; top: -2px;
+  width: 4px; height: 3px;
+  border-radius: 1px;
+  background: #2b2b2b;
+}
+.yb-isiklar i.k {
+  background: #ff4560;
+  box-shadow: rgba(255, 69, 96, 0.5) 0 0 6px 1px;
+}
+.yb-isiklar i.y {
+  background: #46d496;
+  box-shadow: rgba(70, 212, 150, 0.45) 0 0 6px 1px;
+}
+@keyframes yb-yan {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.yb-kar { position: fixed; inset: 0; z-index: 86; pointer-events: none; }
+
+@media (max-width: 767px) {
+  html.yilbasi-acik { --yb-nav: 5.4rem; }
+  .yb-isiklar { height: 22px; }
+}
 @media (max-width: 640px) {
   .yb-serit-label { display: none; }
+  .yb-serit-inner { gap: .45rem; padding: 0 .75rem; }
+  .yb-serit-cta { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yb-isiklar i { animation: none; }
 }

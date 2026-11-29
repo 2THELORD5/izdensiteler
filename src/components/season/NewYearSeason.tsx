@@ -10,11 +10,13 @@ function campaignOpen(now = Date.now()) {
   return now >= START && now < END;
 }
 
+/** Lansman-style year layer: strip + cable lights + snow (PC + mobile). */
 export function NewYearSeason() {
   const [open, setOpen] = useState(false);
   const [stripClosed, setStripClosed] = useState(false);
   const [left, setLeft] = useState({ d: 0, h: 0, m: 0, s: 0 });
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const lightsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -46,22 +48,54 @@ export function NewYearSeason() {
   }, [open]);
 
   useEffect(() => {
+    if (!open || !lightsRef.current) return;
+    const host = lightsRef.current;
+    const draw = () => {
+      const gap = innerWidth < 640 ? 42 : innerWidth < 900 ? 50 : 58;
+      const n = Math.ceil(innerWidth / gap) + 1;
+      host.style.setProperty("--yb-aralik", `${gap}px`);
+      const colors = ["s", "k", "s", "y"] as const;
+      host.innerHTML = Array.from({ length: n }, (_, i) => {
+        const c = colors[i % 4];
+        const left = i * gap + gap / 2;
+        const delay = ((i * 0.73) % 3.1).toFixed(2);
+        const dur = (2.4 + ((i * 0.37) % 1.6)).toFixed(2);
+        return `<i class="${c}" style="left:${left}px;animation-delay:-${delay}s;animation-duration:${dur}s"></i>`;
+      }).join("");
+    };
+    draw();
+    let t = 0;
+    const onResize = () => {
+      clearTimeout(t);
+      t = window.setTimeout(draw, 120);
+    };
+    addEventListener("resize", onResize);
+    return () => {
+      removeEventListener("resize", onResize);
+      clearTimeout(t);
+    };
+  }, [open]);
+
+  useEffect(() => {
     if (!open) return;
     const reduce =
       typeof matchMedia === "function" &&
       matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mobile =
-      typeof matchMedia === "function" && matchMedia("(max-width: 900px)").matches;
-    if (reduce || mobile) return;
+    if (reduce) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    type Flake = { x: number; y: number; r: number; v: number; f: number };
+    type Flake = { x: number; y: number; r: number; v: number; f: number; s: number; k: number };
+    const layers = [
+      { r: [0.55, 1.05] as const, v: [14, 24] as const, a: 0.32, pay: 0.5 },
+      { r: [1.1, 1.8] as const, v: [24, 40] as const, a: 0.5, pay: 0.33 },
+      { r: [1.8, 2.6] as const, v: [38, 58] as const, a: 0.7, pay: 0.17 },
+    ];
     let flakes: Flake[] = [];
-    let sprite: HTMLCanvasElement | null = null;
+    let sprites: HTMLCanvasElement[] = [];
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -70,33 +104,47 @@ export function NewYearSeason() {
     let visible = true;
     const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
+    const makeSprite = (r: number) => {
+      const s = document.createElement("canvas");
+      const d = Math.ceil(r * 2 * dpr) + 2;
+      s.width = s.height = d;
+      const x = s.getContext("2d")!;
+      const g = x.createRadialGradient(d / 2, d / 2, 0, d / 2, d / 2, d / 2);
+      g.addColorStop(0, "rgba(255,255,255,1)");
+      g.addColorStop(0.45, "rgba(255,255,255,.85)");
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = g;
+      x.fillRect(0, 0, d, d);
+      return s;
+    };
+
     const resize = () => {
-      dpr = Math.min(devicePixelRatio || 1, 1.25);
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
       w = innerWidth;
       h = innerHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
-      const s = document.createElement("canvas");
-      const d = Math.ceil(4 * dpr) + 2;
-      s.width = s.height = d;
-      const x = s.getContext("2d")!;
-      const g = x.createRadialGradient(d / 2, d / 2, 0, d / 2, d / 2, d / 2);
-      g.addColorStop(0, "rgba(255,255,255,1)");
-      g.addColorStop(0.5, "rgba(255,255,255,.7)");
-      g.addColorStop(1, "rgba(255,255,255,0)");
-      x.fillStyle = g;
-      x.fillRect(0, 0, d, d);
-      sprite = s;
-      const n = Math.min(36, Math.round((w * h) / 30000));
-      flakes = Array.from({ length: n }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: rnd(0.7, 1.7),
-        v: rnd(16, 34),
-        f: Math.random() * 6.28,
-      }));
+      sprites = layers.map((k) => makeSprite(k.r[1] * 1.5));
+      const mobile = w < 640;
+      const n = Math.round(
+        Math.min(mobile ? 48 : 100, (w * h) / (mobile ? 12000 : 15000))
+      );
+      flakes = [];
+      layers.forEach((k, ki) => {
+        for (let i = 0; i < Math.round(n * k.pay); i++) {
+          flakes.push({
+            k: ki,
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: rnd(k.r[0], k.r[1]),
+            v: rnd(k.v[0], k.v[1]),
+            f: Math.random() * 6.28,
+            s: rnd(0.4, 1.05),
+          });
+        }
+      });
     };
 
     const frame = (t: number) => {
@@ -109,21 +157,22 @@ export function NewYearSeason() {
       last = t;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (!sprite) return;
-      const wind = Math.sin(t / 9000) * 5;
-      ctx.globalAlpha = 0.42;
+      const wind = Math.sin(t / 7000) * 7;
       for (const p of flakes) {
-        p.f += dt * 0.7;
+        const k = layers[p.k];
+        p.f += dt * p.s;
         p.y += p.v * dt;
-        p.x += (Math.sin(p.f) * 6 + wind) * dt;
+        p.x += (Math.sin(p.f) * 9 * (p.k + 1) / 3 + wind) * dt;
         if (p.y > h + 6) {
           p.y = -6;
           p.x = Math.random() * w;
         }
         if (p.x > w + 6) p.x = -6;
         else if (p.x < -6) p.x = w + 6;
-        const d = p.r * 2.8 * dpr;
-        ctx.drawImage(sprite, p.x * dpr - d / 2, p.y * dpr - d / 2, d, d);
+        const sp = sprites[p.k];
+        const d = p.r * 3.1 * dpr;
+        ctx.globalAlpha = k.a;
+        ctx.drawImage(sp, p.x * dpr - d / 2, p.y * dpr - d / 2, d, d);
       }
     };
 
@@ -132,7 +181,7 @@ export function NewYearSeason() {
     let rz = 0;
     const onResize = () => {
       clearTimeout(rz);
-      rz = window.setTimeout(resize, 220);
+      rz = window.setTimeout(resize, 180);
     };
     const onVis = () => {
       visible = !document.hidden;
@@ -187,6 +236,7 @@ export function NewYearSeason() {
           </div>
         </div>
       ) : null}
+      <div ref={lightsRef} className="yb-isiklar" aria-hidden />
       <canvas ref={canvasRef} className="yb-kar" aria-hidden />
     </>
   );
