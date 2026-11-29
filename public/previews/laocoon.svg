@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#0c0a08"/>
+  <ellipse cx="880" cy="520" rx="200" ry="40" fill="#1a1510"/>
+  <path d="M780,520 L800,280 L860,200 L920,280 L940,520 Z" fill="#8a6a3e"/>
+  <path d="M800,280 Q860,220 920,280" fill="none" stroke="#c9a66b" stroke-width="8"/>
+  <circle cx="860" cy="210" r="28" fill="#c9a66b"/>
+  <path d="M820,300 Q860,340 900,300" fill="none" stroke="#5c4428" stroke-width="6"/>
+  <text x="72" y="110" fill="#c9a66b" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">IZDEN DEMO</text>
+  <text x="72" y="400" fill="#fff6ed" font-family="Arial Black,Arial,sans-serif" font-size="56">LAOCOÖN</text>
+  <text x="72" y="460" fill="#a89070" font-family="Arial,sans-serif" font-size="24">Bronz at · WebGL orbit</text>
+</svg>

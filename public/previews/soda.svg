@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#062e2a"/>
+      <stop offset="100%" stop-color="#0b8a78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#g)"/>
+  <ellipse cx="860" cy="380" rx="160" ry="260" fill="#0a1f1c" opacity="0.55"/>
+  <rect x="780" y="180" width="160" height="400" rx="28" fill="#e8fff8" opacity="0.92"/>
+  <rect x="800" y="220" width="120" height="90" rx="12" fill="#0b8a78"/>
+  <circle cx="860" cy="140" r="36" fill="#c8fff0"/>
+  <text x="72" y="110" fill="#9fe8d8" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">IZDEN DEMO</text>
+  <text x="72" y="420" fill="#f4fffb" font-family="Arial Black,Arial,sans-serif" font-size="72">FIZZ</text>
+  <text x="72" y="480" fill="#b5e8dc" font-family="Arial,sans-serif" font-size="26">3D kutu · aroma switch</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#f3eee6"/>
+  <path d="M640,80 C880,100 1100,260 1120,440 C1140,620 920,720 700,700 C480,680 420,520 460,360 C500,200 540,100 640,80 Z" fill="#b15f2c" opacity="0.85"/>
+  <path d="M700,160 C860,180 980,300 990,420 C1000,540 860,600 720,580 C580,560 560,420 600,300 C630,210 660,170 700,160 Z" fill="#1a120c" opacity="0.55"/>
+  <text x="72" y="110" fill="#8a6a4a" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">IZDEN DEMO</text>
+  <text x="72" y="400" fill="#1a120c" font-family="Arial Black,Arial,sans-serif" font-size="64">LUMORA</text>
+  <text x="72" y="460" fill="#6b4a32" font-family="Arial,sans-serif" font-size="24">Liquid brush · studio</text>
+</svg>

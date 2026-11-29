@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pure Zero — Diet Soda</title>
+<title>Fizz — 3D motion landing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Galada&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -172,9 +172,27 @@
     color: rgba(244,255,252,.5);
   }
 
+  .burger {
+    display: none; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px; background: rgba(0,0,0,.25); color: #fff; align-items: center;
+    justify-content: center; flex-direction: column; gap: 5px; cursor: pointer; z-index: 60;
+  }
+  .burger i { display: block; width: 16px; height: 1.5px; background: currentColor; }
+  .drawer {
+    position: fixed; inset: 0; z-index: 55; background: rgba(4,18,16,.96);
+    display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 48px 32px;
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .drawer.open { opacity: 1; pointer-events: auto; }
+  .drawer a {
+    font-family: 'Outfit', sans-serif; font-size: clamp(1.8rem, 8vw, 2.6rem); font-weight: 700;
+    color: #f4fffb; text-decoration: none; letter-spacing: -.02em;
+  }
+
   /* Responsive */
   @media (max-width: 900px) {
     nav { display: none; }
+    .burger { display: inline-flex; }
     header { gap: 12px; padding-left: 22px; }
     #can-wrap { width: 92vw; height: 62vh; top: 48%; }
     .hero-left { left: 6vw; top: 17vh; transform: none; max-width: 88vw; }
@@ -213,15 +231,22 @@
 <div id="bubbles"></div>
 
 <header>
-  <div class="logo">Pure Zero</div>
+  <div class="logo">Fizz</div>
   <nav>
-    <a href="#">Flavors</a>
+    <a href="#flavors">Flavors</a>
     <a href="#">Story</a>
     <a href="#">Stockists</a>
     <a href="#">Contact</a>
   </nav>
   <button class="hbtn">Shop now</button>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a href="#flavors" data-close>Flavors</a>
+  <a href="#" data-close>Story</a>
+  <a href="#" data-close>Stockists</a>
+  <a href="#" data-close>Contact</a>
+</div>
 
 <main class="stage" id="stage">
   <!-- Hero copy -->
@@ -263,7 +288,7 @@
   <model-viewer class="prop fg" id="fgBerry2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb" disable-zoom interaction-prompt="none" style="left:55%;top:24%;width:200px;height:200px" shadow-intensity="0" exposure="1.1"></model-viewer>
 
   <!-- Flavor carousel -->
-  <aside class="flavors">
+  <aside class="flavors" id="flavors">
     <div class="flavors-title">Choose flavor</div>
     <button class="card active" data-flavor="classic" id="card-classic">
       <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Classic">
@@ -464,6 +489,19 @@
       });
       gsap.to(b, { opacity: 0, duration: 1, delay: dur - 1 });
     }, 400);
+  }
+  var burger = document.getElementById('burger');
+  var drawer = document.getElementById('drawer');
+  if (burger && drawer) {
+    var setOpen = function (open) {
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    burger.addEventListener('click', function () { setOpen(!drawer.classList.contains('open')); });
+    drawer.querySelectorAll('[data-close]').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
   }
 })();
 </script>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#0a0606"/>
+  <rect x="720" y="140" width="360" height="480" fill="#1a0c0a"/>
+  <circle cx="900" cy="300" r="90" fill="#2a1210"/>
+  <path d="M820,420 Q900,380 980,420 L1000,560 L800,560 Z" fill="#2a1210"/>
+  <rect x="720" y="140" width="8" height="480" fill="#ff3b1d"/>
+  <text x="72" y="110" fill="#ff3b1d" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">IZDEN DEMO</text>
+  <text x="72" y="380" fill="#fff5f2" font-family="Arial Black,Arial,sans-serif" font-size="52">MARCUS</text>
+  <text x="72" y="440" fill="#fff5f2" font-family="Arial Black,Arial,sans-serif" font-size="52">VANE</text>
+  <text x="72" y="500" fill="#c07060" font-family="Arial,sans-serif" font-size="24">Founder · liquid portrait</text>
+</svg>

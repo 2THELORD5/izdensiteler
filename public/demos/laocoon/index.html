@@ -60,9 +60,17 @@ body{min-height:900vh;font-family:'Outfit',sans-serif;color:#fff;overflow-x:hidd
 .story-dashes{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:12px}
 .story-dash{width:2px;height:40px;background:rgba(255,255,255,.15);border-radius:2px}
 .story-dash-fill{width:100%;height:0;background:#fff;border-radius:2px}
+.burger{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(0,0,0,.35);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;pointer-events:auto}
+.burger i{display:block;width:16px;height:1.5px;background:currentColor}
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(8,6,4,.96);display:flex;flex-direction:column;justify-content:center;gap:28px;padding:48px 28px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{color:#fff6ed;text-decoration:none;font-size:clamp(1.5rem,7vw,2.2rem);letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:768px){
   .cinematic-container{padding:0 20px 24px}
   .header-nav,.contact-btn{display:none}
+  .burger{display:inline-flex}
+  body,*{cursor:auto!important}
+  .cursor-inner,.cursor-outer{display:none}
   .slide-title{font-size:clamp(40px,14vw,72px)}
   #slide-1 .slide-title,#slide-1 .col-1{margin-left:0}
   #slide-2-img{display:none}
@@ -84,7 +92,16 @@ body{min-height:900vh;font-family:'Outfit',sans-serif;color:#fff;overflow-x:hidd
       <a href="#slide-3" class="nav-link">Fluid</a><span class="nav-dot"></span>
       <a href="#slide-4" class="nav-link">Digital</a>
     </nav>
-    <div class="header-actions"><a href="#" class="contact-btn">Contact <span class="btn-circle"></span></a></div>
+    <div class="header-actions">
+      <a href="#" class="contact-btn">Contact <span class="btn-circle"></span></a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <a href="#slide-1" data-close>Bronze</a>
+    <a href="#slide-2" data-close>Marble</a>
+    <a href="#slide-3" data-close>Fluid</a>
+    <a href="#slide-4" data-close>Digital</a>
   </div>
   <div class="slide active" id="slide-1">
     <h2 class="slide-title">Bronze <br>and Time</h2>
@@ -466,6 +483,7 @@ function animate() {
   renderer.render(scene, camera);
 }
 animate();
+(()=>{const burger=document.getElementById('burger');const drawer=document.getElementById('drawer');if(!burger||!drawer)return;const setOpen=o=>{drawer.classList.toggle('open',o);drawer.setAttribute('aria-hidden',o?'false':'true');burger.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':''};burger.addEventListener('click',()=>setOpen(!drawer.classList.contains('open')));drawer.querySelectorAll('[data-close]').forEach(a=>a.addEventListener('click',()=>setOpen(false)))})();
 </script>
 </body>
 </html>

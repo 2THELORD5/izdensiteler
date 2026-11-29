@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#030608"/>
+  <polygon points="700,180 1050,375 700,570" fill="#0a2a30" opacity="0.8"/>
+  <polygon points="740,240 980,375 740,510" fill="none" stroke="#02d2e3" stroke-width="3"/>
+  <circle cx="860" cy="375" r="56" fill="#021418" stroke="#02d2e3" stroke-width="4"/>
+  <path d="M830,360 L860,390 L900,340" fill="none" stroke="#02d2e3" stroke-width="3"/>
+  <text x="72" y="110" fill="#02d2e3" font-family="Arial,sans-serif" font-size="20" letter-spacing="6" opacity="0.75">IZDEN DEMO</text>
+  <text x="72" y="390" fill="#e8fdff" font-family="Arial Black,Arial,sans-serif" font-size="64">GRIDO1</text>
+  <text x="72" y="450" fill="#5ecad4" font-family="Arial,sans-serif" font-size="24">Kimi · helmet burn scroll</text>
+</svg>
