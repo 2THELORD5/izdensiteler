@@ -113,7 +113,7 @@ export function PortalHome() {
       }, wait + 140);
     };
 
-    const hard = window.setTimeout(finish, 4500);
+    const hard = window.setTimeout(finish, 2800);
     const loadImg = (src: string) =>
       new Promise<void>((resolve) => {
         const img = new window.Image();
@@ -131,12 +131,11 @@ export function PortalHome() {
     Promise.all([
       document.fonts?.ready?.catch?.(() => undefined) ?? Promise.resolve(),
       loadImg("/brand/logo-mark.svg"),
-      loadImg("/previews/kumrucu.jpg"),
       new Promise<void>((resolve) => {
         if (document.readyState === "complete") resolve();
         else {
           window.addEventListener("load", () => resolve(), { once: true });
-          window.setTimeout(resolve, 3000);
+          window.setTimeout(resolve, 1800);
         }
       }),
     ]).finally(() => {
@@ -241,7 +240,7 @@ export function PortalHome() {
             <p className="gp-support gp-fade">
               Canlı demoları inceleyin, beğendiğinizi işaretleyin, teklif alın.
             </p>
-            <span className="gp-scroll gp-fade">Aşağı kaydırın</span>
+            <span className="gp-scroll gp-fade">Örneklere geç · kaydırın</span>
           </>
         }
       >

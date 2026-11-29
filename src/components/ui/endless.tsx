@@ -19,11 +19,10 @@ const IMAGE_URLS = [
   "/previews/greenit.jpg",
 ];
 
-const TOTAL = IMAGE_URLS.length;
 const Z_FAR = -2400;
 const Z_NEAR = 780;
 const RANGE = Z_NEAR - Z_FAR;
-const DURATION = 16;
+const DURATION = 18;
 const FADE_IN = 0.06;
 const FADE_OUT = 0.04;
 
@@ -191,12 +190,21 @@ export default function Endless() {
   useEffect(() => {
     const world = worldRef.current;
     if (!world) return;
+    const root = world.closest(".endless-root") as HTMLElement | null;
 
-    const planes = Array.from(world.querySelectorAll<HTMLElement>(".endless-plane"));
+    const mobile = window.matchMedia("(max-width: 900px)").matches;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const allPlanes = Array.from(world.querySelectorAll<HTMLElement>(".endless-plane"));
+    // Fewer planes on mobile = less GPU thrash
+    const activeCount = mobile ? 6 : allPlanes.length;
+    allPlanes.forEach((plane, i) => {
+      plane.style.display = i < activeCount ? "" : "none";
+    });
+    const planes = allPlanes.slice(0, activeCount);
+    const total = planes.length;
     const tweens: gsap.core.Tween[] = [];
 
-    gsap.ticker.lagSmoothing(500, 33);
+    gsap.ticker.lagSmoothing(1000, 33);
     gsap.set(world, { force3D: true });
 
     const applyLayout = () => {
@@ -220,7 +228,7 @@ export default function Endless() {
 
     planes.forEach((plane, index) => {
       const img = plane.querySelector("img") as HTMLImageElement;
-      const startProgress = index / TOTAL;
+      const startProgress = index / total;
 
       gsap.set(plane, { z: Z_FAR + startProgress * RANGE });
       img.style.opacity = String(opacityForProgress(startProgress));
@@ -233,7 +241,7 @@ export default function Endless() {
         { z: Z_FAR },
         {
           z: Z_NEAR,
-          duration: DURATION,
+          duration: mobile ? DURATION + 4 : DURATION,
           ease: "none",
           repeat: -1,
           immediateRender: false,
@@ -249,10 +257,25 @@ export default function Endless() {
       tweens.push(tween);
     });
 
+    const pause = () => tweens.forEach((t) => t.pause());
+    const play = () => tweens.forEach((t) => t.resume());
+    let io: IntersectionObserver | null = null;
+    if (root && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) play();
+          else pause();
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(root);
+    }
+
     window.addEventListener("resize", applyLayout);
 
     return () => {
       window.removeEventListener("resize", applyLayout);
+      io?.disconnect();
       tweens.forEach((tween) => tween.kill());
       gsap.killTweensOf(planes);
     };
