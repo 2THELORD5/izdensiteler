@@ -5,7 +5,6 @@
   <path d="M820,420 Q900,380 980,420 L1000,560 L800,560 Z" fill="#2a1210"/>
   <rect x="720" y="140" width="8" height="480" fill="#ff3b1d"/>
   <text x="72" y="110" fill="#ff3b1d" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">IZDEN DEMO</text>
-  <text x="72" y="380" fill="#fff5f2" font-family="Arial Black,Arial,sans-serif" font-size="52">MARCUS</text>
-  <text x="72" y="440" fill="#fff5f2" font-family="Arial Black,Arial,sans-serif" font-size="52">VANE</text>
-  <text x="72" y="500" fill="#c07060" font-family="Arial,sans-serif" font-size="24">Founder · liquid portrait</text>
+  <text x="72" y="400" fill="#fff5f2" font-family="Arial Black,Arial,sans-serif" font-size="72">VANE</text>
+  <text x="72" y="460" fill="#c07060" font-family="Arial,sans-serif" font-size="24">Founder · ventures</text>
 </svg>

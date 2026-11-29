@@ -2,507 +2,489 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fizz — 3D motion landing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Crisp — Zero Sugar Sparkling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Galada&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <link rel="preload" as="fetch" crossorigin href="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb">
-<link rel="preload" as="fetch" crossorigin href="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb">
-<link rel="preload" as="fetch" crossorigin href="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb">
-<link rel="preload" as="fetch" crossorigin href="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb">
 <style>
-  :root {
-    --pink: #fbcfe8;
-    --c1: #0b8a78;
-    --c2: #044e3b;
-    --c3: #011411;
-    --ink: #f4fffc;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 100%; height: 100vh; }
-  body {
-    overflow: hidden;
-    height: 100vh;
-    font-family: 'Inter', sans-serif;
-    color: var(--ink);
-    background: var(--c3);
-    position: relative;
-  }
-  /* Background layers (cross-faded on theme switch) */
-  .bg {
-    position: fixed; inset: 0; z-index: 0;
-    background: radial-gradient(ellipse at 55% 45%, #0b8a78 0%, #044e3b 45%, #011411 100%);
-  }
-  .bg.blue {
-    background: radial-gradient(ellipse at 55% 45%, #0b4f8a 0%, #04294e 45%, #010c14 100%);
-    opacity: 0;
-  }
-  .vignette {
-    position: fixed; inset: 0; z-index: 1; pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.45) 100%);
-  }
-
-  /* Bubbles */
-  #bubbles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-  .bubble {
-    position: absolute; bottom: -80px;
-    background: url('https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/bubble.png') center/contain no-repeat;
-    opacity: 0; will-change: transform, opacity;
-  }
-
-  /* Header */
-  header {
-    position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
-    z-index: 50; display: flex; align-items: center; justify-content: space-between;
-    gap: 48px; padding: 12px 14px 12px 28px; width: min(860px, calc(100% - 40px));
-    border-radius: 999px;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.18);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: 0 10px 40px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.2);
-  }
-  .logo { font-family: 'Galada', cursive; font-size: 28px; color: var(--pink); line-height: 1; }
-  nav { display: flex; gap: 32px; }
-  nav a {
-    font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px;
-    color: rgba(244,255,252,.8); text-decoration: none; transition: color .25s;
-  }
-  nav a:hover { color: var(--pink); }
-  .hbtn {
-    font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 14px;
-    padding: 11px 22px; border-radius: 999px; border: none; cursor: pointer;
-    background: var(--pink); color: #3a0b25; transition: transform .2s;
-  }
-  .hbtn:hover { transform: translateY(-1px); }
-
-  /* Stage */
-  .stage { position: fixed; inset: 0; z-index: 10; }
-
-  .hero-left {
-    position: absolute; left: 6vw; top: 50%; transform: translateY(-46%);
-    z-index: 30; max-width: 34vw;
-  }
-  .eyebrow {
-    font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px;
-    letter-spacing: .28em; text-transform: uppercase; color: var(--pink); margin-bottom: 18px;
-  }
-  .hero-left h1 {
-    font-family: 'Outfit', sans-serif; font-weight: 800; line-height: .88;
-    font-size: clamp(64px, 10.5vw, 168px); letter-spacing: -.04em;
-  }
-  .hero-left h1 .zero { display: block; font-family: 'Galada', cursive; font-weight: 400; color: var(--pink); letter-spacing: 0; font-size: .82em; margin-top: -.04em; }
-  .hero-left p {
-    font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.6;
-    color: rgba(244,255,252,.75); max-width: 360px; margin: 26px 0 30px;
-  }
-  .cta-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-  .cta {
-    font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 16px;
-    padding: 16px 34px; border-radius: 999px; border: none; cursor: pointer;
-    background: var(--pink); color: #3a0b25;
-    box-shadow: 0 12px 30px rgba(251,207,232,.28);
-    transition: transform .25s, box-shadow .25s;
-  }
-  .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(251,207,232,.4); }
-  .award {
-    display: flex; align-items: center; gap: 10px;
-    font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.3;
-    color: rgba(244,255,252,.8);
-  }
-  .award svg { width: 36px; height: 36px; flex: none; }
-  .award b { display: block; color: var(--ink); font-family: 'Outfit', sans-serif; font-size: 13px; }
-
-  /* Center model */
-  #can-wrap {
-    position: absolute; left: 50%; top: 52%; width: min(46vw, 760px); height: 92vh;
-    transform: translate(-50%, -50%); z-index: 20;
-  }
-  #can {
-    width: 100%; height: 100%; background: transparent; --poster-color: transparent;
-    --progress-bar-color: transparent; --progress-mask: transparent; outline: none;
-    filter: drop-shadow(0 40px 50px rgba(0,0,0,.45));
-  }
-  .glow {
-    position: absolute; left: 50%; top: 54%; width: 34vw; height: 34vw;
-    transform: translate(-50%, -50%); z-index: 12; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle, rgba(255,255,255,.22), transparent 62%);
-    filter: blur(30px);
-  }
-
-  /* Floating 3D props */
-  .prop { position: absolute; pointer-events: none; will-change: transform; background: transparent; --poster-color: transparent; }
-  .prop model-viewer, model-viewer.prop { --progress-bar-color: transparent; }
-  .fg { z-index: 40; }
-  .bg-prop { z-index: 8; filter: blur(2px); opacity: .85; }
-  .leaf { z-index: 15; }
-
-  /* Right carousel */
-  .flavors {
-    position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
-    z-index: 35; display: flex; flex-direction: column; gap: 16px; width: min(270px, 22vw);
-  }
-  .flavors-title {
-    font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 11px;
-    letter-spacing: .26em; text-transform: uppercase; color: rgba(244,255,252,.65);
-    margin-bottom: 4px; text-align: right;
-  }
-  .card {
-    position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 18px;
-    border-radius: 24px; cursor: pointer; border: 1px solid rgba(255,255,255,.16);
-    background: rgba(255,255,255,.07);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    transition: background .35s, border-color .35s, transform .35s;
-    filter: url(#frosted);
-    text-align: left; color: inherit; font: inherit; width: 100%;
-  }
-  .card:hover { background: rgba(255,255,255,.12); }
-  .card.active { border-color: var(--pink); background: rgba(251,207,232,.12); transform: translateX(-10px); }
-  .card img { width: 62px; height: 92px; object-fit: contain; flex: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
-  .card h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1; }
-  .card span { display: block; margin-top: 6px; font-family: 'Manrope', sans-serif; font-size: 12px; color: rgba(244,255,252,.65); }
-  .card.active span { color: var(--pink); }
-
-  .scroll-hint {
-    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 30;
-    font-family: 'Manrope', sans-serif; font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
-    color: rgba(244,255,252,.5);
-  }
-
-  .burger {
-    display: none; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.25);
-    border-radius: 999px; background: rgba(0,0,0,.25); color: #fff; align-items: center;
-    justify-content: center; flex-direction: column; gap: 5px; cursor: pointer; z-index: 60;
-  }
-  .burger i { display: block; width: 16px; height: 1.5px; background: currentColor; }
-  .drawer {
-    position: fixed; inset: 0; z-index: 55; background: rgba(4,18,16,.96);
-    display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 48px 32px;
-    opacity: 0; pointer-events: none; transition: opacity .35s ease;
-  }
-  .drawer.open { opacity: 1; pointer-events: auto; }
-  .drawer a {
-    font-family: 'Outfit', sans-serif; font-size: clamp(1.8rem, 8vw, 2.6rem); font-weight: 700;
-    color: #f4fffb; text-decoration: none; letter-spacing: -.02em;
-  }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    nav { display: none; }
-    .burger { display: inline-flex; }
-    header { gap: 12px; padding-left: 22px; }
-    #can-wrap { width: 92vw; height: 62vh; top: 48%; }
-    .hero-left { left: 6vw; top: 17vh; transform: none; max-width: 88vw; }
-    .hero-left h1 { font-size: 22vw; }
-    .hero-left p { display: none; }
-    .cta-row { margin-top: 18px; }
-    .flavors {
-      right: auto; left: 50%; top: auto; bottom: 22px; transform: translateX(-50%);
-      flex-direction: row; width: calc(100% - 32px);
-    }
-    .flavors-title, .scroll-hint { display: none; }
-    .card { padding: 10px 12px; gap: 10px; }
-    .card.active { transform: translateY(-6px); }
-    .card img { width: 36px; height: 54px; }
-    .card h3 { font-size: 15px; }
-    .award { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { .bubble { display: none; } }
+:root {
+  --pink: #fbcfe8;
+  --c1: #0b8a78;
+  --c2: #044e3b;
+  --c3: #011411;
+  --ink: #f4fffc;
+  --section-pad: clamp(4rem, 10vw, 7rem);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  font-family: 'Manrope', sans-serif;
+  color: var(--ink);
+  background: var(--c3);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 55% 45%, #0b8a78 0%, #044e3b 45%, #011411 100%);
+}
+.bg.blue {
+  background: radial-gradient(ellipse at 55% 45%, #0b4f8a 0%, #04294e 45%, #010c14 100%);
+  opacity: 0;
+}
+.vignette {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.45) 100%);
+}
+#bubbles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.bubble {
+  position: absolute; bottom: -80px;
+  background: url('https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/bubble.png') center/contain no-repeat;
+  opacity: 0;
+}
+.site-header {
+  position: fixed; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  z-index: 50; display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; padding: 10px 14px 10px 24px; width: min(920px, calc(100% - 32px));
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 10px 40px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.logo {
+  font-family: 'Galada', cursive; font-size: 26px; color: var(--pink);
+  text-decoration: none; line-height: 1; min-height: 44px; display: flex; align-items: center;
+}
+.nav-desk { display: flex; gap: 28px; }
+.nav-desk a {
+  font-weight: 600; font-size: 14px; color: rgba(244,255,252,.82);
+  text-decoration: none; min-height: 44px; display: flex; align-items: center;
+}
+.nav-desk a:hover, .nav-desk a:focus-visible { color: var(--pink); }
+.hbtn {
+  font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 14px;
+  padding: 12px 22px; min-height: 44px; border-radius: 999px; border: none; cursor: pointer;
+  background: var(--pink); color: #3a0b25;
+}
+.burger {
+  display: none; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px; background: rgba(0,0,0,.25); color: #fff;
+  align-items: center; justify-content: center; flex-direction: column; gap: 5px; cursor: pointer;
+}
+.burger span { display: block; width: 16px; height: 1.5px; background: currentColor; }
+.drawer {
+  position: fixed; inset: 0; z-index: 55; background: rgba(4,18,16,.97);
+  display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 48px 32px;
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.drawer.open { opacity: 1; pointer-events: auto; }
+.drawer a {
+  font-family: 'Outfit', sans-serif; font-size: clamp(1.6rem, 7vw, 2.4rem); font-weight: 700;
+  color: #f4fffb; text-decoration: none; padding: 12px 0; min-height: 44px;
+}
+main { position: relative; z-index: 5; }
+.hero {
+  position: relative; min-height: 100svh; min-height: 100dvh;
+  display: grid; align-items: center;
+  padding: 120px 0 48px;
+}
+.hero-grid {
+  width: min(1200px, 100%); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px);
+  display: grid; grid-template-columns: 1fr minmax(280px, 42%) 1fr; gap: 24px; align-items: center;
+}
+.hero-copy { max-width: 380px; }
+.eyebrow {
+  font-weight: 700; font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--pink); margin-bottom: 16px;
+}
+.hero-copy h1 {
+  font-family: 'Outfit', sans-serif; font-weight: 800; line-height: .9;
+  font-size: clamp(3.2rem, 8vw, 6.5rem); letter-spacing: -.04em;
+}
+.hero-copy h1 .script {
+  display: block; font-family: 'Galada', cursive; font-weight: 400; color: var(--pink);
+  font-size: .75em; letter-spacing: 0; margin-top: 4px;
+}
+.hero-copy p { font-size: 16px; color: rgba(244,255,252,.78); margin: 22px 0 28px; max-width: 340px; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.cta {
+  font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 16px;
+  padding: 16px 32px; min-height: 48px; border-radius: 999px; border: none; cursor: pointer;
+  background: var(--pink); color: #3a0b25;
+  box-shadow: 0 12px 30px rgba(251,207,232,.28);
+}
+.cta--ghost {
+  background: transparent; color: var(--ink); border: 1px solid rgba(255,255,255,.35);
+  box-shadow: none;
+}
+.stage-3d { position: relative; height: min(72vh, 640px); width: 100%; }
+.glow {
+  position: absolute; left: 50%; top: 50%; width: 70%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.2), transparent 62%); filter: blur(28px);
+}
+#can-wrap { position: absolute; inset: 0; z-index: 2; }
+#can {
+  width: 100%; height: 100%; background: transparent; --poster-color: transparent;
+  --progress-bar-color: transparent; outline: none;
+  filter: drop-shadow(0 32px 48px rgba(0,0,0,.45));
+}
+.prop { position: absolute; pointer-events: none; background: transparent; --poster-color: transparent; }
+.prop model-viewer { --progress-bar-color: transparent; }
+.bg-prop { z-index: 1; filter: blur(2px); opacity: .85; }
+.leaf { z-index: 3; }
+.fg { z-index: 4; }
+.flavor-pick { display: flex; flex-direction: column; gap: 14px; justify-self: end; max-width: 280px; }
+.flavor-pick h2 {
+  font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+  color: rgba(244,255,252,.6); text-align: right;
+}
+.card {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; width: 100%;
+  border-radius: 22px; cursor: pointer; border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.07); backdrop-filter: blur(14px); text-align: left; color: inherit;
+  font: inherit; min-height: 48px;
+}
+.card.active { border-color: var(--pink); background: rgba(251,207,232,.12); }
+.card img { width: 52px; height: 78px; object-fit: contain; flex: none; }
+.card h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 18px; }
+.card span { display: block; margin-top: 4px; font-size: 12px; color: rgba(244,255,252,.65); }
+.scroll-cue {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(244,255,252,.45);
+}
+.panel {
+  position: relative; z-index: 6;
+  background: linear-gradient(180deg, rgba(1,20,17,.92) 0%, #021816 100%);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: var(--section-pad) clamp(20px, 4vw, 40px);
+}
+.panel-inner { width: min(1100px, 100%); margin: 0 auto; }
+.panel h2 {
+  font-family: 'Outfit', sans-serif; font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.03em; margin-bottom: 1rem;
+}
+.panel-lead { color: rgba(244,255,252,.72); max-width: 52ch; margin-bottom: 2.5rem; font-size: 17px; }
+.flavor-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;
+}
+.flavor-tile {
+  padding: 28px; border-radius: 24px; border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+}
+.flavor-tile h3 { font-family: 'Outfit', sans-serif; font-size: 1.35rem; margin-bottom: 8px; }
+.flavor-tile p { font-size: 14px; color: rgba(244,255,252,.7); }
+.flavor-tile .tag {
+  display: inline-block; margin-top: 14px; font-size: 11px; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--pink);
+}
+.story-split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 64px); align-items: start;
+}
+.story-split p { color: rgba(244,255,252,.75); margin-bottom: 1rem; }
+.story-stats {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 28px;
+}
+.story-stats div {
+  padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,.1);
+  background: rgba(11,138,120,.15);
+}
+.story-stats strong {
+  font-family: 'Outfit', sans-serif; font-size: 1.75rem; display: block; color: var(--pink);
+}
+.stockist-list { display: grid; gap: 12px; }
+.stockist {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding: 18px 22px; border-radius: 16px; border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.03);
+}
+.stockist span { font-size: 14px; color: rgba(244,255,252,.65); }
+.cta-band {
+  text-align: center; padding: var(--section-pad) clamp(20px, 4vw, 40px);
+  background: radial-gradient(ellipse at center, #0b8a78 0%, #011411 70%);
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.cta-band h2 { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: 12px; }
+.cta-band p { opacity: .8; margin-bottom: 28px; }
+.site-footer {
+  padding: 40px clamp(20px, 4vw, 40px) max(32px, env(safe-area-inset-bottom));
+  background: #010a09; border-top: 1px solid rgba(255,255,255,.06);
+}
+.footer-row {
+  width: min(1100px, 100%); margin: 0 auto;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center;
+}
+.footer-row a { color: rgba(244,255,252,.65); text-decoration: none; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+@media (max-width: 960px) {
+  .nav-desk, .hbtn--desk { display: none; }
+  .burger { display: inline-flex; }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-copy { max-width: none; margin: 0 auto; }
+  .hero-copy p { margin-left: auto; margin-right: auto; }
+  .cta-row { justify-content: center; }
+  .flavor-pick { justify-self: center; max-width: 100%; width: min(420px, 100%); }
+  .flavor-pick h2 { text-align: center; }
+  .stage-3d { height: 52vh; min-height: 320px; }
+  .story-split { grid-template-columns: 1fr; }
+  .scroll-cue { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble { display: none !important; }
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
 </style>
 </head>
 <body>
+<div class="bg" id="bg-classic" aria-hidden="true"></div>
+<div class="bg blue" id="bg-blue" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="bubbles" aria-hidden="true"></div>
 
-<!-- Frosted glass SVG filter -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="frosted" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>
-</svg>
-
-<div class="bg" id="bg-classic"></div>
-<div class="bg blue" id="bg-blue"></div>
-<div class="vignette"></div>
-<div id="bubbles"></div>
-
-<header>
-  <div class="logo">Fizz</div>
-  <nav>
+<header class="site-header">
+  <a class="logo" href="#">Crisp</a>
+  <nav class="nav-desk" aria-label="Primary">
     <a href="#flavors">Flavors</a>
-    <a href="#">Story</a>
-    <a href="#">Stockists</a>
-    <a href="#">Contact</a>
+    <a href="#story">Story</a>
+    <a href="#stockists">Stockists</a>
+    <a href="#find">Find it</a>
   </nav>
-  <button class="hbtn">Shop now</button>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <button class="hbtn hbtn--desk" type="button">Shop now</button>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Menu">
   <a href="#flavors" data-close>Flavors</a>
-  <a href="#" data-close>Story</a>
-  <a href="#" data-close>Stockists</a>
-  <a href="#" data-close>Contact</a>
+  <a href="#story" data-close>Story</a>
+  <a href="#stockists" data-close>Stockists</a>
+  <a href="#find" data-close>Find it</a>
+  <button class="hbtn" type="button" style="margin-top:24px;align-self:flex-start" data-close>Shop now</button>
 </div>
 
-<main class="stage" id="stage">
-  <!-- Hero copy -->
-  <section class="hero-left" id="hero-left">
-    <div class="eyebrow">Zero sugar · Zero guilt</div>
-    <h1>Pure<span class="zero">Zero</span></h1>
-    <p>Crisp, fruit-forward and sparkling clean. All the fizz, none of the sugar — chilled to perfection.</p>
-    <div class="cta-row">
-      <button class="cta">Taste the fizz</button>
-      <div class="award">
-        <svg viewBox="0 0 36 36" fill="none" stroke="#fbcfe8" stroke-width="1.5" aria-hidden="true">
-          <circle cx="18" cy="15" r="9"/><path d="M13 22l-3 11 8-4 8 4-3-11"/><path d="M18 10l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fbcfe8" stroke="none"/>
-        </svg>
-        <div><b>Best Zero Soda</b>Taste Awards 2026</div>
+<main>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Zero sugar · Zero guilt</p>
+        <h1>Crisp<span class="script">Sparkling</span></h1>
+        <p>Fruit-forward fizz with nothing to hide. Cold-pressed flavor, stevia-sweetened, and brewed for the pour.</p>
+        <div class="cta-row">
+          <button class="cta" type="button">Taste Crisp</button>
+          <a class="cta cta--ghost" href="#flavors">See flavors</a>
+        </div>
+      </div>
+      <div class="stage-3d" id="stage-3d">
+        <div class="glow"></div>
+        <model-viewer class="prop bg-prop" id="bgBerry1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb" disable-zoom interaction-prompt="none" style="left:8%;top:8%;width:100px;height:100px" shadow-intensity="0" exposure="1.1"></model-viewer>
+        <model-viewer class="prop bg-prop" id="bgBerry2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" disable-zoom interaction-prompt="none" style="right:6%;bottom:12%;width:90px;height:90px" shadow-intensity="0" exposure="1.1"></model-viewer>
+        <model-viewer class="prop leaf" id="leaf1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" disable-zoom interaction-prompt="none" style="left:12%;bottom:18%;width:180px;height:180px" shadow-intensity="0" exposure="1.1"></model-viewer>
+        <model-viewer class="prop leaf" id="leaf2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" disable-zoom interaction-prompt="none" style="right:10%;top:6%;width:150px;height:150px" shadow-intensity="0" exposure="1.1"></model-viewer>
+        <div id="can-wrap">
+          <model-viewer id="can" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb" alt="Crisp sparkling can"
+            camera-orbit="0deg 78deg 105%" field-of-view="28deg" disable-zoom disable-pan interaction-prompt="none"
+            environment-image="neutral" shadow-intensity="0.8" exposure="1.15" loading="eager"></model-viewer>
+        </div>
+        <model-viewer class="prop fg" id="fgBerry1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" disable-zoom interaction-prompt="none" style="left:18%;bottom:4%;width:160px;height:160px" shadow-intensity="0" exposure="1.1"></model-viewer>
+        <model-viewer class="prop fg" id="fgBerry2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb" disable-zoom interaction-prompt="none" style="right:14%;top:10%;width:140px;height:140px" shadow-intensity="0" exposure="1.1"></model-viewer>
+      </div>
+      <div class="flavor-pick" id="flavors">
+        <h2>Pick a can</h2>
+        <button class="card active" type="button" data-flavor="classic">
+          <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="">
+          <div><h3>Classic</h3><span>Cherry leaf &amp; botanicals</span></div>
+        </button>
+        <button class="card" type="button" data-flavor="blue">
+          <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="">
+          <div><h3>Blue Lime</h3><span>Blueberry &amp; citrus zest</span></div>
+        </button>
+      </div>
+    </div>
+    <p class="scroll-cue">Scroll</p>
+  </section>
+
+  <section class="panel" id="flavors-full" aria-labelledby="flavors-heading">
+    <div class="panel-inner">
+      <h2 id="flavors-heading">Three ways to chill</h2>
+      <p class="panel-lead">Every Crisp can is kettle-crafted, carbonated soft, and finished without sugar alcohols or artificial dyes.</p>
+      <div class="flavor-grid">
+        <article class="flavor-tile">
+          <h3>Classic</h3>
+          <p>Bright cherry leaf on a mineral spring base. Our original pour—crisp finish, zero aftertaste.</p>
+          <span class="tag">12 oz · 0g sugar</span>
+        </article>
+        <article class="flavor-tile">
+          <h3>Blue Lime</h3>
+          <p>Wild blueberry with a razor of lime. Switches the hero can to our deep cobalt label.</p>
+          <span class="tag">Limited run</span>
+        </article>
+        <article class="flavor-tile">
+          <h3>Variety pack</h3>
+          <p>Mixed case for first pours—six of each, shipped cold. Subscribe and skip anytime.</p>
+          <span class="tag">Ships weekly</span>
+        </article>
       </div>
     </div>
   </section>
 
-  <div class="glow"></div>
+  <section class="panel" id="story" aria-labelledby="story-heading">
+    <div class="panel-inner story-split">
+      <div>
+        <h2 id="story-heading">Brewed slow, poured fast</h2>
+        <p>Crisp started in a Portland garage with a SodaStream, a mortar and pestle, and a refusal to use sucralose. We steep whole botanicals, filter twice, and carbonate at 3.2 volumes so the bubble stays tiny and the flavor stays honest.</p>
+        <p>Today we brew in small batches for stockists who care about ingredient labels as much as we do—grocers, bottle shops, and neighborhood cafés with fridge space to spare.</p>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:12px">Inside every can</p>
+        <div class="story-stats">
+          <div><strong>0g</strong> added sugar</div>
+          <div><strong>12</strong> botanicals</div>
+          <div><strong>48hr</strong> steep time</div>
+          <div><strong>100%</strong> recyclable</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- BG berries (blurred, behind can) -->
-  <model-viewer class="prop bg-prop" id="bgBerry1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb" disable-zoom interaction-prompt="none" orientation="0 0 0" style="left:30%;top:14%;width:150px;height:150px" shadow-intensity="0" exposure="1.1"></model-viewer>
-  <model-viewer class="prop bg-prop" id="bgBerry2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" disable-zoom interaction-prompt="none" style="left:62%;top:72%;width:140px;height:140px" shadow-intensity="0" exposure="1.1"></model-viewer>
+  <section class="panel" id="stockists" aria-labelledby="stockists-heading">
+    <div class="panel-inner">
+      <h2 id="stockists-heading">Where to grab a can</h2>
+      <p class="panel-lead">Available chilled in select cities. Ask the beer buyer—we sit next to the craft seltzers.</p>
+      <div class="stockist-list">
+        <div class="stockist"><strong>Rainier Provisions</strong><span>Seattle · Portland</span></div>
+        <div class="stockist"><strong>Field &amp; Vine Markets</strong><span>SF Bay · LA</span></div>
+        <div class="stockist"><strong>Harbor Goods Co-op</strong><span>Chicago · Detroit</span></div>
+        <div class="stockist"><strong>Become a stockist</strong><span>hello@drinkcrisp.com</span></div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Leaves -->
-  <model-viewer class="prop leaf" id="leaf1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" disable-zoom interaction-prompt="none" style="left:34%;top:60%;width:260px;height:260px" shadow-intensity="0" exposure="1.1"></model-viewer>
-  <model-viewer class="prop leaf" id="leaf2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" disable-zoom interaction-prompt="none" style="left:58%;top:8%;width:220px;height:220px" shadow-intensity="0" exposure="1.1"></model-viewer>
-
-  <!-- Center can -->
-  <div id="can-wrap">
-    <model-viewer id="can" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb" alt="Pure Zero soda can"
-      camera-orbit="0deg 78deg 105%" min-camera-orbit="auto auto 105%" max-camera-orbit="auto auto 105%"
-      field-of-view="28deg" disable-zoom disable-pan interaction-prompt="none"
-      environment-image="neutral" shadow-intensity="0.8" exposure="1.15" loading="eager" reveal="auto"></model-viewer>
-  </div>
-
-  <!-- FG berries -->
-  <model-viewer class="prop fg" id="fgBerry1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" disable-zoom interaction-prompt="none" style="left:40%;top:70%;width:230px;height:230px" shadow-intensity="0" exposure="1.1"></model-viewer>
-  <model-viewer class="prop fg" id="fgBerry2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb" disable-zoom interaction-prompt="none" style="left:55%;top:24%;width:200px;height:200px" shadow-intensity="0" exposure="1.1"></model-viewer>
-
-  <!-- Flavor carousel -->
-  <aside class="flavors" id="flavors">
-    <div class="flavors-title">Choose flavor</div>
-    <button class="card active" data-flavor="classic" id="card-classic">
-      <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Classic">
-      <div><h3>Classic</h3><span>Crisp cherry-leaf</span></div>
-    </button>
-    <button class="card" data-flavor="blue" id="card-blue">
-      <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Zero Lime">
-      <div><h3>Zero Lime</h3><span>Blueberry &amp; lime zest</span></div>
-    </button>
-  </aside>
-
-  <div class="scroll-hint">Move your cursor</div>
+  <section class="cta-band" id="find">
+    <h2>Find Crisp near you</h2>
+    <p>Enter your ZIP on our map—or order a chilled variety pack direct.</p>
+    <button class="cta" type="button">Shop variety pack</button>
+  </section>
 </main>
+
+<footer class="site-footer">
+  <div class="footer-row">
+    <a class="logo" href="#" aria-label="Crisp home">Crisp</a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#story">Story</a>
+      <a href="#stockists">Stockists</a>
+      <a href="#">Instagram</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <p style="font-size:14px;opacity:.55">© 2026 Crisp Beverage Co.</p>
+  </div>
+</footer>
 
 <script>
 (function () {
-  var ASSET_BASE = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d';
-
-  var TEXTURES = {
-    classic: ASSET_BASE + '/green%20base%20color.jpg',
-    blue: ASSET_BASE + '/blue%20base%20color.jpg'
-  };
-
+  var ASSET = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d';
+  var TEX = { classic: ASSET + '/green%20base%20color.jpg', blue: ASSET + '/blue%20base%20color.jpg' };
   var can = document.getElementById('can');
   var bgClassic = document.getElementById('bg-classic');
   var bgBlue = document.getElementById('bg-blue');
-  var cards = document.querySelectorAll('.card');
+  var cards = document.querySelectorAll('.card[data-flavor]');
+  var cache = {};
+  var flavor = 'classic';
+  var ready = false;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = matchMedia('(hover: none)').matches;
 
-  /* ---------- Texture preload ---------- */
-  var textureCache = {};
-  var modelReady = false;
-  Object.keys(TEXTURES).forEach(function (k) {
-    var img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = TEXTURES[k];
+  Object.keys(TEX).forEach(function (k) {
+    var im = new Image(); im.crossOrigin = 'anonymous'; im.src = TEX[k];
   });
-  var bubbleImg = new Image();
-  bubbleImg.src = ASSET_BASE + '/bubble.png';
 
-  async function getTexture(key) {
-    if (!textureCache[key]) textureCache[key] = can.createTexture(TEXTURES[key]);
-    return textureCache[key];
+  async function tex(key) {
+    if (!cache[key]) cache[key] = can.createTexture(TEX[key]);
+    return cache[key];
   }
-  async function applyTexture(key) {
+  async function paint(key) {
     if (!can.model || !can.model.materials.length) return;
-    var tex = await getTexture(key);
-    can.model.materials.forEach(function (m) {
-      var name = (m.name || '').toLowerCase();
-      // Prefer a label/body material; fall back to first
-      if (can.model.materials.length === 1 || /label|body|can|base|soda|mat/.test(name) || m === can.model.materials[0]) {
-        m.pbrMetallicRoughness.baseColorTexture.setTexture(tex);
-      }
+    var t = await tex(key);
+    can.model.materials.forEach(function (m, i) {
+      if (i === 0 || /label|body|can/i.test(m.name || '')) m.pbrMetallicRoughness.baseColorTexture.setTexture(t);
     });
   }
-  can.addEventListener('load', function () {
-    modelReady = true;
-    applyTexture(currentFlavor);
-    gsap.from('#can-wrap', { y: 60, opacity: 0, duration: 1.2, ease: 'power3.out' });
-  });
-
-  /* ---------- Intro ---------- */
-  gsap.from('.hero-left > *', { y: 40, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', delay: .2 });
-  gsap.from('.flavors > *', { x: 50, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', delay: .5 });
-  gsap.from('header', { y: -40, opacity: 0, duration: .9, ease: 'power3.out' });
-
-  /* ---------- Flavor switching ---------- */
-  var currentFlavor = 'classic';
-  var switching = false;
-  var berryEls = ['bgBerry1', 'bgBerry2', 'fgBerry1', 'fgBerry2'].map(function (id) { return document.getElementById(id); });
-  var spin = { v: 0 };
-  var canYaw = 0; // base yaw (deg) applied on top of cursor tilt
-  var cursor = { x: 0, y: 0 }; // normalized -1..1
+  can.addEventListener('load', function () { ready = true; paint(flavor); });
 
   function switchFlavor(key) {
-    if (switching || key === currentFlavor) return;
-    switching = true;
-    var toBlue = key === 'blue';
-    currentFlavor = key;
+    if (key === flavor) return;
+    flavor = key;
     cards.forEach(function (c) { c.classList.toggle('active', c.dataset.flavor === key); });
-    document.documentElement.style.setProperty('--pink', '#fbcfe8');
-
-    var tl = gsap.timeline({ onComplete: function () { switching = false; } });
-
-    // 720° spin with ease
-    tl.to(spin, { v: spin.v + 720, duration: 1.6, ease: 'power3.inOut', onUpdate: function () { canYaw = spin.v; } }, 0);
-    tl.to('#can-wrap', { scale: 1.08, duration: .8, ease: 'power2.out', yoyo: true, repeat: 1 }, 0);
-
-    // Background cross-fade
-    tl.to(bgBlue, { opacity: toBlue ? 1 : 0, duration: 1.4, ease: 'power2.inOut' }, 0);
-
-    // Berries implode toward can center, swap, explode back
-    var cwrap = document.getElementById('can-wrap').getBoundingClientRect();
-    var cx = cwrap.left + cwrap.width / 2, cy = cwrap.top + cwrap.height / 2;
-    berryEls.forEach(function (b, i) {
-      var r = b.getBoundingClientRect();
-      var dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
-      tl.to(berryOffsets[i], { x: dx, y: dy, duration: .7, ease: 'power3.in' }, 0.05 * i);
-      tl.to(b, { scale: 0, opacity: 0, duration: .7, ease: 'power3.in' }, 0.05 * i);
-      tl.to(berryOffsets[i], { x: 0, y: 0, duration: 1.0, ease: 'back.out(1.6)' }, 0.85 + 0.05 * i);
-      tl.to(b, { scale: 1, opacity: b.classList.contains('bg-prop') ? .85 : 1, duration: 1.0, ease: 'back.out(1.6)' }, 0.85 + 0.05 * i);
-    });
-
-    // Texture swap at spin mid-point (can is edge-on / hidden by motion)
-    tl.call(function () { applyTexture(key); }, null, 0.8);
-
-    // Theme text accent glow
-    tl.fromTo('.hero-left h1', { filter: 'blur(0px)' }, { filter: 'blur(3px)', duration: .4, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 0.5);
+    var toBlue = key === 'blue';
+    if (typeof gsap !== 'undefined' && !reduced) {
+      gsap.to(bgBlue, { opacity: toBlue ? 1 : 0, duration: 1.1, ease: 'power2.inOut' });
+      gsap.fromTo('#can-wrap', { scale: 1 }, { scale: 1.06, duration: .35, yoyo: true, repeat: 1, ease: 'power2.out' });
+    } else {
+      bgBlue.style.opacity = toBlue ? '1' : '0';
+    }
+    paint(key);
   }
   cards.forEach(function (c) { c.addEventListener('click', function () { switchFlavor(c.dataset.flavor); }); });
 
-  /* ---------- Mouse parallax + repulsion (rAF) ---------- */
-  var mouse = { x: innerWidth / 2, y: innerHeight / 2 };
-  var berryOffsets = berryEls.map(function () { return { x: 0, y: 0 }; });
+  var berryIds = ['bgBerry1', 'bgBerry2', 'fgBerry1', 'fgBerry2', 'leaf1', 'leaf2'];
+  var props = berryIds.map(function (id, i) {
+    return { el: document.getElementById(id), depth: [12, -10, 36, 40, 22, -18][i], phase: i * 1.2 };
+  }).filter(function (p) { return p.el; });
 
-  var props = [];
-  function addProp(id, depth, spin, floatAmp, floatSpeed, phase, repel) {
-    var el = document.getElementById(id);
-    props.push({ el: el, depth: depth, spin: spin, amp: floatAmp, speed: floatSpeed, phase: phase,
-      x: 0, y: 0, vx: 0, vy: 0, rot: 0, repel: repel, idx: berryEls.indexOf(el) });
-  }
-  addProp('leaf1', 22, 6, 18, .0007, 0, 190);
-  addProp('leaf2', -18, -5, 22, .0006, 2, 190);
-  addProp('bgBerry1', -10, 4, 14, .0009, 1, 150);
-  addProp('bgBerry2', -12, -4, 16, .0008, 3, 150);
-  addProp('fgBerry1', 38, 8, 20, .001, 4, 220);
-  addProp('fgBerry2', 42, -7, 18, .0011, 5, 220);
-
-  window.addEventListener('pointermove', function (e) {
-    mouse.x = e.clientX; mouse.y = e.clientY;
-    cursor.x = (e.clientX / innerWidth) * 2 - 1;
-    cursor.y = (e.clientY / innerHeight) * 2 - 1;
-  });
-
-  var lastYaw = null, lastPitch = null;
-  function frame(t) {
-    // Can tilts toward cursor via cameraOrbit
-    if (modelReady) {
-      var yaw = canYaw + cursor.x * -28;
-      var pitch = 78 + cursor.y * 10;
-      // smooth
-      lastYaw = lastYaw === null ? yaw : lastYaw + (yaw - lastYaw) * .12;
-      lastPitch = lastPitch === null ? pitch : lastPitch + (pitch - lastPitch) * .12;
-      can.cameraOrbit = lastYaw.toFixed(2) + 'deg ' + lastPitch.toFixed(2) + 'deg 105%';
-    }
-
-    props.forEach(function (p) {
-      var r = p.el.getBoundingClientRect();
-      // rect includes our own transform; compute natural center by subtracting
-      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      var dx = cx - mouse.x, dy = cy - mouse.y;
-      var dist = Math.sqrt(dx * dx + dy * dy) || 1;
-      if (dist < p.repel) {
-        var f = (1 - dist / p.repel);
-        p.vx += (dx / dist) * f * 3.2;
-        p.vy += (dy / dist) * f * 3.2;
-      }
-      // spring back to rest offset
-      var targetX = cursor.x * p.depth;
-      var targetY = cursor.y * p.depth * .7;
-      p.vx += (targetX - p.x) * .035;
-      p.vy += (targetY - p.y) * .035;
-      p.vx *= .88; p.vy *= .88;
-      p.x += p.vx; p.y += p.vy;
-
-      var fy = Math.sin(t * p.speed + p.phase) * p.amp;
-      var fx = Math.cos(t * p.speed * .8 + p.phase) * p.amp * .5;
-      var extraX = 0, extraY = 0;
-      if (p.idx >= 0) { extraX = berryOffsets[p.idx].x; extraY = berryOffsets[p.idx].y; }
-      p.rot += p.spin * .004 + p.vx * .25;
-
-      // Preserve GSAP scale/opacity by only setting translate/rotate via CSS vars-free transform on x/y
-      gsap.set(p.el, { x: p.x + fx + extraX, y: p.y + fy + extraY, rotation: p.rot, force3D: true });
-
-      // Slowly turn the 3D prop itself
-      var o = ((t * .01 * (p.spin > 0 ? 1 : -1)) % 360);
-      p.el.cameraOrbit = o.toFixed(1) + 'deg 75deg auto';
+  if (!reduced && !coarse) {
+    var mx = 0, my = 0, yaw = 0, ly = null, lp = null;
+    window.addEventListener('pointermove', function (e) {
+      mx = (e.clientX / innerWidth) * 2 - 1;
+      my = (e.clientY / innerHeight) * 2 - 1;
     });
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-
-  /* ---------- Bubble generator (every 400ms) ---------- */
-  var bubbles = document.getElementById('bubbles');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(function () {
-      if (document.hidden) return;
-      var b = document.createElement('div');
-      b.className = 'bubble';
-      var size = gsap.utils.random(10, 54);
-      b.style.width = b.style.height = size + 'px';
-      b.style.left = gsap.utils.random(0, 100) + 'vw';
-      bubbles.appendChild(b);
-      var dur = gsap.utils.random(5, 10);
-      gsap.to(b, { opacity: gsap.utils.random(.35, .8), duration: .8 });
-      gsap.to(b, {
-        y: -(innerHeight + 160), x: gsap.utils.random(-60, 60), duration: dur, ease: 'none',
-        onComplete: function () { b.remove(); }
+    function loop(t) {
+      if (ready) {
+        var y = yaw + mx * -22, p = 78 + my * 8;
+        ly = ly == null ? y : ly + (y - ly) * .1;
+        lp = lp == null ? p : lp + (p - lp) * .1;
+        can.cameraOrbit = ly.toFixed(1) + 'deg ' + lp.toFixed(1) + 'deg 105%';
+      }
+      props.forEach(function (pr) {
+        var fx = Math.sin(t * .0008 + pr.phase) * 10;
+        var fy = Math.cos(t * .0007 + pr.phase) * 8;
+        pr.el.style.transform = 'translate3d(' + (mx * pr.depth + fx) + 'px,' + (my * pr.depth * .6 + fy) + 'px,0)';
       });
-      gsap.to(b, { opacity: 0, duration: 1, delay: dur - 1 });
-    }, 400);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   }
+
+  if (!reduced) {
+    var bubbles = document.getElementById('bubbles');
+    setInterval(function () {
+      if (document.hidden || !bubbles) return;
+      var b = document.createElement('div'); b.className = 'bubble';
+      var s = 12 + Math.random() * 36; b.style.width = b.style.height = s + 'px';
+      b.style.left = Math.random() * 100 + 'vw';
+      bubbles.appendChild(b);
+      if (typeof gsap !== 'undefined') {
+        gsap.to(b, { opacity: .5 + Math.random() * .35, duration: .6 });
+        gsap.to(b, { y: -(innerHeight + 120), duration: 6 + Math.random() * 5, ease: 'none', onComplete: function () { b.remove(); } });
+      }
+    }, 500);
+  }
+
   var burger = document.getElementById('burger');
   var drawer = document.getElementById('drawer');
-  if (burger && drawer) {
-    var setOpen = function (open) {
-      drawer.classList.toggle('open', open);
-      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    };
-    burger.addEventListener('click', function () { setOpen(!drawer.classList.contains('open')); });
-    drawer.querySelectorAll('[data-close]').forEach(function (a) {
-      a.addEventListener('click', function () { setOpen(false); });
-    });
+  function setDrawer(open) {
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
   }
+  burger.addEventListener('click', function () { setDrawer(!drawer.classList.contains('open')); });
+  drawer.querySelectorAll('[data-close]').forEach(function (el) {
+    el.addEventListener('click', function () { setDrawer(false); });
+  });
 })();
 </script>
 </body>

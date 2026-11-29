@@ -11,6 +11,6 @@
   <rect x="800" y="220" width="120" height="90" rx="12" fill="#0b8a78"/>
   <circle cx="860" cy="140" r="36" fill="#c8fff0"/>
   <text x="72" y="110" fill="#9fe8d8" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">IZDEN DEMO</text>
-  <text x="72" y="420" fill="#f4fffb" font-family="Arial Black,Arial,sans-serif" font-size="72">FIZZ</text>
-  <text x="72" y="480" fill="#b5e8dc" font-family="Arial,sans-serif" font-size="26">3D kutu · aroma switch</text>
+  <text x="72" y="420" fill="#f4fffb" font-family="Arial Black,Arial,sans-serif" font-size="72">CRISP</text>
+  <text x="72" y="480" fill="#b5e8dc" font-family="Arial,sans-serif" font-size="26">Zero sugar · sparkling</text>
 </svg>

@@ -1,118 +1,391 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loopstack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Loopform — Think. Build. Repeat.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;min-height:100vh;overflow:hidden;position:relative;cursor:none}
-*{cursor:none!important}
-#top-gradient{position:fixed;top:-30vh;left:0;width:100vw;height:auto;display:block;z-index:0;pointer-events:none}
-.video-container{position:fixed;bottom:0;left:0;width:100vw;height:90vh;overflow:hidden;z-index:-1}
-#bg-video{width:100%;height:110%;object-fit:cover;display:block}
-.hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:6vh;width:95%;max-width:1100px;margin:0 auto}
-.hero-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:400;color:#fff;line-height:1.15;margin-bottom:2.2rem;letter-spacing:-.015em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
-.hero-title .word-wrapper{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.15em;margin-bottom:-.15em}
-.hero-title .word-inner{display:inline-block;opacity:0;transform:translateY(105%);filter:blur(20px);animation:word-reveal-mask 1.3s cubic-bezier(.05,.9,.1,1) forwards}
-@keyframes word-reveal-mask{0%{opacity:0;transform:translateY(105%);filter:blur(20px)}30%{opacity:1}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
-.hero-btn{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:500;letter-spacing:.02em;color:#fff;background:#000;border:1px solid rgba(255,255,255,.18);padding:1.3rem 2.5rem;border-radius:9999px;display:inline-flex;align-items:center;gap:.9rem;cursor:pointer;transition:all .3s cubic-bezier(.16,1,.3,1);box-shadow:0 4px 25px rgba(0,0,0,.4);outline:none}
-.hero-btn:hover{background:#fff;color:#000;border-color:#fff;transform:translateY(-2px);box-shadow:0 6px 30px rgba(0,0,0,.3)}
-.blinking-dot{width:10px;height:10px;background:#39FF14;border-radius:50%;position:relative;display:inline-block;animation:pulse-glow 2s infinite ease-in-out}
-.blinking-dot::after{content:'';position:absolute;inset:-5px;background:rgba(57,255,20,.45);border-radius:50%;animation:wave-expand 2s infinite ease-in-out}
-@keyframes pulse-glow{0%,100%{opacity:.5;transform:scale(.85);box-shadow:0 0 4px rgba(57,255,20,.3)}50%{opacity:1;transform:scale(1.1);box-shadow:0 0 12px rgba(57,255,20,.9)}}
-@keyframes wave-expand{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.3);opacity:0}}
-.footer-container{position:fixed;top:50vh;left:20px;right:20px;width:calc(100vw - 40px);transform:translateY(-50%);z-index:3;display:flex;flex-direction:column}
-.footer-top{display:flex;justify-content:space-between;align-items:flex-end;width:100%;padding:0 5px}
-.footer-title{font-family:'General Sans',-apple-system,sans-serif;font-size:1.4rem;font-weight:400;color:#fff;letter-spacing:-.015em;margin:0}
-.footer-divider{border:none;height:1px;background:rgba(255,255,255,.2);margin:1.6rem 0;width:100%}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0 5px;gap:1rem;flex-wrap:wrap}
-.footer-socials{display:flex;gap:1.25rem;align-items:center;flex:1}
-.social-icon{color:rgba(255,255,255,.55);transition:all .3s cubic-bezier(.16,1,.3,1);display:inline-flex;text-decoration:none}
-.social-icon:hover{color:#fff;transform:translateY(-2px)}
-.footer-links{display:flex;gap:clamp(1rem,3vw,2.8rem);justify-content:center;align-items:center;flex:2;flex-wrap:wrap}
-.footer-link{font-family:'Outfit',sans-serif;font-size:.95rem;color:#fff;text-decoration:none;letter-spacing:.03em;transition:opacity .3s,transform .3s}
-.footer-link:hover{opacity:.75;transform:translateY(-1px)}
-.footer-copyright{font-family:'Outfit',sans-serif;font-size:.95rem;color:rgba(255,255,255,.45);text-align:right;flex:1;letter-spacing:.02em}
-.footer-logo-wrap{position:fixed;bottom:20px;left:0;right:0;width:100%;padding:0 20px;display:flex;justify-content:center;align-items:center;z-index:3}
-.footer-logo-text{font-family:'General Sans',-apple-system,sans-serif;font-size:21.9vw;font-weight:400;color:#fff;letter-spacing:-.03em;margin-right:-.03em;transform:translateX(-20px);line-height:.8;text-align:center;width:100%;pointer-events:none;opacity:.95;white-space:nowrap}
-.footer-logo-text .letter-wrapper{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:.8}
-.footer-logo-text .letter-inner{display:inline-block;opacity:0;transform:translateX(-105%);filter:blur(20px);animation:letter-reveal-mask 1.2s cubic-bezier(.05,.9,.1,1) forwards}
-@keyframes letter-reveal-mask{0%{opacity:0;transform:translateX(-105%);filter:blur(20px)}25%{opacity:1}100%{opacity:.95;transform:translateX(0);filter:blur(0)}}
-.glass-cursor-card{position:fixed;top:0;left:0;z-index:99999;pointer-events:none;padding:.75rem 1.5rem;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:9999px;box-shadow:inset 0 1px 0 0 rgba(255,255,255,.15);transform:translate(-50%,-50%) scale(0);opacity:0;will-change:transform,opacity;transition:opacity .4s cubic-bezier(.16,1,.3,1)}
-.glass-cursor-card.active{opacity:1}
-.cursor-card-text{font-family:'General Sans',-apple-system,sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.06em;color:#39FF14;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 8px rgba(57,255,20,.45)}
-.cursor-card-text .text-white{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25)}
-.cursor-ring-outline{position:fixed;top:0;left:0;width:48px;height:48px;border:1.5px solid rgba(255,255,255,.45);border-radius:50%;z-index:99998;pointer-events:none;transform:translate(-50%,-50%) scale(0);opacity:0;will-change:transform,opacity;transition:opacity .4s cubic-bezier(.16,1,.3,1),border-color .4s ease}
-.cursor-ring-outline.active{opacity:1}
-.cursor-ring-outline.expanded{border-color:rgba(255,255,255,.15)}
-@media (max-width:720px){
-  body{cursor:auto}*{cursor:auto!important}
-  .glass-cursor-card,.cursor-ring-outline{display:none}
-  .footer-bottom{flex-direction:column;align-items:flex-start}
-  .footer-copyright{text-align:left}
-  .footer-logo-text{font-size:16vw;transform:none}
+:root {
+  --bg: #050505;
+  --surface: #111;
+  --line: rgba(255,255,255,.12);
+  --text: #f5f5f2;
+  --muted: rgba(245,245,242,.62);
+  --accent: #9be870;
+  --accent-dim: rgba(155,232,112,.35);
+  --pad: clamp(3.5rem, 9vw, 6.5rem);
+  --touch: 44px;
 }
-@media (prefers-reduced-motion:reduce){
-  .hero-title .word-inner,.footer-logo-text .letter-inner{animation:none;opacity:1;transform:none;filter:none}
-  .blinking-dot,.blinking-dot::after{animation:none}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+body.has-cursor { cursor: none; }
+body.has-cursor a, body.has-cursor button { cursor: none; }
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  padding: max(14px, env(safe-area-inset-top)) clamp(16px, 4vw, 32px) 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: linear-gradient(180deg, rgba(5,5,5,.9) 0%, transparent 100%);
+}
+.brand {
+  font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.1rem;
+  letter-spacing: -.02em; color: var(--text); text-decoration: none;
+  min-height: var(--touch); display: inline-flex; align-items: center;
+}
+.nav { display: flex; gap: clamp(16px, 3vw, 28px); align-items: center; }
+.nav a {
+  font-size: .9rem; font-weight: 500; color: var(--muted); text-decoration: none;
+  min-height: var(--touch); display: inline-flex; align-items: center;
+}
+.nav a:hover, .nav a:focus-visible { color: var(--text); }
+.pill-btn {
+  font-family: 'Outfit', sans-serif; font-size: .9rem; font-weight: 600;
+  padding: 12px 22px; min-height: var(--touch); border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--text);
+}
+.pill-btn--solid { background: var(--accent); color: #0a1406; border-color: transparent; }
+.pill-btn:hover { filter: brightness(1.06); }
+.menu-btn {
+  display: none; width: var(--touch); height: var(--touch); border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(0,0,0,.5); color: var(--text);
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.menu-btn span { width: 16px; height: 1.5px; background: currentColor; display: block; }
+.drawer {
+  position: fixed; inset: 0; z-index: 45; background: rgba(5,5,5,.97);
+  padding: 100px 28px 40px; display: flex; flex-direction: column; gap: 8px;
+  opacity: 0; pointer-events: none; transition: opacity .25s ease;
+}
+.drawer.open { opacity: 1; pointer-events: auto; }
+.drawer a {
+  font-family: 'Outfit', sans-serif; font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 600; color: var(--text); text-decoration: none; padding: 14px 0;
+  min-height: var(--touch);
+}
+.hero {
+  position: relative; min-height: 100svh; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 120px clamp(20px, 5vw, 48px) 80px; overflow: hidden;
+}
+.hero-media {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-media img.top-fade {
+  position: absolute; top: 0; left: 0; width: 100%; height: auto; z-index: 2; pointer-events: none;
+}
+.hero-media video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  opacity: .55;
+}
+.hero-media::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, transparent 20%, rgba(5,5,5,.75) 70%),
+    linear-gradient(180deg, rgba(5,5,5,.4) 0%, var(--bg) 92%);
+  z-index: 1;
+}
+.hero-inner { position: relative; z-index: 2; max-width: 720px; }
+.hero-kicker {
+  font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Outfit', sans-serif; font-weight: 600;
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem); line-height: 1.12;
+  letter-spacing: -.03em; margin-bottom: 22px;
+}
+.hero-lead { color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.15rem); margin-bottom: 32px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.dot-live {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-dim); display: inline-block; flex: none;
+}
+section.block {
+  padding: var(--pad) clamp(20px, 5vw, 48px);
+  border-top: 1px solid var(--line);
+}
+.wrap { width: min(1080px, 100%); margin: 0 auto; }
+.section-label {
+  font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 12px;
+}
+.block h2 {
+  font-family: 'Outfit', sans-serif; font-weight: 600;
+  font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -.03em; margin-bottom: 14px;
+}
+.block .lead { color: var(--muted); max-width: 52ch; margin-bottom: 2.5rem; }
+.feature-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;
+}
+.feature {
+  padding: 28px; border-radius: 20px; border: 1px solid var(--line);
+  background: var(--surface);
+}
+.feature h3 {
+  font-family: 'Outfit', sans-serif; font-size: 1.15rem; margin-bottom: 10px;
+}
+.feature p { font-size: .95rem; color: var(--muted); }
+.steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
+  counter-reset: step;
+}
+.step {
+  position: relative; padding-top: 8px;
+  border-top: 2px solid var(--accent);
+}
+.step::before {
+  counter-increment: step; content: counter(step, decimal-leading-zero);
+  font-family: 'Outfit', sans-serif; font-size: .8rem; font-weight: 600;
+  color: var(--accent); display: block; margin-bottom: 12px;
+}
+.step h3 { font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 8px; }
+.step p { font-size: .92rem; color: var(--muted); }
+.pricing-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+}
+.tier {
+  padding: 28px; border-radius: 20px; border: 1px solid var(--line);
+  background: linear-gradient(165deg, #161616 0%, #0c0c0c 100%);
+}
+.tier--focus { border-color: rgba(155,232,112,.45); box-shadow: 0 0 0 1px rgba(155,232,112,.15); }
+.tier h3 { font-family: 'Outfit', sans-serif; font-size: 1.2rem; margin-bottom: 6px; }
+.tier .price {
+  font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 600;
+  margin: 12px 0 16px; letter-spacing: -.02em;
+}
+.tier ul { list-style: none; font-size: .9rem; color: var(--muted); display: grid; gap: 8px; margin-bottom: 20px; }
+.tier li::before { content: '—'; color: var(--accent); margin-right: 8px; }
+.site-footer {
+  padding: 48px clamp(20px, 5vw, 48px) max(32px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.footer-grid {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-end;
+}
+.footer-big {
+  font-family: 'Outfit', sans-serif; font-size: clamp(3rem, 14vw, 7rem);
+  font-weight: 600; letter-spacing: -.04em; line-height: .9; opacity: .95;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.footer-links a {
+  color: var(--muted); text-decoration: none; font-size: .9rem; min-height: var(--touch);
+  display: inline-flex; align-items: center;
+}
+.copy { font-size: .85rem; color: rgba(245,245,242,.4); margin-top: 28px; }
+.cursor-ring, .cursor-label {
+  position: fixed; top: 0; left: 0; z-index: 99; pointer-events: none;
+  opacity: 0; transition: opacity .3s ease;
+}
+.cursor-ring {
+  width: 44px; height: 44px; border: 1.5px solid rgba(255,255,255,.4);
+  border-radius: 50%; transform: translate(-50%, -50%);
+}
+.cursor-label {
+  padding: 10px 16px; border-radius: 999px;
+  background: rgba(255,255,255,.08); border: 1px solid var(--line);
+  backdrop-filter: blur(10px); font-size: .75rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+  transform: translate(-50%, -50%);
+}
+.cursor-on .cursor-ring, .cursor-on .cursor-label { opacity: 1; }
+@media (max-width: 768px) {
+  .nav, .top-bar .pill-btn--desk { display: none; }
+  .menu-btn { display: inline-flex; }
+  .hero-media video { object-position: center 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot-live { animation: none !important; box-shadow: none; }
+  .hero-media video { display: none; }
+  .hero-media::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 60% 80%, rgba(155,232,112,.12), transparent 50%),
+      linear-gradient(180deg, #0a0a0a, var(--bg));
+    z-index: 0;
+  }
 }
 </style>
 </head>
 <body>
-<img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/loopstack-f8c64439bf/black_gradient.svg" alt="" id="top-gradient">
-<main class="hero-content">
-  <h1 class="hero-title">Apply Now to be part <br> of the closed beta</h1>
-  <button class="hero-btn" type="button"><span class="btn-text">Book a demo</span><span class="blinking-dot"></span></button>
-</main>
-<footer class="footer-container">
-  <div class="footer-top">
-    <h2 class="footer-title">Stay in Touch</h2>
-    <h2 class="footer-title quote">Think. Build. Repeat.</h2>
-  </div>
-  <hr class="footer-divider">
-  <div class="footer-bottom">
-    <div class="footer-socials">
-      <a href="#" aria-label="LinkedIn" class="social-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
-      <a href="#" aria-label="X" class="social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
-      <a href="#" aria-label="Instagram" class="social-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+<header class="top-bar">
+  <a class="brand" href="#">Loopform</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="pill-btn pill-btn--solid pill-btn--desk" type="button">Book a demo</button>
+  <button class="menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<div class="drawer" id="drawer" role="dialog" aria-label="Menu" aria-hidden="true">
+  <a href="#features" data-close>Features</a>
+  <a href="#how" data-close>How it works</a>
+  <a href="#pricing" data-close>Pricing</a>
+  <a href="#contact" data-close>Contact</a>
+  <button class="pill-btn pill-btn--solid" type="button" data-close style="margin-top:20px;align-self:flex-start">Book a demo</button>
+</div>
+
+<main>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-media" aria-hidden="true">
+      <img class="top-fade" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/loopstack-f8c64439bf/black_gradient.svg" alt="">
+      <video autoplay muted playsinline loop preload="metadata" id="hero-video">
+        <source src="https://api.getlayers.ai/storage/v1/object/public/public/assets/loopstack-f8c64439bf/flower.mp4" type="video/mp4">
+      </video>
     </div>
-    <nav class="footer-links">
-      <a href="#about" class="footer-link">About</a>
-      <a href="#features" class="footer-link">Features</a>
-      <a href="#pricing" class="footer-link">Pricing</a>
-      <a href="#contact" class="footer-link">Contact</a>
+    <div class="hero-inner">
+      <p class="hero-kicker">Closed beta · 2026</p>
+      <h1>Think. Build. Repeat.</h1>
+      <p class="hero-lead">Loopform turns messy feedback into shipped iterations—one workspace for specs, builds, and the loops your team actually runs.</p>
+      <div class="hero-actions">
+        <button class="pill-btn pill-btn--solid" type="button"><span class="dot-live"></span>&nbsp; Apply to beta</button>
+        <a class="pill-btn" href="#features">See the product</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features" aria-labelledby="feat-head">
+    <div class="wrap">
+      <p class="section-label">Features</p>
+      <h2 id="feat-head">Built for iteration, not slides</h2>
+      <p class="lead">Capture intent once, branch experiments safely, and merge what worked—without another status deck.</p>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>Loop boards</h3>
+          <p>Every hypothesis gets a lane: input, build, review, ship. Drag cards through states your team already uses.</p>
+        </article>
+        <article class="feature">
+          <h3>Spec sync</h3>
+          <p>Link Figma, GitHub, and Notion in one thread so context stays attached when the loop restarts.</p>
+        </article>
+        <article class="feature">
+          <h3>Signal digest</h3>
+          <p>Weekly roll-up of what moved, what stalled, and which loops are ready to close—no vanity metrics.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-head">
+    <div class="wrap">
+      <p class="section-label">How it works</p>
+      <h2 id="how-head">Three beats per loop</h2>
+      <p class="lead">Same rhythm whether you are prototyping UI, tuning infra, or running growth experiments.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Frame</h3>
+          <p>Write the bet in plain language. Attach constraints, owners, and a done-when line.</p>
+        </div>
+        <div class="step">
+          <h3>Build</h3>
+          <p>Spin a sandbox branch. Loopform tracks diffs and review notes beside the spec.</p>
+        </div>
+        <div class="step">
+          <h3>Repeat</h3>
+          <p>Ship or shelve with one click. The next loop inherits only what proved out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing" aria-labelledby="price-head">
+    <div class="wrap">
+      <p class="section-label">Pricing</p>
+      <h2 id="price-head">Start free, scale with loops</h2>
+      <p class="lead">Beta pricing locked for early teams. No per-seat tax on viewers.</p>
+      <div class="pricing-strip">
+        <article class="tier">
+          <h3>Starter</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>3 active loops</li>
+            <li>2 integrations</li>
+            <li>Community support</li>
+          </ul>
+          <button class="pill-btn" type="button" style="width:100%">Join waitlist</button>
+        </article>
+        <article class="tier tier--focus">
+          <h3>Team</h3>
+          <p class="price">$29<span style="font-size:1rem;color:var(--muted)">/seat</span></p>
+          <ul>
+            <li>Unlimited loops</li>
+            <li>Full integration pack</li>
+            <li>Priority onboarding</li>
+          </ul>
+          <button class="pill-btn pill-btn--solid" type="button" style="width:100%">Book a demo</button>
+        </article>
+        <article class="tier">
+          <h3>Studio</h3>
+          <p class="price">Custom</p>
+          <ul>
+            <li>SSO &amp; audit logs</li>
+            <li>Dedicated success</li>
+            <li>On-prem option</li>
+          </ul>
+          <button class="pill-btn" type="button" style="width:100%">Talk to us</button>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="section-label">Stay in touch</p>
+      <p class="footer-big" aria-hidden="true">Loopform</p>
+      <p class="copy">© 2026 Loopform Inc.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#">About</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="mailto:hello@loopform.app">hello@loopform.app</a>
     </nav>
-    <div class="footer-copyright">© 2026 Loopstack</div>
   </div>
 </footer>
-<div class="footer-logo-wrap"><h2 class="footer-logo-text">Loopstack</h2></div>
-<div class="video-container">
-  <video autoplay muted playsinline loop id="bg-video">
-    <source src="https://api.getlayers.ai/storage/v1/object/public/public/assets/loopstack-f8c64439bf/flower.mp4" type="video/mp4">
-  </video>
-</div>
-<div id="cursor-ring" class="cursor-ring-outline"></div>
-<div id="glass-card" class="glass-cursor-card"><span class="cursor-card-text"><span class="text-white">Say</span> Hello!</span></div>
+
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-label" id="cursor-label" aria-hidden="true">Explore</div>
+
 <script>
-document.addEventListener('DOMContentLoaded',()=>{
-  const logoText=document.querySelector('.footer-logo-text');
-  if(logoText){const text=logoText.textContent.trim();logoText.innerHTML='';[...text].forEach((char,i)=>{const w=document.createElement('span');w.className='letter-wrapper';const inner=document.createElement('span');inner.textContent=char===' '?'\u00a0':char;inner.className='letter-inner';inner.style.animationDelay=`${i*0.09}s`;w.appendChild(inner);logoText.appendChild(w);});}
-  const heroTitle=document.querySelector('.hero-title');
-  if(heroTitle){const text=heroTitle.innerHTML;const parts=text.split(/(\s+|<br\s*\/?>)/i);heroTitle.innerHTML='';let wi=0;parts.forEach(part=>{if(part.trim()===''){heroTitle.appendChild(document.createTextNode(' '));}else if(part.toLowerCase().startsWith('<br')){heroTitle.appendChild(document.createElement('br'));}else{const w=document.createElement('span');w.className='word-wrapper';const inner=document.createElement('span');inner.className='word-inner';inner.textContent=part;inner.style.animationDelay=`${wi*0.1}s`;wi++;w.appendChild(inner);heroTitle.appendChild(w);}});}
-  const glassCard=document.getElementById('glass-card');
-  const cursorRing=document.getElementById('cursor-ring');
-  if(!glassCard||!cursorRing||window.matchMedia('(hover:none)').matches)return;
-  let mouseX=innerWidth/2,mouseY=innerHeight/2,cardX=mouseX,cardY=mouseY,ringX=mouseX,ringY=mouseY,isFirst=true,scale=0,targetScale=0,hoverBtn=false;
-  document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;if(isFirst){cardX=mouseX;cardY=mouseY;ringX=mouseX;ringY=mouseY;isFirst=false;glassCard.classList.add('active');cursorRing.classList.add('active');}if(!hoverBtn)targetScale=1;});
-  document.addEventListener('mouseleave',()=>targetScale=0);
-  document.addEventListener('mouseenter',()=>{if(!hoverBtn)targetScale=1;});
-  const btn=document.querySelector('.hero-btn');
-  if(btn){btn.addEventListener('mouseenter',()=>{hoverBtn=true;targetScale=0;cursorRing.classList.add('expanded');});btn.addEventListener('mouseleave',()=>{hoverBtn=false;targetScale=1;cursorRing.classList.remove('expanded');});}
-  (function tick(){cardX+=(mouseX-cardX)*.08;cardY+=(mouseY-cardY)*.08;ringX=mouseX;ringY=mouseY;scale+=(targetScale-scale)*.15;const rs=cursorRing.classList.contains('expanded')?1.6*scale:scale;glassCard.style.transform=`translate3d(${cardX}px,${cardY}px,0) translate(-50%,-50%) scale(${scale})`;cursorRing.style.transform=`translate3d(${ringX}px,${ringY}px,0) translate(-50%,-50%) scale(${rs})`;requestAnimationFrame(tick);})();
-});
+(function () {
+  var menu = document.getElementById('menu');
+  var drawer = document.getElementById('drawer');
+  function setMenu(open) {
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menu.addEventListener('click', function () { setMenu(!drawer.classList.contains('open')); });
+  drawer.querySelectorAll('[data-close]').forEach(function (el) {
+    el.addEventListener('click', function () { setMenu(false); });
+  });
+
+  var ring = document.getElementById('cursor-ring');
+  var label = document.getElementById('cursor-label');
+  var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (finePointer && !reduced && ring && label) {
+    document.body.classList.add('has-cursor', 'cursor-on');
+    var mx = innerWidth / 2, my = innerHeight / 2, lx = mx, ly = my;
+    document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
+    (function tick() {
+      lx += (mx - lx) * .14; ly += (my - ly) * .14;
+      ring.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) translate(-50%,-50%)';
+      label.style.transform = 'translate3d(' + lx + 'px,' + ly + 'px,0) translate(-50%,-50%)';
+      requestAnimationFrame(tick);
+    })();
+  }
+})();
 </script>
 </body>
 </html>

@@ -6,6 +6,6 @@
   <circle cx="860" cy="210" r="28" fill="#c9a66b"/>
   <path d="M820,300 Q860,340 900,300" fill="none" stroke="#5c4428" stroke-width="6"/>
   <text x="72" y="110" fill="#c9a66b" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">IZDEN DEMO</text>
-  <text x="72" y="400" fill="#fff6ed" font-family="Arial Black,Arial,sans-serif" font-size="56">LAOCOÖN</text>
-  <text x="72" y="460" fill="#a89070" font-family="Arial,sans-serif" font-size="24">Bronz at · WebGL orbit</text>
+  <text x="72" y="400" fill="#fff6ed" font-family="Arial Black,Arial,sans-serif" font-size="56">EQUUS</text>
+  <text x="72" y="460" fill="#a89070" font-family="Arial,sans-serif" font-size="24">Bronze horse · gallery</text>
 </svg>

@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kimi Antonelli — GRIDO1 Racing</title>
-<meta name="description" content="Official driver profile — Kimi Antonelli, Mercedes-AMG PETRONAS F1 Team.">
+<title>GRIDO1 — Driver Profile</title>
+<meta name="description" content="GRIDO1 — motorsport driver profile. Season stats, timeline, paddock notes.">
 <meta name="theme-color" content="#090a0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js","lenis":"https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs"}}</script>
 <style>
 :root{--ice:#f7fafb;--ink:#090a0b;--cyan:#02d2e3;--muted:#5c6369;--line:rgba(9,10,11,.1);--pad:clamp(18px,4.5vw,56px);--nav:64px;--ease:cubic-bezier(.22,1,.36,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ice);color:var(--ink);scroll-behavior:auto}
-html.lenis,html.lenis body{height:auto}
 body{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;border:0;background:0;cursor:pointer}
@@ -23,176 +20,148 @@ img{max-width:100%;display:block}
 h1,h2,h3{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:-.02em;text-transform:uppercase;line-height:.95}
 .mono{font-variant-numeric:tabular-nums}
 
-/* veil */
-#veil{position:fixed;inset:0;z-index:200;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .5s ease,visibility .5s}
-#veil.off{opacity:0;visibility:hidden;pointer-events:none}
-.veil-helm{width:min(170px,38vw);aspect-ratio:434/512;position:relative;-webkit-mask-image:var(--mask);mask-image:var(--mask);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
-.veil-fill{position:absolute;inset:0;background:linear-gradient(180deg,var(--cyan),#019aaa);transform-origin:top;transform:scaleY(var(--p,0));transition:transform .12s linear}
-.veil-meter{position:fixed;left:var(--pad);right:var(--pad);bottom:22px;height:4px;background:rgba(247,250,251,.12);border-radius:99px;overflow:hidden}
-.veil-meter i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--cyan);border-radius:inherit;transition:width .12s linear}
-
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:90;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);mix-blend-mode:difference;color:var(--ice);transition:background .35s}
-.nav.solid{background:rgba(9,10,11,.88);mix-blend-mode:normal;backdrop-filter:blur(14px);border-bottom:1px solid rgba(247,250,251,.08)}
-.nav img{height:22px;width:auto}
-.nav-links{display:flex;gap:8px;align-items:center}
-.nav a{padding:10px 14px;font-size:.88rem;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
-.nav a:not(.cta):hover{background:rgba(247,250,251,.08)}
-.cta{background:var(--cyan);color:var(--ink);font-weight:600}
-.burger{display:none;width:44px;height:44px;border:1px solid rgba(247,250,251,.25);border-radius:50%;position:relative}
-.burger i{position:absolute;left:13px;right:13px;height:1.5px;background:currentColor}
+.nav{position:fixed;top:0;left:0;right:0;z-index:90;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(9,10,11,.9);backdrop-filter:blur(12px);border-color:rgba(247,250,251,.08);color:var(--ice)}
+.nav .logo{font-family:Oswald,sans-serif;font-size:1.15rem;letter-spacing:.22em;font-weight:700}
+.nav .logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav a.nav-a{padding:10px 14px;font-size:.88rem;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+.nav a.cta{background:var(--cyan);color:var(--ink);font-weight:600}
+.burger{display:none;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;position:relative;min-width:44px}
+.burger i{position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .3s,opacity .3s}
 .burger i:first-child{top:17px}.burger i:last-child{top:26px}
+.burger.open i:first-child{transform:translateY(4.5px) rotate(45deg)}
+.burger.open i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:85;background:rgba(9,10,11,.97);color:var(--ice);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + 32px) var(--pad) 48px;gap:20px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{font-family:Oswald;font-size:clamp(2rem,9vw,3rem);min-height:48px;display:flex;align-items:center}
+.drawer a.cta{color:var(--cyan)}
 
-/* sticky stack */
 .stack{position:relative}
 .panel{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column}
 .panel--hero{z-index:1;background:var(--ice)}
-.panel--season{z-index:2;background:var(--ink);color:var(--ice);margin-top:-12vh;padding-top:12vh}
+.panel--season{z-index:2;background:var(--ink);color:var(--ice);margin-top:-10vh;padding-top:10vh}
 .panel--timeline{z-index:3;background:var(--ink);color:var(--ice)}
 .panel--paddock{z-index:4;background:var(--ice);color:var(--ink)}
 .panel--foot{z-index:5;background:var(--ink);color:var(--ice)}
 
-/* hero */
 .hero-grid{flex:1;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,4vw,48px);padding:calc(var(--nav) + 28px) var(--pad) 48px;max-width:1440px;width:100%;margin:0 auto;align-items:center}
-.stage{position:relative;aspect-ratio:4/5;min-height:420px;border-radius:4px;overflow:hidden;background:var(--ink)}
-#contour{position:absolute;inset:0;width:100%;height:100%}
-#contour canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage .lines{position:absolute;inset:0;opacity:.35;mix-blend-mode:screen;pointer-events:none}
-.stage .portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transform:scale(1.03);transition:opacity 1s var(--ease),transform 1.4s var(--ease)}
-.stage.ready .portrait{opacity:1;transform:none}
-.copy h1{font-size:clamp(3rem,9.5vw,6.8rem);margin:10px 0 18px}
-.copy h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
-.copy h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
-.copy h1.in .w>span{transform:none}
-.copy h1 .w:nth-child(1)>span{transition-delay:.05s}.copy h1 .w:nth-child(2)>span{transition-delay:.12s}
-.meta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:26px;font-size:.92rem;color:var(--muted)}
-.meta span{display:inline-flex;gap:8px;align-items:center}
-.meta img{height:18px;width:auto}
-.panels{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:28px}
-.card{padding:18px 20px;border:1px solid var(--line);background:#fff;border-radius:6px;box-shadow:0 18px 50px -40px rgba(9,10,11,.35)}
-.card small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
-.card strong{font-family:Oswald;font-size:1.35rem;letter-spacing:.02em}
-.card .circuit{margin-top:10px;border-radius:4px;border:1px solid var(--line);overflow:hidden}
-.card .circuit img{width:100%;height:auto}
-.stats{display:grid;gap:8px}
-.stats div{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;border-top:1px solid var(--line);padding-top:8px}
-.stats span:last-child{font-weight:600;color:var(--ink)}
-.actions .btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;background:var(--ink);color:var(--ice);font-weight:600;font-size:.95rem;border-radius:4px;transition:transform .3s var(--ease),box-shadow .3s}
-.actions .btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px -16px var(--cyan)}
-.actions .btn img{width:18px;height:18px;filter:invert(1)}
-
-/* season */
-.season-inner{padding:clamp(48px,10vh,110px) var(--pad) clamp(56px,12vh,120px);max-width:1320px;margin:0 auto;width:100%}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+.stage{position:relative;aspect-ratio:4/5;min-height:360px;border-radius:4px;overflow:hidden;background:var(--ink)}
+.stage img.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,10,11,.5));pointer-events:none}
+.stage .accent-line{position:absolute;left:8%;right:8%;top:12%;height:2px;background:var(--cyan);opacity:.6;transform-origin:left;transform:scaleX(.4);animation:lineGrow 1.2s var(--ease) .4s forwards}
+@keyframes lineGrow{to{transform:scaleX(1)}}
+.copy h1{font-size:clamp(2.8rem,9vw,6.4rem);margin:10px 0 18px}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;display:inline-flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan)}
-.season h2{font-size:clamp(2.4rem,6vw,4.4rem);max-width:14ch;margin-bottom:28px}
-.season-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,48px);align-items:start}
-.season p{color:#b8c2c8;font-size:1.05rem;max-width:36em;font-weight:400}
+.meta{display:flex;flex-wrap:wrap;gap:14px 20px;margin-bottom:24px;font-size:.9rem;color:var(--muted)}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.meta .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.panels{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:24px}
+.card{padding:18px 20px;border:1px solid var(--line);background:#fff;border-radius:6px}
+.card small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+.card strong{font-family:Oswald;font-size:1.3rem}
+.stats div{display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid var(--line);font-size:.9rem}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--ink);color:var(--ice);font-weight:600;border-radius:4px}
+.btn:hover{box-shadow:0 12px 32px -14px var(--cyan)}
+
+.season-inner,.timeline-inner,.paddock-inner,.foot-inner{padding:clamp(48px,10vh,110px) var(--pad);max-width:1320px;margin:0 auto;width:100%}
+.season h2{font-size:clamp(2.2rem,6vw,4.2rem);max-width:14ch;margin-bottom:24px}
+.season-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,48px)}
+.season p{color:#b0bac0;font-size:1.02rem;max-width:36em}
 .plates{display:grid;gap:10px}
-.plates article{padding:18px 20px;border:1px solid rgba(2,210,227,.22);background:rgba(2,210,227,.04);border-radius:6px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.plates article{padding:18px;border:1px solid rgba(2,210,227,.25);background:rgba(2,210,227,.05);border-radius:6px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
 .plates strong{font-family:Oswald;font-size:2rem;color:var(--cyan)}
-.plates span{color:#9aa5ac;font-size:.86rem}
 
-/* timeline */
-.timeline-inner{padding:clamp(48px,8vh,96px) var(--pad) clamp(80px,14vh,140px);max-width:1320px;margin:0 auto}
-.timeline h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:10px}
-.timeline>p{color:#9aa5ac;max-width:32em;margin-bottom:40px}
-.tl-rail{position:relative;display:grid;gap:22px}
-.tl-rail::before{content:"";position:absolute;left:18px;top:8px;bottom:8px;width:2px;background:rgba(247,250,251,.18)}
-.row{display:grid;grid-template-columns:80px 1fr;gap:18px;align-items:center;opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.timeline h2{font-size:clamp(2rem,5vw,3.6rem);margin-bottom:8px}
+.timeline>p{color:#9aa5ac;max-width:32em;margin-bottom:36px}
+.tl-rail{display:grid;gap:22px;position:relative}
+.tl-rail::before{content:"";position:absolute;left:18px;top:8px;bottom:8px;width:2px;background:rgba(247,250,251,.15)}
+.row{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .row.in{opacity:1;transform:none}
-.row .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--cyan);background:var(--ink);margin-left:12px}
-.year{font-family:Oswald;font-size:2.2rem;color:var(--cyan)}
-.frame{border:1px solid #535450;background:rgba(255,255,255,.08);padding:8px;border-radius:2px}
-.frame img{width:100%;aspect-ratio:1420/1016;object-fit:cover;border-radius:1px}
-.caption{margin-top:10px;font-size:.92rem;color:#b0bac0}
+.row .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--cyan);margin:6px 0 0 10px}
+.year{font-family:Oswald;font-size:2rem;color:var(--cyan)}
+.frame{border:1px solid rgba(255,255,255,.15);padding:6px;border-radius:2px;background:rgba(0,0,0,.2)}
+.frame img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1px}
+.caption{margin-top:8px;font-size:.9rem;color:#b0bac0}
 
-/* paddock */
-.paddock-inner{padding:clamp(56px,10vh,120px) var(--pad);max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,56px);align-items:center}
-.paddock h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:14px}
-.paddock>p{color:var(--muted);margin-bottom:22px;max-width:34em}
-.paddock-fig{position:relative}
-.paddock-fig img{width:100%;border-radius:4px;border:1px solid var(--line)}
-.paddock-fig::after{content:"";position:absolute;inset:8%;border:1px solid rgba(2,210,227,.25);pointer-events:none}
-.rows{display:grid;gap:12px;margin-top:8px}
-.rows li{list-style:none;display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);min-height:44px}
-.rows img{width:22px;height:22px;opacity:.85}
+.paddock-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,48px);align-items:center}
+.paddock h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:12px}
+.paddock>p{color:var(--muted);margin-bottom:20px;max-width:34em}
+.rows{list-style:none;display:grid;gap:4px}
+.rows li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);min-height:44px}
+.rows .ic{width:22px;height:22px;border:1px solid var(--cyan);border-radius:2px;opacity:.7}
+.paddock-fig img{width:100%;border-radius:4px;border:1px solid var(--line);aspect-ratio:5/4;object-fit:cover}
 
-/* footer */
-.foot-inner{padding:clamp(56px,10vh,110px) var(--pad) 40px;max-width:1320px;margin:0 auto}
-.foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end}
-.foot h2{font-size:clamp(2.8rem,8vw,5.4rem);line-height:.9;margin-bottom:18px}
+.foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+.foot h2{font-size:clamp(2.4rem,8vw,5rem);line-height:.92;margin-bottom:14px}
 .foot h2 em{font-style:normal;color:var(--cyan)}
 .foot-shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.foot-shots img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;opacity:.92}
-.foot-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(247,250,251,.12);font-size:.82rem;color:#8b949a}
+.foot-shots img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.foot-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(247,250,251,.12);font-size:.82rem;color:#8b949a}
 
 @media(max-width:980px){
-  .hero-grid,.season-grid,.paddock-inner,.foot-grid{grid-template-columns:1fr}
-  .panels{grid-template-columns:1fr}
-  .nav-links{display:none}.burger{display:block}
+  .hero-grid,.season-grid,.paddock-inner,.foot-grid,.panels{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .burger{display:block}
   .panel--season{margin-top:-6vh;padding-top:6vh}
-  .stage{min-height:360px}
 }
 @media(prefers-reduced-motion:reduce){
-  .copy h1 .w>span,.row,.stage .portrait{transition:none;transform:none;opacity:1}
-  #veil{transition:none}
+  .row{opacity:1;transform:none;transition:none}
+  .stage .accent-line{animation:none;transform:scaleX(1)}
 }
 </style>
 </head>
 <body>
-<div id="veil" role="status" aria-live="polite" aria-busy="true" style="--mask:url('https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/helmet-mask.png');--p:0">
-  <div class="veil-helm" aria-hidden="true"><i class="veil-fill"></i></div>
-  <p class="sr">Loading driver experience</p>
-  <div class="veil-meter" aria-hidden="true"><i></i></div>
-</div>
-
 <header class="nav" id="nav">
-  <a href="#hero" aria-label="GRIDO1 home">
-    <img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/grido1-logo.webp" alt="GRIDO1" crossorigin="anonymous" width="120" height="28">
-  </a>
+  <a href="#hero" class="logo" aria-label="GRIDO1 home">GRID<span>O1</span></a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="#season">Season</a><a href="#timeline">Journey</a><a href="#paddock">Paddock</a>
-    <a class="cta" href="#footer">View profile</a>
+    <a class="nav-a" href="#season">Season</a>
+    <a class="nav-a" href="#timeline">Timeline</a>
+    <a class="nav-a" href="#paddock">Paddock</a>
+    <a class="nav-a cta" href="#footer">Profile</a>
   </nav>
-  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
 </header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a href="#hero" data-close>Home</a>
+  <a href="#season" data-close>Season</a>
+  <a href="#timeline" data-close>Timeline</a>
+  <a href="#paddock" data-close>Paddock</a>
+  <a href="#footer" class="cta" data-close>Profile</a>
+</div>
 
 <main class="stack">
   <section class="panel panel--hero" id="hero">
     <div class="hero-grid">
-      <div class="stage" id="stage">
-        <div id="contour" aria-hidden="true"></div>
-        <img class="lines" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/backdrop-lines.svg" alt="" crossorigin="anonymous">
-        <img class="portrait" id="portrait" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/scene/person-diffuse.webp" alt="Kimi Antonelli portrait" crossorigin="anonymous" width="1024" height="1024">
+      <div class="stage">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1551958219-ac7ae7597987?w=1200&q=80" alt="Driver portrait in racing suit" width="1024" height="1280" loading="eager">
+        <span class="accent-line" aria-hidden="true"></span>
       </div>
       <div class="copy">
-        <p class="eyebrow" style="color:var(--muted)">Mercedes-AMG · 2026</p>
-        <h1 id="name">
-          <span class="w"><span>KIMI</span></span>
-          <span class="w"><span>ANTONELLI</span></span>
-        </h1>
+        <p class="eyebrow" style="color:var(--muted)">Prototype Team · 2026</p>
+        <h1>Mateo<br>Rossi</h1>
         <div class="meta">
-          <span><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/flag-italy.webp" alt="" crossorigin="anonymous" width="24" height="16"> Italy</span>
-          <span><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/icon-rookie.svg" alt="" crossorigin="anonymous" width="18" height="18"> Rookie</span>
-          <span><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/mercedes-logo.webp" alt="" crossorigin="anonymous" width="18" height="18"> Mercedes</span>
+          <span><span class="dot" aria-hidden="true"></span> Italy</span>
+          <span><span class="dot" style="background:var(--ink)"></span> Rookie</span>
+          <span><span class="dot"></span> LMP2</span>
         </div>
         <div class="panels">
           <article class="card">
             <small>Next race</small>
-            <strong class="mono">Belgian GP · Spa</strong>
+            <strong class="mono">Spa · 6 Hours</strong>
             <time datetime="2026-07-27" class="mono" style="display:block;margin-top:6px;font-size:.88rem;color:var(--muted)">27 Jul 2026</time>
-            <div class="circuit"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/circuit-spa.webp" alt="" crossorigin="anonymous" width="312" height="199"></div>
+            <img src="https://images.unsplash.com/photo-1541443131878-44b3de5c9833?w=640&q=80" alt="Racing circuit aerial" style="margin-top:12px;border-radius:4px;width:100%;aspect-ratio:16/10;object-fit:cover" loading="lazy" width="640" height="400">
           </article>
           <article class="card stats">
             <small>2026 season</small>
-            <div><span>Championship</span><span class="mono">P8</span></div>
-            <div><span>Points</span><span class="mono">47</span></div>
-            <div><span>Best finish</span><span class="mono">P3</span></div>
-            <div><span>Poles</span><span class="mono">1</span></div>
+            <div><span>Championship</span><span class="mono">P6</span></div>
+            <div><span>Points</span><span class="mono">62</span></div>
+            <div><span>Best finish</span><span class="mono">P2</span></div>
+            <div><span>Poles</span><span class="mono">2</span></div>
           </article>
         </div>
-        <div class="actions"><a class="btn" href="#footer">View profile <img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/arrow-right.svg" alt="" crossorigin="anonymous" width="16" height="16"></a></div>
+        <a class="btn" href="#footer">Full profile →</a>
       </div>
     </div>
   </section>
@@ -202,11 +171,11 @@ h1,h2,h3{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:-.02em;tex
       <p class="eyebrow">Season so far</p>
       <h2>Pressure is the proving ground.</h2>
       <div class="season-grid">
-        <p>From the first Friday walk-through to Sunday's tyre deg curves, Kimi is learning the machine at race pace — extracting rhythm on damp tracks, holding the oversteer window, and feeding the race engineers clean delta on every stint.</p>
+        <p>From FP1 to the final stint, Rossi trades braking points for rhythm — keeping tyre surface temps inside a narrow window and giving engineers clean delta every pit cycle.</p>
         <div class="plates">
-          <article><strong class="mono">12</strong><div><b>Grands Prix</b><span>Points in eight of twelve</span></div><span class="mono">47 pts</span></article>
-          <article><strong class="mono">03</strong><div><b>Podiums</b><span>Monza · Silverstone · Melbourne</span></div><span class="mono">P3 best</span></article>
-          <article><strong class="mono">01</strong><div><b>Pole</b><span>Spa — first front row with Mercedes</span></div><span class="mono">FL: 1:41.2</span></article>
+          <article><strong class="mono">08</strong><div><b>Endurance rounds</b><span class="mono" style="display:block;font-size:.82rem;color:#9aa5ac">Points in seven of eight</span></div><span class="mono">62 pts</span></article>
+          <article><strong class="mono">03</strong><div><b>Podiums</b><span class="mono" style="display:block;font-size:.82rem;color:#9aa5ac">Spa · Monza · Portimão</span></div><span class="mono">P2 best</span></article>
+          <article><strong class="mono">02</strong><div><b>Poles</b><span class="mono" style="display:block;font-size:.82rem;color:#9aa5ac">Qualifying undercut pace</span></div><span class="mono">FL 1:41.9</span></article>
         </div>
       </div>
     </div>
@@ -214,17 +183,16 @@ h1,h2,h3{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:-.02em;tex
 
   <section class="panel panel--timeline timeline" id="timeline">
     <div class="timeline-inner">
-      <p class="eyebrow">From karts to F1</p>
+      <p class="eyebrow">Career arc</p>
       <h2>Every step, measured.</h2>
-      <p>Seven seasons of disciplined progression — karting winters in Italy, single-seater data days, and the Mercedes junior ladder into Formula 1.</p>
+      <p>Karting winters in Italy through prototype sports cars — measured progression into endurance prototypes.</p>
       <div class="tl-rail" id="tl">
-        <div class="row"><p class="year">2012</p><div><div class="frame"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2012.webp" alt="" crossorigin="anonymous" loading="lazy"></div><p class="caption">National karting — first cadet title, South Garda.</p></div></div>
-        <div class="row"><p class="year">2015</p><div><div class="frame"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2015.webp" alt="" crossorigin="anonymous" loading="lazy"></div><p class="caption">OK-Junior — European heats, learned raincraft early.</p></div></div>
-        <div class="row"><p class="year">2019</p><div><div class="frame"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2019.webp" alt="" crossorigin="anonymous" loading="lazy"></div><p class="caption">Formula 4 — first monocoque season, data-led debriefs.</p></div></div>
-        <div class="row"><p class="year">2021</p><div><div class="frame"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2021.webp" alt="" crossorigin="anonymous" loading="lazy"></div><p class="caption">FIA F3 — hung the car on the limit, caught junior DRS trains.</p></div></div>
-        <div class="row"><p class="year">2024</p><div><div class="frame"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2024.webp" alt="" crossorigin="anonymous" loading="lazy"></div><p class="caption">Formula 2 — tyre management wins, Mercedes sim miles stacked.</p></div></div>
-        <div class="row"><p class="year">2025</p><div><div class="frame"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2025.webp" alt="" crossorigin="anonymous" loading="lazy"></div><p class="caption">F1 tests — Sakhir night runs, aero feedback in the room.</p></div></div>
-        <div class="row"><p class="year">2026</p><div><div class="frame"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/timeline/2026.webp" alt="" crossorigin="anonymous" loading="lazy"></div><p class="caption">Formula 1 — rookie year with Mercedes-AMG PETRONAS.</p></div></div>
+        <div class="row"><p class="year">2014</p><div><div class="frame"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900&q=80" alt="" loading="lazy" width="900" height="562"></div><p class="caption">National karting — cadet title, South Garda.</p></div></div>
+        <div class="row"><p class="year">2017</p><div><div class="frame"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="" loading="lazy" width="900" height="562"></div><p class="caption">OK-Junior — European heats, raincraft in depth.</p></div></div>
+        <div class="row"><p class="year">2020</p><div><div class="frame"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=80" alt="" loading="lazy" width="900" height="562"></div><p class="caption">Formula 4 — first monocoque season, data-led debriefs.</p></div></div>
+        <div class="row"><p class="year">2023</p><div><div class="frame"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=900&q=80" alt="" loading="lazy" width="900" height="562"></div><p class="caption">GT3 — tyre management wins, night stint specialist.</p></div></div>
+        <div class="row"><p class="year">2025</p><div><div class="frame"><img src="https://images.unsplash.com/photo-1549406486-9e0bdf7c273c?w=900&q=80" alt="" loading="lazy" width="900" height="562"></div><p class="caption">LMP2 tests — aero feedback, fuel-save stints.</p></div></div>
+        <div class="row"><p class="year">2026</p><div><div class="frame"><img src="https://images.unsplash.com/photo-1551958219-ac7ae7597987?w=900&q=80" alt="" loading="lazy" width="900" height="562"></div><p class="caption">GRIDO1 factory seat — rookie endurance programme.</p></div></div>
       </div>
     </div>
   </section>
@@ -234,15 +202,17 @@ h1,h2,h3{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:-.02em;tex
       <div>
         <p class="eyebrow" style="color:var(--cyan)">From the paddock</p>
         <h2>Race report, in his words.</h2>
-        <p>Between briefings Kimi keeps the debrief tight — tyre surface temps, brake migration, where the overtake window opens on lap twelve. The team hears it in plain language; the engineers get numbers they can act on.</p>
+        <p>Between briefings the notes stay tight — brake migration, where the overtake opens on lap twelve, what the tyre surface did after the safety car.</p>
         <ul class="rows">
-          <li><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/paddock/icon-flag.svg" alt="" crossorigin="anonymous"> Nationals podium sweep <strong class="mono">11/12</strong></li>
-          <li><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/paddock/icon-bars.svg" alt="" crossorigin="anonymous"> Avg quali delta <strong class="mono">−0.18s</strong></li>
-          <li><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/paddock/icon-trophy.svg" alt="" crossorigin="anonymous"> Junior titles <strong class="mono">4</strong></li>
-          <li><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/paddock/icon-gauge.svg" alt="" crossorigin="anonymous"> Sim laps logged <strong class="mono">2.4k</strong></li>
+          <li><span class="ic" aria-hidden="true"></span> National podiums <strong class="mono">9/10</strong></li>
+          <li><span class="ic" aria-hidden="true"></span> Avg quali delta <strong class="mono">−0.14s</strong></li>
+          <li><span class="ic" aria-hidden="true"></span> Junior titles <strong class="mono">3</strong></li>
+          <li><span class="ic" aria-hidden="true"></span> Sim laps logged <strong class="mono">1.8k</strong></li>
         </ul>
       </div>
-      <figure class="paddock-fig"><img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/paddock/portrait.webp" alt="Kimi Antonelli in the paddock" crossorigin="anonymous" loading="lazy" width="675" height="583"></figure>
+      <figure class="paddock-fig">
+        <img src="https://images.unsplash.com/photo-1511919888226-fd3cad34687c?w=1000&q=80" alt="Motorsport paddock atmosphere" loading="lazy" width="1000" height="800">
+      </figure>
     </div>
   </section>
 
@@ -252,80 +222,68 @@ h1,h2,h3{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:-.02em;tex
         <div>
           <p class="eyebrow">GRIDO1</p>
           <h2>Keep <em>pushing</em> forward.</h2>
-          <p style="color:#9aa5ac;max-width:28em;margin-top:12px">The lap is never finished — only the next delta matters. Follow the season briefs, onboarding footage, and team notes as the calendar unfolds.</p>
+          <p style="color:#9aa5ac;max-width:28em;margin-top:12px">The lap is never finished — only the next delta matters. Demo driver profile for GRIDO1 motorsport media.</p>
         </div>
         <div class="foot-shots">
-          <img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/footer/body.webp" alt="" crossorigin="anonymous" loading="lazy" width="768" height="512">
-          <img src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/footer/helmet.webp" alt="" crossorigin="anonymous" loading="lazy" width="768" height="512">
+          <img src="https://images.unsplash.com/photo-1546445317-29f4540e9d53?w=768&q=80" alt="Helmet detail" loading="lazy" width="768" height="512">
+          <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=768&q=80" alt="Race car on track" loading="lazy" width="768" height="512">
         </div>
       </div>
-      <div class="foot-bar"><span>© 2026 GRIDO1 Racing · Demo build</span><a href="#hero" style="color:var(--cyan)">Back to top</a></div>
+      <div class="foot-bar"><span>© 2026 GRIDO1 Racing · Demo</span><a href="#hero" style="color:var(--cyan)">Back to top</a></div>
     </div>
   </section>
 </main>
 
-<div id="err" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:300;background:#2a1010;color:#ffb3b3;padding:12px 14px;font-size:.82rem;border:1px solid #ff6b6b;border-radius:8px"></div>
-
 <script type="module">
-import * as THREE from 'three';
-import Lenis from 'lenis';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const BASE='https://storage.getlayers.ai/assets/kimi-04a9449ab2';
-const veil=document.getElementById('veil');
-const err=document.getElementById('err');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let prog=0;
-function setProg(v){prog=Math.min(1,v);veil.style.setProperty('--p',prog);veil.setAttribute('aria-busy',prog<1?'true':'false')}
-function fail(url){err.hidden=false;err.textContent='Asset failed: '+url}
-function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{setProg(prog+.12);res(i)};i.onerror=()=>{fail(src);res(null)};i.src=src})}
+/* Optional Lenis */
+let lenis = null;
+if (!reduce) {
+  const { default: Lenis } = await import('https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs');
+  lenis = new Lenis({ duration: 1.05, smoothWheel: true, syncTouch: false });
+  function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+}
 
-const ASSETS=[
-  `${BASE}/hero/ui/helmet-mask.png`,
-  `${BASE}/hero/scene/person-diffuse.webp`,
-  `${BASE}/hero/ui/grido1-logo.webp`,
-  `${BASE}/timeline/2012.webp`,
-  `${BASE}/paddock/portrait.webp`,
-  `${BASE}/footer/body.webp`
-];
+document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (!id || id === '#') return;
+    const el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    const y = el.getBoundingClientRect().top + scrollY - 8;
+    if (lenis) lenis.scrollTo(y);
+    else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    closeDrawer();
+  });
+});
 
-Promise.all(ASSETS.map(loadImg)).then(()=>{let t0=performance.now();const tick=()=>{const p=prog+Math.min(1,(performance.now()-t0)/1200)*.25;setProg(p);if(p<1)requestAnimationFrame(tick);else lift()};requestAnimationFrame(tick)});
-setTimeout(()=>{if(!veil.classList.contains('off')){setProg(1);lift()}},4500);
-function lift(){setTimeout(()=>{veil.classList.add('off');document.getElementById('stage').classList.add('ready');document.getElementById('name').classList.add('in')},reduce?0:240)}
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 48), { passive: true });
 
-/* Lenis */
-const lenis=reduce?null:new Lenis({duration:1.15,smoothWheel:true});
-function raf(t){lenis?.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#'||!id)return;const el=document.querySelector(id);if(!el)return;e.preventDefault();const y=el.getBoundingClientRect().top+scrollY-8;lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'})}));
+const burger = document.getElementById('burger');
+const drawer = document.getElementById('drawer');
+function closeDrawer() {
+  burger?.classList.remove('open');
+  drawer?.classList.remove('open');
+  drawer?.setAttribute('aria-hidden', 'true');
+  burger?.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+burger?.addEventListener('click', () => {
+  const open = !drawer.classList.contains('open');
+  burger.classList.toggle('open', open);
+  drawer.classList.toggle('open', open);
+  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+drawer?.querySelectorAll('[data-close]').forEach((l) => l.addEventListener('click', closeDrawer));
 
-/* nav */
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
-
-/* contour canvas (Three lines) */
-const host=document.getElementById('contour');
-const canvas=document.createElement('canvas');
-host.appendChild(canvas);
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(40,1,.1,20);
-camera.position.z=3.2;
-const geo=new THREE.BufferGeometry();
-const N=48,pts=new Float32Array(N*3);
-for(let i=0;i<N;i++){const a=i/N*6.28,r=.65+.08*Math.sin(i*1.7);pts[i*3]=Math.cos(a)*r;pts[i*3+1]=(i/(N-1)-.5)*1.6;pts[i*3+2]=Math.sin(a)*r*.35}
-geo.setAttribute('position',new THREE.BufferAttribute(pts,3));
-const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x02d2e3,transparent:true,opacity:.55}));
-scene.add(line);
-const line2=line.clone();line2.material=line.material.clone();line2.material.opacity=.25;line2.rotation.y=Math.PI/3;scene.add(line2);
-function resizeCont(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
-resizeCont();addEventListener('resize',resizeCont);
-let t=0;
-function drawCont(now){if(reduce){renderer.render(scene,camera);return}t=now*0.001;line.rotation.y=t*.35;line2.rotation.y=-t*.22;renderer.render(scene,camera);requestAnimationFrame(drawCont)}
-requestAnimationFrame(drawCont);
-
-/* timeline reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -10% 0px'});
-document.querySelectorAll('.row').forEach(r=>io.observe(r));
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.row').forEach((r) => io.observe(r));
 </script>
 </body>
 </html>
