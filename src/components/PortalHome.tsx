@@ -192,9 +192,7 @@ export function PortalHome() {
           </div>
           <p className="portal-loader__pct">{Math.round(bootPct)}%</p>
           <p className="portal-loader__note">
-            Kesintisiz bir dijital deneyim için tüm sahneler önceden yüklenmektedir.
-            <br />
-            Yükleme süresi, internet bağlantınızın hızına bağlı olarak değişiklik gösterebilir.
+            Sahneler hazırlanıyor — bağlantı hızına göre bu birkaç saniye sürebilir.
           </p>
         </div>
       ) : null}
@@ -233,14 +231,13 @@ export function PortalHome() {
               <Logo variant="white" className="gp-brand-logo" priority />
               <span className="gp-cat">İzden Creative</span>
             </div>
-            <span className="gp-santa-hat" aria-hidden>
+            <span className="gp-santa-hat gp-fade" aria-hidden>
               <SantaHat />
             </span>
             <p className="gp-eye gp-fade">Örnek site portföyü</p>
             <p className="gp-support gp-fade">
               Canlı demoları inceleyin, beğendiğinizi işaretleyin, teklif alın.
             </p>
-            <span className="gp-scroll gp-fade">Örneklere geç · kaydırın</span>
           </>
         }
       >

@@ -232,6 +232,24 @@ export default function GlyphPortal({
       section.style.setProperty("--gp-reveal", String(reveal));
       section.style.setProperty("--gp-field-scale", String(fieldScale));
       section.style.setProperty("--gp-caption-hit", p < 0.08 ? "auto" : "none");
+      // Keep ornament on first letter while the camera zooms (same math as ink)
+      const i0 = letters[0];
+      if (i0) {
+        const lx = i0.x + i0.width * 0.5;
+        const ly = i0.y + i0.height * 0.08;
+        const cos = Math.cos(radians);
+        const sin = Math.sin(radians);
+        const gx = (lx - cx) * scale;
+        const gy = (ly - cy) * scale;
+        const sx = W / 2 + cos * gx - sin * gy;
+        const sy = H * 0.46 + H * 0.04 * eased + sin * gx + cos * gy;
+        const iw = Math.max(1, i0.width * scale);
+        const ih = Math.max(1, i0.height * scale);
+        section.style.setProperty("--gp-i-left", `${sx - iw / 2}px`);
+        section.style.setProperty("--gp-i-top", `${sy - ih * 0.08}px`);
+        section.style.setProperty("--gp-i-width", `${iw}px`);
+        section.style.setProperty("--gp-i-height", `${ih}px`);
+      }
       section.dataset.gpEntered = String(p >= 0.9);
       section.dataset.gpProgress = p.toFixed(5);
       if (p !== lastProgress) { lastProgress = p; progressRef.current?.(p); }
@@ -255,21 +273,22 @@ export default function GlyphPortal({
       // Phone: chunkier letter mass — thin hairline İZDEN reads broken on retina.
       // Desktop: keep full word in-frame without macro letter windows.
       // Phone: wide letter mass (not thin), but leave vertical room for eye + support copy.
-      const wordPad = narrow ? (chars >= 5 ? 0.97 : 0.98) : chars >= 5 ? 0.7 : 0.82;
+      // Leave side margin so İ (and santa hat) never clip the pin edge on phones.
+      const wordPad = narrow ? (chars >= 5 ? 0.86 : 0.9) : chars >= 5 ? 0.7 : 0.82;
       const wordHeight = hasFront
-        ? Math.min(H * (narrow ? 0.3 : 0.28), Math.max(22, H - (narrow ? 210 : 280)))
+        ? Math.min(H * (narrow ? 0.28 : 0.28), Math.max(22, H - (narrow ? 220 : 280)))
         : H * (narrow ? 0.32 : 0.34);
       startScale = Math.min(
         (W * wordPad) / Math.max(1, bounds.width),
         wordHeight / Math.max(1, bounds.height)
       );
-      // Hard clamp: entire word must clear the pin with margin; phone prefers width over height.
+      // Hard clamp: entire word must clear the pin with margin for ornaments.
       startScale = Math.max(
         0.04,
         Math.min(
           startScale,
-          (W * (narrow ? 0.99 : 0.82)) / Math.max(1, bounds.width),
-          (H * (narrow ? 0.34 : 0.34)) / Math.max(1, bounds.height)
+          (W * (narrow ? 0.88 : 0.82)) / Math.max(1, bounds.width),
+          (H * (narrow ? 0.32 : 0.34)) / Math.max(1, bounds.height)
         )
       );
       // The whole viewport fits inside measured ink, even with the small camera bank.
@@ -285,6 +304,16 @@ export default function GlyphPortal({
       }
       section.style.setProperty("--gp-word-top", `${H * .46 - bounds.height * startScale / 2}px`);
       section.style.setProperty("--gp-word-bottom", `${H * .46 + bounds.height * startScale / 2}px`);
+      // First letter (İ) anchor for ornaments — screen space at rest pose
+      const i0 = letters[0];
+      if (i0) {
+        const iLeft = W / 2 + (i0.x - center.x) * startScale;
+        const iTop = H * 0.46 + (i0.y - center.y) * startScale;
+        section.style.setProperty("--gp-i-left", `${iLeft}px`);
+        section.style.setProperty("--gp-i-top", `${iTop}px`);
+        section.style.setProperty("--gp-i-width", `${Math.max(1, i0.width * startScale)}px`);
+        section.style.setProperty("--gp-i-height", `${Math.max(1, i0.height * startScale)}px`);
+      }
       section.dataset.gpReady = "true";
       section.dataset.gpMotion = !motion.matches && browserFrameSeen && !stalled && target ? "on" : "off";
 

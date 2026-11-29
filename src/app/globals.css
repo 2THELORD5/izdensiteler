@@ -131,13 +131,14 @@ body.is-loading {
   font-variant-numeric: tabular-nums;
 }
 .portal-loader__note {
-  margin: 0.35rem 0 0;
-  max-width: 22rem;
+  margin: 0.55rem 0 0;
+  max-width: min(18rem, 78vw);
   text-align: center;
-  font-size: 0.72rem;
-  line-height: 1.55;
+  font-size: 0.74rem;
+  line-height: 1.5;
   letter-spacing: 0.01em;
-  color: rgba(17, 17, 17, 0.55);
+  color: rgba(17, 17, 17, 0.58);
+  padding: 0 1rem;
 }
 
 .portal-light {
@@ -1476,16 +1477,24 @@ html, body {
 .portal-dark [data-gp-enter]:hover {
   background: #ffffff !important;
 }
+/* Enter CTA under support copy with clear gap */
 .portal-dark [data-gp-caption] {
-  inset: auto 4% max(28px, env(safe-area-inset-bottom) + 24px) !important;
+  inset: calc(var(--gp-word-bottom, 55%) + 6.5rem) 4% auto !important;
   justify-content: center !important;
   z-index: 12 !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
+  opacity: var(--gp-caption, 1) !important;
+  pointer-events: var(--gp-caption-hit, auto) !important;
 }
+.portal-dark .gp-support {
+  top: calc(var(--gp-word-bottom, 50%) + 16px);
+  max-width: min(28rem, calc(100% - 32px));
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.portal-dark .gp-scroll { display: none; }
 @media (max-width: 900px) {
   .portal-dark [data-gp-caption] {
-    inset: auto 4% max(36px, env(safe-area-inset-bottom) + 28px) !important;
+    inset: calc(var(--gp-word-bottom, 58%) + 6.1rem) 12px auto !important;
     justify-content: center !important;
   }
   .portal-dark [data-gp-enter] {
@@ -1493,12 +1502,22 @@ html, body {
     width: min(100%, 280px);
     justify-content: center;
   }
+  .portal-dark .gp-support {
+    top: calc(var(--gp-word-bottom, 58%) + 12px);
+    font-size: clamp(13px, 3.4vw, 15px);
+  }
 }
-.portal-dark .gp-scroll {
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(242, 242, 244, 0.72) !important;
+@media (max-width: 560px) {
+  /* Stack: support copy above CTA, both clear of home indicator */
+  .portal-dark .gp-support {
+    top: auto;
+    bottom: calc(max(18px, env(safe-area-inset-bottom) + 14px) + 68px);
+    left: 14px;
+    right: 14px;
+  }
+  .portal-dark [data-gp-caption] {
+    inset: auto 12px max(18px, env(safe-area-inset-bottom) + 14px) !important;
+  }
 }
 .portal-dark [data-gp-content] {
   background: #0a0a0b;
@@ -1566,30 +1585,41 @@ html.yilbasi-acik .portal-dark .gp-caption {
 .portal-dark .portal-loader__mark { color: #6a6a6c; }
 .portal-dark .portal-loader__bar { background: rgba(255,255,255,.08); }
 .portal-dark .portal-loader__fill { background: #e8e8ea; }
+.portal-dark .portal-loader__pct { color: rgba(232,232,234,.45); }
+.portal-dark .portal-loader__note { color: rgba(232,232,234,.58); }
 
+/* Santa hat — centered on İ stem/dot; follows scroll zoom via --gp-i-* */
 .gp-santa-hat {
   position: absolute;
-  left: 50%;
-  top: 46%;
+  left: calc(var(--gp-i-left, 12%) + var(--gp-i-width, 48px) * 0.5);
+  top: var(--gp-i-top, 38%);
   z-index: 9;
-  width: clamp(48px, 8.5vw, 92px);
+  width: calc(var(--gp-i-width, 48px) * 1.55);
+  max-width: 120px;
+  min-width: 30px;
+  height: auto;
   pointer-events: none;
-  /* sit on the İ of centered İZDEN */
-  transform: translate(calc(-2.55em - 48%), -118%) rotate(-16deg);
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,.45));
+  /* brim centered on İ stem/dot */
+  transform: translate(-28%, -100%) rotate(-11deg);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.4));
+  will-change: left, top, width, opacity;
+}
+.gp-santa-hat svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 @media (max-width: 900px) {
   .gp-santa-hat {
-    width: clamp(40px, 12vw, 68px);
-    top: 45%;
-    transform: translate(calc(-2.45em - 48%), -120%) rotate(-16deg);
+    width: calc(var(--gp-i-width, 40px) * 1.65);
+    transform: translate(-26%, -102%) rotate(-10deg);
   }
 }
 @media (max-width: 560px) {
   .gp-santa-hat {
-    width: clamp(34px, 15vw, 56px);
-    top: 44%;
-    transform: translate(calc(-2.35em - 48%), -122%) rotate(-14deg);
+    width: calc(var(--gp-i-width, 34px) * 1.75);
+    transform: translate(-24%, -104%) rotate(-9deg);
   }
 }
 

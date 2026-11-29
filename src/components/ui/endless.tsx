@@ -89,6 +89,8 @@ const css = `
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* keep site logos / headers in frame — don't crop the top */
+  object-position: center 12%;
   pointer-events: none;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
@@ -174,13 +176,14 @@ function opacityForProgress(progress: number) {
 
 function getLayout() {
   const width = window.innerWidth;
+  // Slightly taller planes so brand marks in the top of previews stay readable
   const planeW =
-    width < 768 ? Math.min(width * 0.32, 180) : Math.min(width * 0.24, 400);
+    width < 768 ? Math.min(width * 0.34, 196) : Math.min(width * 0.26, 420);
   return {
     planeW,
-    planeH: planeW * (4 / 3),
-    offsetX: width < 768 ? width * 0.3 : width * 0.3,
-    angle: width < 768 ? 18 : 24,
+    planeH: planeW * (5 / 4),
+    offsetX: width < 768 ? width * 0.28 : width * 0.3,
+    angle: width < 768 ? 14 : 20,
   };
 }
 
