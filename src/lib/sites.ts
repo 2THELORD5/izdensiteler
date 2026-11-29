@@ -458,6 +458,19 @@ export const SITES: Site[] = [
     metric: "Macro orbit",
     lane: "motion",
   },
+  {
+    slug: "balora-glass",
+    name: "Balora Glass Desk",
+    tagline: "Cinematic hero + glass folder packs — Balora studio lane.",
+    category: "Ajans · Motion",
+    accent: "#ff4829",
+    preview: "/previews/lumen.jpg?v=20261118",
+    externalUrl: "http://127.0.0.1:5260",
+    localPath: "/demos/balora-glass/index.html",
+    order: 31,
+    metric: "Glass folders",
+    lane: "motion",
+  },
 ];
 
 export const FILM_SITES = SITES.filter((s) => s.lane === "film");

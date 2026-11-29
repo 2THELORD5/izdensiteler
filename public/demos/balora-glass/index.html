@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Balora Glass — Studio Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; overflow-x: hidden; max-width: 100vw; font-family: Archivo, system-ui, sans-serif; background: #07080a; color: #fff; }
+    a { text-decoration: none; color: inherit; }
+    .hero-grad {
+      background: linear-gradient(180deg, rgba(8,8,10,0.55) 0%, rgba(8,8,10,0.15) 30%, rgba(8,8,10,0.25) 55%, rgba(8,8,10,0.92) 100%);
+    }
+    .title-grad {
+      background: linear-gradient(180deg, #ffffff 55%, #b8b8bd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .fade-up { animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.22s; }
+    .d3 { animation-delay: 0.34s; }
+    .d4 { animation-delay: 0.48s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .folder {
+      width: min(280px, 86vw);
+      aspect-ratio: 340 / 326;
+      position: relative;
+      transition: transform 0.55s cubic-bezier(0.34,1.36,0.5,1);
+    }
+    .folder:hover { transform: translateY(-8px); }
+    .folder-back {
+      position: absolute; inset: 16% 0 0;
+      border-radius: 18px 18px 22px 22px;
+      background: linear-gradient(160deg, #3a5f8a, #1a2230 55%, #c2433f);
+      box-shadow: 0 24px 48px -20px rgba(0,0,0,0.7);
+    }
+    .folder-front {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 58%;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(252,252,252,0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.35);
+      transform-origin: 50% 100%;
+      transition: transform 0.65s cubic-bezier(0.34,1.36,0.5,1);
+    }
+    .folder:hover .folder-front { transform: perspective(700px) rotateX(-14deg); }
+    .folder-label {
+      position: absolute; left: 1.1rem; bottom: 1.15rem;
+      color: #141416; font-weight: 600; font-size: 0.95rem;
+    }
+    .folder-meta { display: block; font-size: 0.7rem; color: rgba(20,20,22,0.55); margin-top: 0.2rem; letter-spacing: 0.04em; }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { animation: none; }
+      .folder, .folder-front { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="relative w-full h-[100svh] min-h-[720px] overflow-hidden bg-[#0a0a0b]">
+    <video
+      id="bg"
+      class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+      style="object-position: center 60%"
+      src="https://cdn.sceneai.art/Hero%20section%20video%20file%20(2)/37091057-3719-4207-815c-745ebf57aeb4.mp4"
+      muted loop playsinline autoplay preload="auto"
+    ></video>
+    <div class="absolute inset-0 hero-grad"></div>
+
+    <nav class="relative z-[3] flex items-center justify-between px-6 md:px-14 pt-8 fade-up">
+      <div class="hidden md:flex gap-10 text-[14px] font-medium text-white/80">
+        <a class="text-white border-b-2 border-white pb-[3px]" href="#top">Home</a>
+        <a href="#work">Work</a>
+        <a href="#folders">Folders</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="font-bold text-[22px] md:text-[26px] tracking-[0.04em]">BALORA</div>
+      <a href="#contact" class="text-[14px] font-semibold px-5 py-[11px] rounded-[10px] border border-white/20 bg-white/10 hover:bg-[#e9e9ec] hover:text-[#0a0a0b] transition">Browse work →</a>
+    </nav>
+
+    <h1 class="absolute z-[2] top-[88px] left-0 right-0 text-center font-extrabold leading-[0.9] tracking-[-0.03em] whitespace-nowrap title-grad fade-up d1" style="font-size:13.3vw">GLASS DESK</h1>
+
+    <div class="absolute z-[3] left-6 md:left-14 bottom-12 md:bottom-14 max-w-[620px] fade-up d2">
+      <h2 class="text-white font-semibold leading-[0.98] tracking-[-0.02em]" style="font-size:clamp(32px,5.5vw,60px)">Open the work.<br/>Like glass folders.</h2>
+      <p class="mt-4 text-[15px] text-white/80 max-w-[480px] leading-relaxed">Cinematic stage + interactive service packs — Balora studio language for izdemo.</p>
+      <a href="#folders" class="inline-flex items-center gap-3 mt-8 text-[14px] font-semibold tracking-[0.04em] px-6 py-3 rounded-[10px] border border-white/20 bg-white/10 backdrop-blur-[6px] hover:bg-white hover:text-[#0a0a0b] transition">DISCOVER NOW ↗</a>
+    </div>
+  </section>
+
+  <section id="folders" class="relative py-24 px-6 border-t border-white/10">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-[11px] tracking-[0.2em] uppercase text-white/50 mb-3 fade-up">02 · Packs</p>
+      <h2 class="text-3xl md:text-5xl font-semibold tracking-tight max-w-2xl fade-up d1">Growth · Ops · Scale</h2>
+      <p class="mt-4 text-white/65 max-w-xl fade-up d2">Hover leans the frost. Click language mirrors Balora’s live glass folders.</p>
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center">
+        <div class="folder fade-up d2">
+          <div class="folder-back" style="background:linear-gradient(160deg,#e9c2b8,#22395e 60%,#6f97c2)"></div>
+          <div class="folder-front"><span class="folder-label">Growth<span class="folder-meta">Ads · Video · Web</span></span></div>
+        </div>
+        <div class="folder fade-up d3">
+          <div class="folder-back" style="background:linear-gradient(160deg,#8f6c9c,#b3502f 55%,#eab08a)"></div>
+          <div class="folder-front"><span class="folder-label">Operations<span class="folder-meta">ERP · CRM · Software</span></span></div>
+        </div>
+        <div class="folder fade-up d4">
+          <div class="folder-back" style="background:linear-gradient(160deg,#16252c,#a3201a 50%,#ff8a5c)"></div>
+          <div class="folder-front" style="background:linear-gradient(180deg,rgba(18,18,20,0.2),rgba(8,8,10,0.92));border-color:rgba(255,255,255,0.12)"><span class="folder-label" style="color:#f5f5f7">Scale<span class="folder-meta" style="color:rgba(245,245,247,0.55)">SaaS · Commerce · Security</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="px-6 py-16 border-t border-white/10 text-center text-sm text-white/50">
+    <p class="text-white/80 text-lg font-medium mb-2">Balora × İzden demo lane</p>
+    <p>Production builds ship on baloradigital.com · demos on izdemo.com</p>
+  </footer>
+
+  <script>
+    (function () {
+      var v = document.getElementById("bg");
+      if (!v) return;
+      function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      play();
+      ["pause","ended","loadedmetadata","canplay"].forEach(function (e) { v.addEventListener(e, play); });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) play(); });
+      setInterval(function () { if (v.paused) play(); }, 1000);
+    })();
+  </script>
+</body>
+</html>
