@@ -54,12 +54,13 @@ h1,h2,h3{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:-.02em;tex
 
 /* hero */
 .hero-grid{flex:1;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,4vw,48px);padding:calc(var(--nav) + 28px) var(--pad) 48px;max-width:1440px;width:100%;margin:0 auto;align-items:center}
-.stage{position:relative;aspect-ratio:4/5;min-height:420px;border-radius:4px;overflow:hidden;background:var(--ink)}
-#contour{position:absolute;inset:0;width:100%;height:100%}
+.stage{position:relative;aspect-ratio:4/5;min-height:420px;border-radius:4px;overflow:hidden;background:var(--ink);touch-action:none;cursor:crosshair}
+#contour{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
 #contour canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage .lines{position:absolute;inset:0;opacity:.35;mix-blend-mode:screen;pointer-events:none}
-.stage .portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transform:scale(1.03);transition:opacity 1s var(--ease),transform 1.4s var(--ease)}
+.stage .lines{position:absolute;inset:0;opacity:.28;mix-blend-mode:screen;pointer-events:none}
+.stage .portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;opacity:0;transform:scale(1.03);transition:opacity 1s var(--ease),transform 1.4s var(--ease);pointer-events:none}
 .stage.ready .portrait{opacity:1;transform:none}
+#trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;mix-blend-mode:normal}
 .copy h1{font-size:clamp(3rem,9.5vw,6.8rem);margin:10px 0 18px}
 .copy h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
 .copy h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
@@ -165,6 +166,7 @@ h1,h2,h3{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:-.02em;tex
         <div id="contour" aria-hidden="true"></div>
         <img class="lines" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/ui/backdrop-lines.svg" alt="" crossorigin="anonymous">
         <img class="portrait" id="portrait" src="https://storage.getlayers.ai/assets/kimi-04a9449ab2/hero/scene/person-diffuse.webp" alt="Kimi Antonelli portrait" crossorigin="anonymous" width="1024" height="1024">
+        <canvas id="trace" aria-hidden="true"></canvas>
       </div>
       <div class="copy">
         <p class="eyebrow" style="color:var(--muted)">Mercedes-AMG · 2026</p>
@@ -301,11 +303,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 const nav=document.getElementById('nav');
 addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
 
-/* contour canvas (Three lines) */
+/* contour canvas (subtle wireframe spin) */
 const host=document.getElementById('contour');
-const canvas=document.createElement('canvas');
-host.appendChild(canvas);
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+const cnv=document.createElement('canvas');
+host.appendChild(cnv);
+const renderer=new THREE.WebGLRenderer({canvas:cnv,alpha:true,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(40,1,.1,20);
@@ -314,14 +316,154 @@ const geo=new THREE.BufferGeometry();
 const N=48,pts=new Float32Array(N*3);
 for(let i=0;i<N;i++){const a=i/N*6.28,r=.65+.08*Math.sin(i*1.7);pts[i*3]=Math.cos(a)*r;pts[i*3+1]=(i/(N-1)-.5)*1.6;pts[i*3+2]=Math.sin(a)*r*.35}
 geo.setAttribute('position',new THREE.BufferAttribute(pts,3));
-const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x02d2e3,transparent:true,opacity:.55}));
+const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x02d2e3,transparent:true,opacity:.45}));
 scene.add(line);
-const line2=line.clone();line2.material=line.material.clone();line2.material.opacity=.25;line2.rotation.y=Math.PI/3;scene.add(line2);
+const line2=line.clone();line2.material=line.material.clone();line2.material.opacity=.2;line2.rotation.y=Math.PI/3;scene.add(line2);
 function resizeCont(){const r=host.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}
 resizeCont();addEventListener('resize',resizeCont);
 let t=0;
 function drawCont(now){if(reduce){renderer.render(scene,camera);return}t=now*0.001;line.rotation.y=t*.35;line2.rotation.y=-t*.22;renderer.render(scene,camera);requestAnimationFrame(drawCont)}
 requestAnimationFrame(drawCont);
+
+/* Helmet cursor trail — burns off on load, returns under pointer */
+(async () => {
+  if (reduce) return;
+  const stage = document.getElementById('stage');
+  const trace = document.getElementById('trace');
+  if (!stage || !trace) return;
+  const ctx = trace.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  const maskImg = await loadImg(`${BASE}/hero/ui/helmet-mask.png`);
+  if (!maskImg) return;
+
+  const stamp = document.createElement('canvas');
+  stamp.width = maskImg.naturalWidth;
+  stamp.height = maskImg.naturalHeight;
+  const sctx = stamp.getContext('2d');
+  sctx.drawImage(maskImg, 0, 0);
+  sctx.globalCompositeOperation = 'source-in';
+  const g = sctx.createLinearGradient(0, 0, 0, stamp.height);
+  g.addColorStop(0, '#0b1214');
+  g.addColorStop(0.45, '#06181c');
+  g.addColorStop(1, '#02d2e3');
+  sctx.fillStyle = g;
+  sctx.fillRect(0, 0, stamp.width, stamp.height);
+  sctx.globalCompositeOperation = 'source-atop';
+  sctx.fillStyle = 'rgba(2,210,227,0.22)';
+  sctx.fillRect(0, 0, stamp.width, stamp.height);
+
+  let W = 0, H = 0, dpr = 1;
+  function resizeTrace() {
+    const r = stage.getBoundingClientRect();
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.floor(r.width));
+    H = Math.max(1, Math.floor(r.height));
+    trace.width = Math.floor(W * dpr);
+    trace.height = Math.floor(H * dpr);
+    trace.style.width = W + 'px';
+    trace.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeTrace();
+  addEventListener('resize', resizeTrace);
+
+  function coverHelmet(alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const scale = Math.max(W / stamp.width, H / stamp.height) * 0.92;
+    const dw = stamp.width * scale;
+    const dh = stamp.height * scale;
+    const dx = (W - dw) / 2;
+    const dy = H * 0.02;
+    ctx.drawImage(stamp, dx, dy, dw, dh);
+    ctx.restore();
+  }
+
+  /* burn-off after veil lifts */
+  const waitReady = () => new Promise((res) => {
+    if (stage.classList.contains('ready')) return res();
+    const i = setInterval(() => {
+      if (stage.classList.contains('ready') || veil.classList.contains('off')) {
+        clearInterval(i); res();
+      }
+    }, 60);
+  });
+  await waitReady();
+  coverHelmet(1);
+  let burn = 1;
+  const burnTick = () => {
+    burn -= 0.035;
+    ctx.clearRect(0, 0, W, H);
+    if (burn > 0) {
+      coverHelmet(Math.max(0, burn));
+      requestAnimationFrame(burnTick);
+    }
+  };
+  requestAnimationFrame(burnTick);
+
+  let lastX = null, lastY = null;
+  function paintAt(x, y) {
+    const scale = Math.max(W / stamp.width, H / stamp.height) * 0.92;
+    const dw = stamp.width * scale;
+    const dh = stamp.height * scale;
+    const dx = (W - dw) / 2;
+    const dy = H * 0.02;
+    const brush = Math.max(48, Math.min(W, H) * 0.16);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, brush, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.globalAlpha = 0.92;
+    ctx.drawImage(stamp, dx, dy, dw, dh);
+    ctx.restore();
+  }
+  function stroke(x, y) {
+    if (lastX != null) {
+      const dist = Math.hypot(x - lastX, y - lastY);
+      const steps = Math.max(1, Math.ceil(dist / 10));
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        paintAt(lastX + (x - lastX) * t, lastY + (y - lastY) * t);
+      }
+    } else paintAt(x, y);
+    lastX = x; lastY = y;
+  }
+  function pt(e) {
+    const r = stage.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: src.clientX - r.left, y: src.clientY - r.top };
+  }
+  stage.addEventListener('pointerenter', () => { lastX = null; });
+  stage.addEventListener('pointerleave', () => { lastX = null; });
+  stage.addEventListener('pointermove', (e) => {
+    const p = pt(e);
+    stroke(p.x, p.y);
+  }, { passive: true });
+  stage.addEventListener('touchmove', (e) => {
+    if (!e.touches?.[0]) return;
+    e.preventDefault();
+    const p = pt(e);
+    stroke(p.x, p.y);
+  }, { passive: false });
+})();
+
+/* mobile drawer */
+const burger = document.getElementById('burger');
+if (burger) {
+  let open = false;
+  const drawer = document.createElement('div');
+  drawer.id = 'drawer';
+  drawer.setAttribute('aria-hidden', 'true');
+  drawer.style.cssText = 'position:fixed;inset:0;z-index:85;background:rgba(9,10,11,.97);color:#f7fafb;display:flex;flex-direction:column;justify-content:center;padding:88px clamp(18px,4.5vw,56px) 48px;gap:18px;opacity:0;pointer-events:none;transition:opacity .35s';
+  drawer.innerHTML = '<a href="#hero" data-c>Home</a><a href="#season" data-c>Season</a><a href="#timeline" data-c>Journey</a><a href="#paddock" data-c>Paddock</a><a href="#footer" data-c style="color:var(--cyan)">View profile</a>';
+  drawer.querySelectorAll('a').forEach((a) => { a.style.cssText = 'font-family:Oswald,sans-serif;font-size:clamp(2rem,9vw,3rem);min-height:48px;display:flex;align-items:center;color:inherit;text-decoration:none'; });
+  document.body.appendChild(drawer);
+  const close = () => { open = false; drawer.style.opacity = '0'; drawer.style.pointerEvents = 'none'; drawer.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; };
+  const toggle = () => { open = !open; drawer.style.opacity = open ? '1' : '0'; drawer.style.pointerEvents = open ? 'auto' : 'none'; drawer.setAttribute('aria-hidden', open ? 'false' : 'true'); document.body.style.overflow = open ? 'hidden' : ''; };
+  burger.addEventListener('click', toggle);
+  drawer.querySelectorAll('[data-c]').forEach((a) => a.addEventListener('click', close));
+}
 
 /* timeline reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -10% 0px'});
