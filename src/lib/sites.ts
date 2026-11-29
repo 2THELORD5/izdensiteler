@@ -30,7 +30,14 @@ export type SiteSlug =
   | "forge"
   | "rivet"
   | "amber"
-  | "izden-lumora";
+  | "soda"
+  | "loopstack"
+  | "lumora-studio"
+  | "baseline"
+  | "laocoon"
+  | "kimi"
+  | "ascend"
+  | "marcus-vane";
 
 /** film = scroll/scrub led; motion = section animation, short or no scrub */
 export type SiteLane = "film" | "motion";
@@ -460,16 +467,107 @@ export const SITES: Site[] = [
     lane: "motion",
   },
   {
-    slug: "izden-lumora",
-    name: "İzden Quiet",
-    tagline: "Near-black studio scroll — quiet work reveals, İzden Creative.",
-    category: "Ajans · Film",
-    accent: "#d6d3cd",
-    preview: "/previews/noir.jpg?v=20261118",
-    externalUrl: "http://127.0.0.1:5262",
-    localPath: "/demos/izden-lumora/index.html",
+    slug: "soda",
+    name: "Diet Soda",
+    tagline: "3D can + flavor switch — GetLayers free template.",
+    category: "Beverage · Motion",
+    accent: "#0b8a78",
+    preview: "/previews/noir.jpg?v=20261129",
+    externalUrl: "http://127.0.0.1:5270",
+    localPath: "/demos/soda/index.html",
     order: 0,
-    metric: "Quiet scrub",
+    metric: "3D tilt",
+    lane: "motion",
+  },
+  {
+    slug: "loopstack",
+    name: "Loopstack",
+    tagline: "Flower video footer-hero + custom cursor.",
+    category: "SaaS · Motion",
+    accent: "#39FF14",
+    preview: "/previews/noir.jpg?v=20261129",
+    externalUrl: "http://127.0.0.1:5271",
+    localPath: "/demos/loopstack/index.html",
+    order: 1,
+    metric: "Cursor pill",
+    lane: "motion",
+  },
+  {
+    slug: "lumora-studio",
+    name: "Lumora",
+    tagline: "Liquid hero reveal + studio landing.",
+    category: "Ajans · Film",
+    accent: "#b15f2c",
+    preview: "/previews/noir.jpg?v=20261129",
+    externalUrl: "http://127.0.0.1:5272",
+    localPath: "/demos/lumora-studio/index.html",
+    order: 2,
+    metric: "Liquid brush",
+    lane: "film",
+  },
+  {
+    slug: "baseline",
+    name: "Baseline",
+    tagline: "Tennis club & academy — navy film scroll.",
+    category: "Spor · Film",
+    accent: "#2563c9",
+    preview: "/previews/noir.jpg?v=20261129",
+    externalUrl: "http://127.0.0.1:5273",
+    localPath: "/demos/baseline/index.html",
+    order: 3,
+    metric: "Court parallax",
+    lane: "film",
+  },
+  {
+    slug: "laocoon",
+    name: "Laocoön",
+    tagline: "Bronze horse WebGL orbit — 900vh scroll.",
+    category: "Art · Film",
+    accent: "#fff6ed",
+    preview: "/previews/noir.jpg?v=20261129",
+    externalUrl: "http://127.0.0.1:5274",
+    localPath: "/demos/laocoon/index.html",
+    order: 4,
+    metric: "360 orbit",
+    lane: "film",
+  },
+  {
+    slug: "kimi",
+    name: "Kimi Antonelli",
+    tagline: "GRIDO1 driver site — sticky stack + WebGL.",
+    category: "Motorsport · Film",
+    accent: "#02d2e3",
+    preview: "/previews/noir.jpg?v=20261129",
+    externalUrl: "http://127.0.0.1:5275",
+    localPath: "/demos/kimi/index.html",
+    order: 5,
+    metric: "Helmet burn",
+    lane: "film",
+  },
+  {
+    slug: "ascend",
+    name: "Ascend",
+    tagline: "SaaS over a living WebGL planet.",
+    category: "SaaS · Film",
+    accent: "#5df0a8",
+    preview: "/previews/noir.jpg?v=20261129",
+    externalUrl: "http://127.0.0.1:5276",
+    localPath: "/demos/ascend/index.html",
+    order: 6,
+    metric: "Planet scroll",
+    lane: "film",
+  },
+  {
+    slug: "marcus-vane",
+    name: "Marcus Vane",
+    tagline: "Founder portfolio — accent red + liquid portrait.",
+    category: "Portfolio · Film",
+    accent: "#ff3b1d",
+    preview: "/previews/noir.jpg?v=20261129",
+    externalUrl: "http://127.0.0.1:5277",
+    localPath: "/demos/marcus-vane/index.html",
+    order: 7,
+    metric: "Name stack",
     lane: "film",
   },
 ];

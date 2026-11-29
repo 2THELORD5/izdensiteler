@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ascend — Scale Smarter, Not Harder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script type="importmap">{
+  "imports": {
+    "three": "https://unpkg.com/three@0.143.0/build/three.module.js",
+    "three/examples/jsm/": "https://unpkg.com/three@0.143.0/examples/jsm/",
+    "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs"
+  }
+}</script>
+<style>
+:root{--bg:#04060f;--ink:#f3f6ff;--muted:#9aa6c4;--muted-2:#6b7796;--line:rgba(150,175,230,.12);--line-strong:rgba(150,175,230,.22);--accent:#5df0a8;--accent-2:#2fd38a;--accent-ink:#032018;--glass:rgba(12,18,38,.55);--glass-2:rgba(16,24,48,.65);--radius:18px;--radius-lg:26px;--maxw:1180px;--shadow:0 30px 80px -30px rgba(0,0,0,.75);--font:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.7,.2,1),transform .7s cubic-bezier(.22,.7,.2,1);transition-delay:var(--rd,0ms)}
+[data-reveal].in{opacity:1;transform:none}
+.planet-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1}
+.section{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:clamp(80px,12vw,160px) 24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.section-head{max-width:680px;margin:0 auto clamp(48px,6vw,80px);text-align:center}
+.section-head h2,.showcase-copy h2,.cta-card h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 40px rgba(0,0,0,.6)}
+.section-head p{margin-top:18px;color:var(--muted);font-size:18px;line-height:1.65}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .25s,background .2s;white-space:nowrap;font-family:inherit;color:inherit}
+.btn svg{width:17px;height:17px}
+.btn-primary{color:var(--accent-ink);background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px -8px rgba(93,240,168,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(93,240,168,.7)}
+.btn-outline{color:var(--ink);background:rgba(255,255,255,.04);border-color:var(--line-strong);backdrop-filter:blur(10px)}
+.btn-outline:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.btn-ghost{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--line-strong);padding:9px 18px}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(125% 62% at 50% -10%,rgba(4,6,15,.82) 0%,rgba(4,6,15,.28) 44%,transparent 68%)}
+.nav{max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;width:100%}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.16em}
+.brand-mark{color:var(--accent);font-size:14px;transform:translateY(-1px)}
+.nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.hero-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;transform:translateY(-10vh)}
+.hero-title{font-size:clamp(34px,5.2vw,62px);font-weight:800;line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-shadow:0 2px 50px rgba(0,0,0,.55)}
+.hero-title em{font-style:normal;background:linear-gradient(180deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:24px;max-width:560px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:var(--muted)}
+.hero-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.logos{text-align:center;padding:0 24px clamp(36px,6vw,64px)}
+.logos-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);margin-bottom:18px}
+.logos-row{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,56px);justify-content:center}
+.logo{font-size:17px;font-weight:700;color:var(--muted-2);opacity:.8}.logo:hover{color:var(--ink);opacity:1}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:30px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--glass-2)}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 120% at 0% 0%,rgba(93,240,168,.08),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card-icon{width:46px;height:46px;border-radius:12px;color:var(--accent);background:rgba(93,240,168,.1);border:1px solid rgba(93,240,168,.18);display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:10px}.card p{font-size:15px;color:var(--muted);line-height:1.55}
+.showcase-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,72px);align-items:center}
+.dashboard{padding:24px;border-radius:var(--radius-lg);background:var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-weight:600}
+.dash-live{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:13px}.dash-live i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.dash-bars{display:flex;align-items:flex-end;gap:10px;height:150px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:14px}
+.dash-bar{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--accent),rgba(47,211,138,.25));transform-origin:bottom;animation:grow .8s ease both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.dash-rows{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.dash-row{display:grid;grid-template-columns:120px 1fr;gap:14px;font-size:13.5px;color:var(--muted);align-items:center}
+.dash-track{height:8px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.dash-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),var(--accent));width:var(--w);animation:fill .9s ease .3s both}
+@keyframes fill{from{width:0}}
+.stats{margin-top:clamp(56px,8vw,96px);display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{text-align:center;padding:30px 18px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.stat-value{font-size:clamp(30px,4vw,44px);font-weight:800;background:linear-gradient(180deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{font-size:14px;color:var(--muted);margin-top:8px}
+.cta-card{text-align:center;max-width:760px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(28px,5vw,64px);border-radius:var(--radius-lg);background:radial-gradient(120% 140% at 50% 0%,rgba(93,240,168,.12),transparent 55%),var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.cta-card .hero-actions{margin-top:28px}
+.footer{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;margin-top:clamp(64px,9vw,110px);padding-top:48px;border-top:1px solid var(--line)}
+.footer-cols{display:flex;gap:48px;flex-wrap:wrap}
+.footer-cols h5{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted-2);margin-bottom:14px}
+.footer-cols a{display:block;font-size:14px;color:var(--muted);margin-bottom:10px}.footer-cols a:hover{color:var(--ink)}
+.copyright{text-align:center;margin-top:56px;font-size:13px;color:var(--muted-2)}
+@media(max-width:980px){.feature-grid{grid-template-columns:repeat(2,1fr)}.showcase-grid{grid-template-columns:1fr;text-align:center}.showcase-copy{margin:0 auto}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.nav-links{display:none}.nav{padding:18px 20px}.section{padding:clamp(64px,16vw,110px) 20px}}
+@media(max-width:560px){.feature-grid{grid-template-columns:1fr}.dash-row{grid-template-columns:90px 1fr}.hero-actions .btn{flex:1;justify-content:center}.cta-card{padding:40px 22px}.footer{flex-direction:column}}
+@media(max-width:380px){.stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none}.dash-bar,.dash-fill{animation:none}}
+</style>
+</head>
+<body>
+<canvas class="planet-canvas" aria-hidden></canvas>
+<div class="page" id="top">
+<header class="hero">
+  <nav class="nav">
+    <a class="brand" href="#top"><span class="brand-mark">▲</span>Ascend</a>
+    <div class="nav-links"><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="#cta">Plans</a><a href="#cta">Learning</a></div>
+    <button class="btn btn-ghost">Sign Up</button>
+  </nav>
+  <div class="hero-inner">
+    <h1 class="hero-title" data-reveal style="--rd:60ms">Scale Smarter,<br>Not <em>Harder</em></h1>
+    <p class="hero-sub" data-reveal style="--rd:180ms">Drive your funnel forward with clever workflows, analytics, and seamless lead management — all in one immersive command center.</p>
+    <div class="hero-actions" data-reveal style="--rd:300ms">
+      <a class="btn btn-primary" href="#cta">Start Free Right Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="btn btn-outline" href="#cta">Schedule a Consult</a>
+    </div>
+  </div>
+  <div class="logos" data-reveal style="--rd:420ms"><div class="logos-label">Trusted by fast-moving teams</div><div class="logos-row"><span class="logo">Nimbus</span><span class="logo">Pluma</span><span class="logo">Citrus</span><span class="logo">Spider</span><span class="logo">Helod</span><span class="logo">Vertx</span></div></div>
+</header>
+<section class="section features" id="features">
+  <div class="section-head"><div class="eyebrow" data-reveal>Everything in orbit</div><h2 data-reveal style="--rd:80ms">One platform to run the entire revenue engine</h2><p data-reveal style="--rd:160ms">Stop stitching tools together. Ascend unifies capture, automation, and insight into a single surface your whole team actually enjoys using.</p></div>
+  <div class="feature-grid" id="feats"></div>
+</section>
+<section class="section showcase" id="solutions">
+  <div class="showcase-grid">
+    <div class="showcase-copy"><div class="eyebrow" data-reveal>Built for momentum</div><h2 data-reveal style="--rd:90ms">See the whole funnel move in real time</h2><p data-reveal style="--rd:180ms;color:var(--muted);font-size:18px;line-height:1.65;margin:18px 0 28px;max-width:520px">Every stage, every signal, every dollar — rendered live. Ascend gives operators the altitude to spot what's working and the controls to double down instantly.</p><a class="btn btn-primary" data-reveal style="--rd:270ms" href="#cta">Explore the platform <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    <div class="dashboard" data-reveal style="--rd:160ms">
+      <div class="dash-top"><span>Pipeline · Q3</span><span class="dash-live"><i></i>Live</span></div>
+      <div class="dash-bars" id="bars"></div>
+      <div class="dash-rows" id="rows"></div>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</section>
+<section class="section cta" id="cta">
+  <div class="cta-card"><div class="eyebrow" data-reveal style="--rd:60ms">Ready when you are</div><h2 data-reveal style="--rd:140ms">Put your growth on a new trajectory</h2><p data-reveal style="--rd:220ms" style="margin:18px auto 0;max-width:480px;color:var(--muted);font-size:18px;line-height:1.65">Launch in minutes. No credit card. Cancel anytime. Join thousands of teams compounding revenue on Ascend.</p>
+  <div class="hero-actions" data-reveal style="--rd:300ms"><a class="btn btn-primary" href="#">Start Free Right Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-outline" href="#">Talk to Sales</a></div></div>
+  <div class="footer">
+    <div class="footer-brand"><div class="brand"><span class="brand-mark">▲</span>Ascend</div><p style="margin-top:12px;color:var(--muted);max-width:280px;font-size:14px;line-height:1.5">The revenue command center for ambitious teams.</p></div>
+    <div class="footer-cols">
+      <div><h5>Product</h5><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="#cta">Plans</a></div>
+      <div><h5>Company</h5><a href="#">About</a><a href="#">Careers</a><a href="#">Blog</a></div>
+      <div><h5>Legal</h5><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+    </div>
+  </div>
+  <p class="copyright">© <span id="year"></span> Ascend, Inc. — Built among the stars.</p>
+</section>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import Lenis from 'lenis';
+
+document.getElementById('year').textContent = new Date().getFullYear();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce) {
+  const lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.5 });
+  (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+}
+
+const icons = {
+  workflow: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h3"/></svg>',
+  analytics: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 16v-4M13 16V8M18 16v-7"/></svg>',
+  leads: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg>'
+};
+const feats = [
+  ['workflow','Clever workflows','Automate every hand-off with visual, branching pipelines that move deals forward while you sleep.'],
+  ['analytics','Live analytics','Real-time dashboards turn raw funnel data into the one number that tells you what to do next.'],
+  ['leads','Seamless leads','Capture, score, and route every lead automatically — no spreadsheet, no leak, no lag.'],
+  ['bolt','Instant triggers','Fire actions across your stack the moment intent appears, in milliseconds not minutes.'],
+  ['shield','Enterprise-grade','SOC 2, SSO, and granular roles baked in — security that scales quietly with your team.'],
+  ['globe','Global by default','Multi-region, multi-currency, and low-latency everywhere your customers happen to be.']
+];
+const fg = document.getElementById('feats');
+feats.forEach(([k,t,p],i)=>{const c=document.createElement('article');c.className='card';c.setAttribute('data-reveal','');c.style.setProperty('--rd',i*90+'ms');c.innerHTML=`<div class="card-icon">${icons[k]}</div><h3>${t}</h3><p>${p}</p>`;fg.appendChild(c)});
+[62,88,47,95,71,80,58].forEach((h,i)=>{const b=document.createElement('div');b.className='dash-bar';b.style.height=h+'%';b.style.animationDelay=i*90+'ms';document.getElementById('bars').appendChild(b)});
+[['New leads','90%'],['Qualified','72%'],['In negotiation','48%'],['Closed won','34%']].forEach(([l,w])=>{const r=document.createElement('div');r.className='dash-row';r.innerHTML=`<span>${l}</span><div class="dash-track"><div class="dash-fill" style="--w:${w}"></div></div>`;document.getElementById('rows').appendChild(r)});
+[['3.4×','Faster pipeline velocity'],['92%','Lead capture accuracy'],['11k+','Teams scaling on Ascend'],['$2.1B','Revenue influenced']].forEach(([v,l],i)=>{const s=document.createElement('div');s.className='stat';s.setAttribute('data-reveal','');s.style.setProperty('--rd',i*80+'ms');s.innerHTML=`<div class="stat-value">${v}</div><div class="stat-label">${l}</div>`;document.getElementById('stats').appendChild(s)});
+
+const io = new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+if(reduce) document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('in'));
+else document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+/* Planet scene — professional WebGL globe */
+const ASSET='https://api.getlayers.ai/storage/v1/object/public/public/assets/ascend-d9857ad1f2';
+const canvas=document.querySelector('.planet-canvas');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.setClearColor(0x000000,0);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,200);
+camera.position.set(0,0,8);
+scene.add(new THREE.AmbientLight(0xffffff,1.4));
+const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(0,10,2);scene.add(sun);
+
+const world=new THREE.Group();scene.add(world);
+world.position.set(0,-4.5,0);world.scale.setScalar(2.15);
+
+const STARS=1400;const starGeo=new THREE.BufferGeometry();
+const spos=new Float32Array(STARS*3);
+for(let i=0;i<STARS;i++){const u=Math.random(),v=Math.random();const th=2*Math.PI*u,ph=Math.acos(2*v-1);const r=90;spos[i*3]=r*Math.sin(ph)*Math.cos(th);spos[i*3+1]=r*Math.sin(ph)*Math.sin(th);spos[i*3+2]=r*Math.cos(ph)}
+starGeo.setAttribute('position',new THREE.BufferAttribute(spos,3));
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcfe0ff,size:1.4,sizeAttenuation:true,transparent:true,opacity:.85,depthWrite:false})));
+
+const glowMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
+uniforms:{uGlow:{value:new THREE.Color('#3a6cff')},uIntensity:{value:2.8}},
+vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform vec3 uGlow;uniform float uIntensity;varying vec2 vUv;void main(){float d=length(vUv-.5)*2.;float a=pow(clamp(1.-d,0.,1.),2.2);gl_FragColor=vec4(uGlow*a*uIntensity,a);}`});
+const glow=new THREE.Mesh(new THREE.PlaneGeometry(2,2),glowMat);glow.scale.setScalar(1.95*2.3);world.add(glow);
+
+let planet=null,spin=0;
+const draco=new DRACOLoader();draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.5/');
+const loader=new GLTFLoader();loader.setDRACOLoader(draco);
+loader.load(ASSET+'/planet.glb',(gltf)=>{
+  planet=gltf.scene;
+  planet.traverse(c=>{if(c.isMesh){c.material=c.material.clone();c.material.metalness=0;c.material.roughness=.85}});
+  const box=new THREE.Box3().setFromObject(planet);const size=box.getSize(new THREE.Vector3());
+  const s=1.95/Math.max(size.x,size.y,size.z);planet.scale.setScalar(s);
+  const g=new THREE.Group();g.rotation.z=.37;g.add(planet);world.add(g);planet._group=g;
+},{ },err=>console.warn('planet load',err));
+loader.load(ASSET+'/planet-clouds.png',()=>{});
+
+const cloudTex=new THREE.TextureLoader().load(ASSET+'/planet-clouds.png');
+cloudTex.wrapS=cloudTex.wrapT=THREE.RepeatWrapping;cloudTex.repeat.set(5,5);
+const cloudGroup=new THREE.Group();cloudGroup.rotation.z=.37;world.add(cloudGroup);
+[1.005,.6,.06, 1.03,.45,.14, 1.075,.4,.1].reduce((acc,_,i,arr)=>{
+  if(i%3)return acc;const h=arr[i],o=arr[i+1],sp=arr[i+2];
+  const m=new THREE.Mesh(new THREE.SphereGeometry(1.95*h,48,48),new THREE.MeshStandardMaterial({map:cloudTex,transparent:true,opacity:o,depthWrite:false}));
+  m.userData.spin=sp;cloudGroup.add(m);return acc;
+},0);
+
+const STOPS_X=[{p:0,v:0},{p:.32,v:-3.1},{p:.64,v:3.2},{p:1,v:0}];
+const STOPS_Y=[{p:0,v:-4.5},{p:.32,v:.55},{p:.64,v:.45},{p:1,v:.15}];
+const STOPS_S=[{p:0,v:2.15},{p:.32,v:1},{p:.64,v:.92},{p:1,v:1.12}];
+function sample(stops,p){for(let i=0;i<stops.length-1;i++){const a=stops[i],b=stops[i+1];if(p>=a.p&&p<=b.p){const t=(p-a.p)/(b.p-a.p||1);const s=t*t*(3-2*t);return a.v+(b.v-a.v)*s}}return stops[stops.length-1].v}
+let curP=0,curX=0,curY=-4.5,curS=2.15,entryY=-6.5,entryT=0,ready=false;
+const clock=new THREE.Clock();
+function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))}
+addEventListener('resize',onResize);
+
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),.05);
+  const maxScroll=document.documentElement.scrollHeight-innerHeight;
+  const target=maxScroll>0?scrollY/maxScroll:0;
+  curP+=(target-curP)*Math.min(1,dt*4.5);
+  const side=Math.min(1,Math.max(.5,innerWidth/1200));
+  const tx=sample(STOPS_X,curP)*side,ty=sample(STOPS_Y,curP),ts=sample(STOPS_S,curP);
+  curX+=(tx-curX)*Math.min(1,dt*3.2);curY+=(ty-curY)*Math.min(1,dt*3.2);curS+=(ts-curS)*Math.min(1,dt*3.2);
+  if(!ready&&planet){ready=true;entryT=0}
+  if(ready&&entryT<1.9){entryT+=dt;const u=Math.min(1,entryT/1.9);entryY=-6.5*(1-Math.pow(1-u,3))}else if(ready)entryY=0;
+  world.position.set(curX,curY+entryY,0);world.scale.setScalar(curS);
+  spin+=dt*.03;
+  if(planet&&planet._group)planet._group.rotation.y=2.07+spin+curP*Math.PI*1.6;
+  cloudGroup.children.forEach(c=>c.rotation.y+=dt*c.userData.spin);
+  glow.quaternion.copy(camera.quaternion);
+  renderer.render(scene,camera);
+}
+animate();
+</script>
+</body>
+</html>

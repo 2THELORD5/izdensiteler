@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Baseline — Tennis Club & Academy</title>
+<meta name="theme-color" content="#0f2f63"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet"/>
+<script type="importmap">{"imports":{"lenis":"https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+@media(max-width:1920px){html{font-size:.833333vw}}
+@media(max-width:1440px){html{font-size:1.111111vw}}
+@media(max-width:1024px){html{font-size:1.5625vw}}
+@media(max-width:640px){html{font-size:4.444444vw}}
+body{min-height:100vh;background:#fff;color:#0a0a0a;font-family:Onest,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;background:none;border:none;cursor:pointer;color:inherit}img{display:block;max-width:100%}
+:root{--brand:#2563c9;--deep:#0f2f63;--light:#5790e6;--teal:#0b6e97;--surface:#f4f4f4;--ink:#0a0a0a;--soft:#717784;--ghost:#d7dae1;--hair:#e6e8ec;--on:#fff;--card:1.5rem;--card-lg:2rem;--pill:62.5rem}
+main{width:100%;overflow-x:clip;padding:.5rem}
+@media(min-width:640px){main{padding:.75rem}}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--soft)}
+.eyebrow i{width:.375rem;height:.375rem;border-radius:9999px;background:var(--brand)}
+.eyebrow.light{color:rgba(255,255,255,.7)}.eyebrow.light i{background:var(--light)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--pill);padding:.875rem 1.75rem;font-size:.875rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;transition:transform .3s,background .3s,color .3s}
+.pill:hover{transform:scale(1.03)}.pill .arr{transition:transform .3s}.pill:hover .arr{transform:translateX(5px)}
+.pill-light{background:#fff;color:var(--deep)}.pill-light:hover{background:var(--light);color:#fff}
+.pill-solid{background:var(--ink);color:#fff}.pill-solid:hover{background:var(--deep)}
+.pill-out{border:1px solid currentColor;color:var(--ink)}.pill-out:hover{background:var(--ink);color:#fff}
+#loader{position:fixed;inset:0;z-index:200;background:var(--deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:transform .85s cubic-bezier(.65,0,.35,1)}
+#loader.out{transform:translateY(-105%)}
+.lmark{display:flex;align-items:center;gap:.5rem;font-size:1.5rem;font-weight:500;text-transform:uppercase;letter-spacing:.2em}
+.lbar{width:10rem;height:1px;background:rgba(255,255,255,.2);border-radius:var(--pill);overflow:hidden}
+.lfill{height:100%;background:#fff;transform-origin:left;transform:scaleX(0);transition:transform 1.28s cubic-bezier(.65,0,.35,1)}
+#hero{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--card-lg);background:var(--deep);color:#fff;height:calc(100svh - 1rem);min-height:36rem;display:flex;flex-direction:column}
+@media(min-width:640px){#hero{height:calc(100svh - 1.5rem)}}
+.hero-bg{position:absolute;inset:0;z-index:-10;overflow:hidden}
+.hero-bg .plate{position:absolute;left:0;right:0;top:-16%;height:132%;width:100%;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg .grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,47,99,.65),rgba(15,47,99,.35),rgba(15,47,99,.75))}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 1.5rem 0;font-size:.75rem;position:relative;z-index:5}
+@media(min-width:640px){header.top{padding:2rem 2.5rem 0}}
+.lnav{display:none;flex:1;gap:2rem}
+@media(min-width:1024px){.lnav{display:flex}}
+.lnav a{color:rgba(255,255,255,.9)}.lnav a:hover{color:#fff}
+.brand{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:1rem;font-weight:500;text-transform:uppercase;letter-spacing:.2em}
+@media(max-width:1023px){.brand{justify-content:flex-start}}
+.rnav{flex:1;display:flex;justify-content:flex-end;gap:1rem;align-items:center}
+.book{display:none;text-transform:uppercase;letter-spacing:.1em}
+@media(min-width:640px){.book{display:inline;text-decoration:underline;text-underline-offset:3px}}
+.burger{width:2.5rem;height:2.5rem;border-radius:var(--pill);background:rgba(255,255,255,.15);backdrop-filter:blur(8px);display:grid;place-items:center;gap:5px}
+.burger span{display:block;width:1rem;height:1px;background:#fff}
+.h-title{padding:1rem 1.5rem 0;font-size:12.5vw;font-weight:500;text-transform:uppercase;line-height:.85;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+@media(min-width:640px){.h-title{padding-left:2.5rem;padding-right:2.5rem}}
+.h-title .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.h-title .w span{display:inline-block;transform:translateY(115%);opacity:0;transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity 1.1s}
+.h-title.ready .w span{transform:none;opacity:1}
+.bottom{margin-top:auto;padding:0 1.5rem 2rem;display:flex;flex-direction:column;gap:1.5rem}
+@media(min-width:640px){.bottom{flex-direction:row;justify-content:space-between;align-items:flex-end;padding:0 2.5rem 2.5rem}}
+.tagline{font-size:2.4rem;font-weight:500;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;color:rgba(255,255,255,.85)}
+.tagline .ln{overflow:hidden}.tagline .ln span{display:block;transform:translateY(115%);opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s}
+.tagline.ready .ln span{transform:none;opacity:1}
+.cluster{display:flex;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.glass{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:var(--card);padding:.75rem;box-shadow:0 10px 30px rgba(15,47,99,.2)}
+.coll{display:none;width:16rem;flex-direction:column;gap:.75rem}
+@media(min-width:768px){.coll{display:flex}}
+.coll-card{display:flex;gap:.75rem;cursor:pointer}
+.coll-card img{width:3.5rem;height:3.5rem;object-fit:cover;border-radius:.75rem}
+.coll-card .meta{font-size:.7rem}.coll-card .meta b{display:block;text-transform:uppercase;letter-spacing:.08em}.coll-card .meta p{opacity:.8;text-transform:uppercase;margin:.2rem 0}.coll-card .meta a{text-decoration:underline;font-size:.65rem}
+.dots{display:flex;gap:.5rem}.dot{height:.375rem;border-radius:var(--pill);background:rgba(255,255,255,.4);width:.375rem;transition:.3s}.dot.on{width:1.25rem;background:#fff}
+.memb{width:100%;max-width:20rem;display:flex;gap:.75rem}
+@media(min-width:640px){.memb{max-width:15rem}}
+.memb .val{font-size:1.875rem;font-weight:500;line-height:1}
+.avatars{display:flex;margin-top:.5rem}.avatars i{width:1.25rem;height:1.25rem;border-radius:var(--pill);border:1px solid rgba(15,47,99,.4);margin-left:-.5rem}
+.memb .cap{font-size:.65rem;opacity:.8;margin-top:.35rem}
+.memb img{width:4rem;aspect-ratio:3/4;object-fit:cover;border-radius:.75rem}
+section.sec{padding:4rem 1.5rem;position:relative}
+@media(min-width:640px){section.sec{padding-left:2.5rem;padding-right:2.5rem}}
+#trust{background:#fff;overflow:hidden;padding-top:4rem;padding-bottom:5rem}
+.trust-top{display:flex;flex-direction:column;gap:1.5rem;position:relative;z-index:2}
+@media(min-width:640px){.trust-top{flex-direction:row;justify-content:space-between}}
+.pct{width:7rem;height:7rem;border-radius:var(--pill);background:var(--surface);display:grid;place-items:center;text-align:center}
+@media(min-width:640px){.pct{width:8rem;height:8rem}}
+.pct b{font-size:1.5rem;font-weight:500;display:block}.pct span{font-size:.6rem;color:var(--soft);max-width:7em}
+.badge-card{max-width:28rem;display:flex;gap:1rem;border-radius:var(--card);background:var(--surface);padding:1.25rem;align-items:flex-start}
+.badge-card .ix{border-radius:.75rem;background:#fff;padding:.5rem 1rem;font-size:1.25rem;font-weight:500}
+.ghost-h{margin-top:3rem;font-size:8.2vw;font-weight:500;text-transform:uppercase;line-height:1.02;letter-spacing:-.02em;max-width:88rem;margin-inline:auto;pointer-events:none;user-select:none}
+.ghost-h .row{display:flex;justify-content:space-between}
+.ghost-h .g{color:var(--ghost)}.ghost-h .ink{color:var(--ink)}
+.coach{position:relative;z-index:10;width:13rem;margin:2rem auto 0;transform:rotate(6deg)}
+@media(min-width:640px){.coach{width:16rem;position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(6deg);margin:0}}
+.coach figure{aspect-ratio:3/4;border-radius:var(--card);overflow:hidden;background:var(--brand);position:relative}
+.coach img{width:100%;height:100%;object-fit:cover}
+.coach figcaption{position:absolute;inset-inline:.75rem;bottom:.75rem;border-radius:.75rem;background:rgba(15,47,99,.4);backdrop-filter:blur(8px);color:#fff;padding:.5rem .75rem}
+.coach figcaption b{display:block;font-size:.875rem;font-weight:500}.coach figcaption span{font-size:.65rem;opacity:.8}
+.ctrls{display:flex;justify-content:space-between;align-items:center;margin-top:3rem;position:relative;z-index:2}
+@media(min-width:640px){.ctrls{margin-top:6rem}}
+.abtn{width:3rem;height:3rem;border-radius:var(--pill);border:1px solid var(--hair);display:grid;place-items:center}
+.abtn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+#programs{background:var(--surface);padding-top:6rem;padding-bottom:6rem}
+#programs h2{font-size:3rem;font-weight:500;line-height:.95;letter-spacing:-.02em;margin-top:1rem}
+.prow{display:flex;align-items:center;gap:1.5rem;padding:1.75rem 0;border-top:1px solid var(--hair);transition:opacity .5s,transform .5s}
+.prow:last-child{border-bottom:1px solid var(--hair)}
+.prow .ix{width:2.5rem;font-size:.875rem;font-weight:500;color:var(--soft)}
+.prow h3{font-size:clamp(1.5rem,3vw,1.875rem);font-weight:500}.prow p{font-size:.875rem;color:var(--soft)}
+.prow .go{width:2.75rem;height:2.75rem;border-radius:var(--pill);border:1px solid var(--hair);display:grid;place-items:center;margin-left:auto;transition:transform .3s}
+.prow:hover .go{transform:translateX(8px);opacity:1}
+#facilities{background:#fff;border-radius:var(--card-lg);margin-top:-2.5rem;padding-top:4rem;padding-bottom:5rem}
+.fac-grid{display:grid;gap:2.5rem}
+@media(min-width:768px){.fac-grid{grid-template-columns:1fr 1fr;align-items:end}}
+#facilities h2{font-size:3rem;font-weight:500;line-height:.95;margin-top:1.5rem}
+.courts{display:flex;gap:1.25rem;align-items:flex-end}
+.court{flex:1;aspect-ratio:3/4;border-radius:var(--card);overflow:hidden;position:relative;background:var(--surface);transition:transform .4s}
+.court:hover{transform:scale(1.03)}.court:nth-child(2){margin-bottom:2rem}
+.court img{width:100%;height:100%;object-fit:cover}
+.court figcaption{position:absolute;inset-inline:.75rem;bottom:.75rem;border-radius:.75rem;backdrop-filter:blur(8px);color:#fff;padding:.75rem 1rem}
+.court.clay figcaption{background:rgba(15,47,99,.4)}.court.blue figcaption{background:rgba(11,110,151,.55)}
+#stats{background:var(--deep);color:#fff;border-radius:var(--card-lg);margin-top:.75rem;padding:5rem 1.5rem}
+@media(min-width:640px){#stats{padding-left:2.5rem;padding-right:2.5rem}}
+#stats h2{font-size:3rem;font-weight:500;margin-top:1rem}
+.sgrid{margin-top:4rem;display:grid;grid-template-columns:repeat(2,1fr);gap:3rem 2rem}
+@media(min-width:1024px){.sgrid{grid-template-columns:repeat(4,1fr)}}
+.scell{border-top:1px solid rgba(255,255,255,.2);padding-top:1.25rem}
+.scell b{font-size:clamp(3.75rem,7vw,4.5rem);font-weight:500;letter-spacing:-.02em}.scell span{display:block;margin-top:.75rem;font-size:.875rem;color:rgba(255,255,255,.65)}
+#testimonials{background:#fff;padding:5rem 1.5rem}
+@media(min-width:640px){#testimonials{padding:6rem 2.5rem}}
+#testimonials h2{font-size:3rem;font-weight:500;margin-top:1rem}
+.tgrid{margin-top:3.5rem;display:grid;gap:1.25rem}
+@media(min-width:768px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+.tcard{display:flex;flex-direction:column;justify-content:space-between;height:100%;border-radius:var(--card);background:var(--surface);padding:1.75rem;transition:transform .4s}
+.tcard:hover{transform:translateY(-8px)}
+.tcard .q{font-size:2.25rem;color:var(--brand);line-height:1}
+.tcard blockquote{font-size:1.125rem;line-height:1.5;margin-top:1rem;color:var(--ink)}
+.tcard figcaption{border-top:1px solid var(--hair);padding-top:1rem;margin-top:1.5rem}.tcard figcaption b{display:block;font-weight:500}.tcard figcaption span{font-size:.875rem;color:var(--soft)}
+footer#contact{background:var(--deep);color:#fff;border-radius:var(--card-lg);margin-top:.75rem;padding:3.5rem 1.5rem}
+@media(min-width:640px){footer#contact{padding:4rem 2.5rem}}
+.fcta{display:flex;flex-direction:column;gap:2rem;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:3.5rem}
+@media(min-width:640px){.fcta{flex-direction:row;justify-content:space-between;align-items:flex-end}}
+.fcta h2{font-size:3.75rem;font-weight:500;line-height:.92;letter-spacing:-.02em;margin-top:1rem}
+.fcols{display:grid;gap:2.5rem;padding:3.5rem 0}
+@media(min-width:768px){.fcols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.fcols h4{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.5);margin-bottom:1rem}
+.fcols a{display:block;font-size:.875rem;color:rgba(255,255,255,.8);margin-bottom:.75rem}
+.fbot{border-top:1px solid rgba(255,255,255,.15);padding-top:2rem;font-size:.875rem;color:rgba(255,255,255,.6);display:flex;flex-direction:column;gap:1rem}
+@media(min-width:640px){.fbot{flex-direction:row;justify-content:space-between;align-items:center}}
+#menu{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;padding:.5rem}
+#menu.open{display:flex}
+#menu .sheet{flex:1;background:var(--deep);color:#fff;border-radius:var(--card-lg);padding:1.5rem;display:flex;flex-direction:column}
+#menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5rem}
+#menu nav a{font-size:clamp(3rem,10vw,4.5rem);font-weight:500;letter-spacing:-.02em}
+#menu nav a:hover{color:var(--light)}
+#modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;padding:.75rem;background:rgba(15,47,99,.4);backdrop-filter:blur(12px)}
+@media(min-width:640px){#modal{align-items:center;padding:1.5rem}}
+#modal.open{display:flex}
+.mpanel{width:100%;max-width:32rem;max-height:92svh;overflow:auto;border-radius:var(--card-lg);background:#fff;padding:1.5rem;color:var(--ink);position:relative}
+.mpanel h2{font-size:clamp(2.25rem,5vw,3rem);font-weight:500;margin-top:.75rem}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-top:1rem}
+.field span{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--soft)}
+.field input,.field textarea{border:1px solid var(--hair);background:var(--surface);border-radius:.75rem;padding:.75rem 1rem;font:inherit;font-size:.875rem}
+.field input:focus,.field textarea:focus{outline:2px solid var(--light)}
+.cx{position:absolute;right:1rem;top:1rem;width:2.5rem;height:2.5rem;border-radius:var(--pill);background:var(--surface);display:grid;place-items:center}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="lmark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>Baseline</div><div class="lbar"><div class="lfill" id="lfill"></div></div></div>
+<main>
+<section id="hero">
+  <div class="hero-bg"><div class="plate" id="plate"><img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/hero/hero-court.webp" alt="Player lunging for a shot on a hard court" fetchpriority="high"/></div><div class="grad"></div></div>
+  <header class="top">
+    <nav class="lnav"><a href="#programs">Programs & Coaches</a><a href="#facilities">Club & Events</a></nav>
+    <div class="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>Baseline</div>
+    <div class="rnav"><button class="book" data-modal>Book a Visit</button><button class="burger" id="menuOpen" aria-label="Menu"><span></span><span></span></button></div>
+  </header>
+  <h1 class="h-title" id="htitle"><span class="w"><span style="transition-delay:0ms">Own</span></span> <span class="w"><span style="transition-delay:140ms">The</span></span> <span class="w"><span style="transition-delay:280ms">Court</span></span></h1>
+  <div class="bottom">
+    <div class="tagline" id="tag"><div class="ln"><span style="transition-delay:350ms">Show Up,</span></div><div class="ln"><span style="transition-delay:460ms">Level Up</span></div></div>
+    <div class="cluster">
+      <div class="coll reveal" id="coll" style="transition-delay:.65s">
+        <div class="glass coll-card" id="ccard"></div>
+        <div class="dots" id="cdots"></div>
+      </div>
+      <article class="glass memb reveal" style="transition-delay:.78s">
+        <div style="display:flex;flex-direction:column;justify-content:space-between;flex:1"><div class="val">9K+</div><div><div class="avatars"><i style="background:#5790e6"></i><i style="background:#c2e029"></i><i style="background:#0b6e97"></i><i style="background:#fff"></i></div><div class="cap">Members on court</div></div></div>
+        <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/1.webp" alt="Player waiting to return on a clay court" loading="lazy"/>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="trust" class="sec">
+  <div class="trust-top">
+    <div class="pct reveal"><div><b>100%</b><span>Coaching built around your game</span></div></div>
+    <article class="badge-card reveal" style="transition-delay:.12s"><span class="ix">#01</span><div><h3 style="font-size:1.125rem;font-weight:500">Trusted by serious players</h3><p style="font-size:.75rem;color:var(--soft);margin-top:.35rem">From first-timers to nationally ranked juniors, players train here because the progress shows up on the scoreboard.</p></div></article>
+  </div>
+  <h2 class="ghost-h" id="ghost"><div class="row"><span class="g" data-i="0">Expert</span><span class="g" data-i="1">Result-</span></div><div class="row"><span class="ink" data-i="2">Driven</span><span class="g" data-i="3">Coaching</span></div></h2>
+  <div class="coach reveal" id="coach"></div>
+  <div class="ctrls"><button class="abtn" id="tprev" aria-label="Prev">←</button><div class="dots" id="tdots" style="gap:.5rem"></div><button class="abtn solid" id="tnext" aria-label="Next">→</button></div>
+</section>
+<section id="programs" class="sec">
+  <div class="eyebrow"><i></i>Training programs</div>
+  <h2>Built for<br>every level</h2>
+  <div style="margin-top:3.5rem" id="plist"></div>
+</section>
+<section id="facilities" class="sec">
+  <div class="fac-grid">
+    <div><img class="reveal" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/3.webp" alt="" style="width:4rem;height:4rem;object-fit:cover;border-radius:var(--card)"/><h2>Tour Our<br>World-Class<br>Courts</h2><p style="font-size:.875rem;color:var(--soft);max-width:20rem;margin-top:1.5rem">Reserve a court for focused practice, squad drills, or private sessions — and train in the same conditions you'll compete in.</p></div>
+    <div class="courts">
+      <figure class="court clay reveal"><img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/1.webp" alt="Player on the baseline of an outdoor clay court"/><figcaption><b>Redline Clay</b><span style="display:block;font-size:.65rem;opacity:.85;margin-top:.25rem">A fast outdoor clay court tuned for long, physical rallies.</span></figcaption></figure>
+      <figure class="court blue reveal" style="transition-delay:.14s"><img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/4.webp" alt="Player following through on a blue hard court"/><figcaption><b>Harbor Court</b><span style="display:block;font-size:.65rem;opacity:.85;margin-top:.25rem">A sheltered hard court built for precision and night play.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section id="stats"><div class="eyebrow light"><i></i>By the numbers</div><h2>A club that<br>keeps score</h2>
+  <dl class="sgrid"><div class="scell reveal"><b>24</b><span>Certified coaches</span></div><div class="scell reveal" style="transition-delay:.11s"><b>12</b><span>Championship courts</span></div><div class="scell reveal" style="transition-delay:.22s"><b>9K+</b><span>Members training</span></div><div class="scell reveal" style="transition-delay:.33s"><b>15</b><span>Years on the baseline</span></div></dl>
+</section>
+<section id="testimonials" class="sec">
+  <div class="eyebrow"><i></i>What players say</div><h2>Loved by<br>the locker room</h2>
+  <ul class="tgrid">
+    <li class="tcard reveal"><div class="q">"</div><blockquote>I added a level to my serve in one season. The coaching is detailed and it actually sticks.</blockquote><figcaption><b>Priya Anand</b><span>Performance Squad</span></figcaption></li>
+    <li class="tcard reveal" style="transition-delay:.12s"><div class="q">"</div><blockquote>Best courts in the city and a team that treats every member like a competitor.</blockquote><figcaption><b>Lukas Brenner</b><span>Adult Clinics</span></figcaption></li>
+    <li class="tcard reveal" style="transition-delay:.24s"><div class="q">"</div><blockquote>My daughter went from shy beginner to club champion. Worth every minute.</blockquote><figcaption><b>Dana Okafor</b><span>Parent, Junior Development</span></figcaption></li>
+  </ul>
+</section>
+<footer id="contact">
+  <div class="fcta"><div><div class="eyebrow light"><i></i>Get started</div><h2>Ready to<br>play?</h2></div><button class="pill pill-light reveal" data-modal style="transition-delay:.15s">Book a Visit <span class="arr">→</span></button></div>
+  <div class="fcols">
+    <div><div class="brand" style="justify-content:flex-start;color:#fff;margin-bottom:1rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>Baseline</div><p style="font-size:.875rem;color:rgba(255,255,255,.65);max-width:20rem">A members' tennis club and academy where focused coaching meets championship courts.</p>
+    <address style="font-style:normal;margin-top:1.5rem;font-size:.875rem;color:rgba(255,255,255,.8)"><a href="mailto:play@baseline.club">play@baseline.club</a><br/><a href="tel:+12125550148">+1 (212) 555-0148</a><br/><span style="color:rgba(255,255,255,.55)">120 Court Lane, New York</span></address></div>
+    <nav><h4>Programs</h4><a href="#programs">Junior Development</a><a href="#programs">Performance Squad</a><a href="#programs">Adult Clinics</a><a href="#programs">Private Coaching</a></nav>
+    <nav><h4>Club</h4><a href="#facilities">Membership</a><a href="#facilities">Facilities</a><a href="#contact">Events</a><a href="#contact">Pro Shop</a></nav>
+    <nav><h4>Company</h4><a href="#trust">About</a><a href="#programs">Coaches</a><a href="#contact">Careers</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="fbot"><span>© 2026 Baseline Tennis Club. All rights reserved.</span><span><a href="#instagram">Instagram</a> · <a href="#x">X</a> · <a href="#youtube">YouTube</a> · <a href="#linkedin">LinkedIn</a></span><span><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></span></div>
+</footer>
+</main>
+<div id="menu"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><div class="brand" style="justify-content:flex-start">Baseline</div><button class="burger" id="menuClose" aria-label="Close" style="background:rgba(255,255,255,.15)">✕</button></div>
+<nav><a href="#programs" data-close>Programs</a><a href="#facilities" data-close>Facilities</a><a href="#testimonials" data-close>Reviews</a><a href="#contact" data-close>Contact</a></nav>
+<div style="border-top:1px solid rgba(255,255,255,.15);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem"><button class="pill pill-light" data-modal data-close>Book a Visit →</button><span style="font-size:.875rem;color:rgba(255,255,255,.7)">Instagram · X · YouTube · LinkedIn</span></div></div></div>
+<div id="modal"><div class="mpanel"><button class="cx" id="modalClose">✕</button>
+<div id="fstate"><div class="eyebrow"><i></i>Book a visit</div><h2>Come see<br>the courts</h2>
+<form id="visit"><label class="field"><span>Full name</span><input name="name" required placeholder="Alex Rivera"/></label>
+<label class="field"><span>Email</span><input name="email" type="email" required placeholder="you@email.com"/></label>
+<label class="field"><span>What would you like to play?</span><textarea name="msg" rows="3" required placeholder="I'd love to try a private lesson on the clay courts…"></textarea></label>
+<button class="pill pill-solid" type="submit" style="margin-top:1.25rem">Request a visit</button></form></div>
+<div id="ok" style="display:none;text-align:center;margin-top:2rem;padding:1.5rem;border-radius:var(--card);background:var(--surface)"><div style="width:3rem;height:3rem;margin:0 auto 1rem;border-radius:var(--pill);background:var(--brand);color:#fff;display:grid;place-items:center">✓</div><b style="font-size:1.125rem">Request received</b><p style="margin:1rem 0;font-size:.875rem;color:var(--soft)">Thanks — our team will be in touch to lock in your visit.</p><button class="pill pill-solid" id="okClose">Done</button></div>
+</div></div>
+<script type="module">
+import Lenis from 'lenis';
+window.scrollTo(0,0);
+const lenis=new Lenis({smoothWheel:true});
+(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
+let locked=true;lenis.stop();document.documentElement.style.cssText='position:relative;overflow:hidden;height:100%';
+function unlock(){if(!locked)return;locked=false;lenis.start();document.documentElement.style.cssText='';document.getElementById('htitle').classList.add('ready');document.getElementById('tag').classList.add('ready')}
+function lock(){locked=true;lenis.stop();document.documentElement.style.cssText='position:relative;overflow:hidden;height:100%'}
+function applyGrid(){const F=16,B=1920,C=.6666,w=innerWidth,r=((B-w)/B)*100*C,s=F-(F*r)/100;if(s>F)document.documentElement.style.fontSize=s+'px';else document.documentElement.style.removeProperty('font-size')}
+applyGrid();addEventListener('resize',applyGrid);
+const lfill=document.getElementById('lfill');requestAnimationFrame(()=>lfill.style.transform='scaleX(1)');
+const MIN=1400,MAX=2600,EXIT=850;let started=false;
+function finish(){if(started)return;started=true;setTimeout(()=>{unlock();document.getElementById('loader').classList.add('out');setTimeout(()=>document.getElementById('loader').remove(),EXIT)},MIN)}
+if(document.readyState==='complete')finish();else addEventListener('load',finish);setTimeout(finish,MAX);
+const A='https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000';
+const slides=[{img:A+'/2.webp',b:'Baseline Pro',t:'Featured Gear',c:'Shop the kit',alt:'Player driving a backhand on a hard court'},{img:A+'/3.webp',b:'Court Series',t:'Summer Drop',c:'View the line',alt:'Player stretching for a forehand on clay'},{img:A+'/5.webp',b:'Academy Kit',t:'Junior Range',c:'Browse juniors',alt:'Player set in a ready stance on clay'}];
+let si=0;const ccard=document.getElementById('ccard'),cdots=document.getElementById('cdots');
+slides.forEach((_,i)=>{const d=document.createElement('i');d.className='dot'+(i? '':' on');cdots.appendChild(d)});
+function setSlide(i){si=(i+slides.length)%slides.length;const s=slides[si];ccard.innerHTML=`<img src="${s.img}" alt="${s.alt}" loading="lazy"/><div class="meta"><b>${s.b}</b><p>${s.t}</p><a href="#">${s.c} →</a></div>`;[...cdots.children].forEach((d,j)=>d.classList.toggle('on',j===si))}
+setSlide(0);setInterval(()=>setSlide(si+1),3800);
+const trust=[{img:A+'/5.webp',n:'Marco Vidal',r:'Head Coach',h:['Expert','Result-','Driven','Coaching'],alt:'Head coach set in a ready stance on clay'},{img:A+'/4.webp',n:'Elena Sokolova',r:'Performance Coach',h:['Sharper','Faster','Stronger','Player'],alt:'Performance coach following through on a serve'},{img:A+'/1.webp',n:'James Okoro',r:'Juniors Lead',h:['Future','Champions','Start','Here'],alt:'Juniors lead waiting to return on clay'}];
+let ti=0;const coach=document.getElementById('coach'),ghost=document.getElementById('ghost'),tdots=document.getElementById('tdots');
+trust.forEach((_,i)=>{const d=document.createElement('button');d.className='dot'+(i?'':' on');d.style.cssText='height:.375rem;border:0;border-radius:62.5rem;background:var(--ghost);width:.375rem;padding:0';if(!i)d.style.width='1.25rem',d.style.background='var(--ink)';d.onclick=()=>setTrust(i);tdots.appendChild(d)});
+function setTrust(i){ti=(i+trust.length)%trust.length;const t=trust[ti];coach.innerHTML=`<figure><img src="${t.img}" alt="${t.alt}" loading="lazy"/><figcaption><b>${t.n}</b><span>${t.r}</span></figcaption></figure>`;const spans=ghost.querySelectorAll('[data-i]');spans.forEach((s,j)=>{s.textContent=t.h[j];s.className=j===2?'ink':'g'});[...tdots.children].forEach((d,j)=>{d.style.width=j===ti?'1.25rem':'.375rem';d.style.background=j===ti?'var(--ink)':'var(--ghost)'})}
+setTrust(0);document.getElementById('tprev').onclick=()=>setTrust(ti-1);document.getElementById('tnext').onclick=()=>setTrust(ti+1);
+[{i:'01',n:'Junior Development',d:'Fundamentals, footwork, and match play for ages 6–14.',h:'#junior'},{i:'02',n:'Performance Squad',d:'High-volume training for competitive and ranked players.',h:'#performance'},{i:'03',n:'Adult Clinics',d:'Small-group sessions to sharpen technique and fitness.',h:'#adult'},{i:'04',n:'Private Coaching',d:'One-to-one sessions tailored to your goals and schedule.',h:'#private'}].forEach((p,i)=>{const a=document.createElement('a');a.href=p.h;a.className='prow reveal';a.style.transitionDelay=i*90+'ms';a.innerHTML=`<span class="ix">${p.i}</span><div style="flex:1"><h3>${p.n}</h3><p>${p.d}</p></div><span class="go">→</span>`;document.getElementById('plist').appendChild(a)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const plate=document.getElementById('plate'),hero=document.getElementById('hero');
+addEventListener('scroll',()=>{const r=hero.getBoundingClientRect(),h=hero.offsetHeight||1;const p=Math.min(1,Math.max(0,1-r.bottom/h));plate.style.transform=`translateY(${p*12}%)`},{passive:true});
+const menu=document.getElementById('menu'),modal=document.getElementById('modal');
+document.getElementById('menuOpen').onclick=()=>{menu.classList.add('open');lock()};
+document.getElementById('menuClose').onclick=()=>{menu.classList.remove('open');if(!modal.classList.contains('open'))unlock()};
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>menu.classList.remove('open')));
+document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>{menu.classList.remove('open');modal.classList.add('open');lock()}));
+document.getElementById('modalClose').onclick=document.getElementById('okClose').onclick=()=>{modal.classList.remove('open');unlock();setTimeout(()=>document.getElementById('visit').reset(),350)};
+modal.onclick=e=>{if(e.target===modal){modal.classList.remove('open');unlock()}};
+document.getElementById('visit').onsubmit=e=>{e.preventDefault();e.target.querySelector('[type=submit]').textContent='Sending…';setTimeout(()=>{document.getElementById('fstate').style.display='none';document.getElementById('ok').style.display='block'},500)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');modal.classList.remove('open');unlock()}});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const el=document.getElementById(id);if(el){e.preventDefault();menu.classList.remove('open');unlock();lenis.scrollTo(el,{offset:-20})}}));
+</script>
+</body>
+</html>

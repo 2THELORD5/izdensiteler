@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marcus Vane — Founder · Investor · Operator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script type="importmap">{ "imports": { "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs" } }</script>
+<style>
+:root{--font-display:"Anton",sans-serif;--font-sans:"Onest",sans-serif;--background:#08080a;--foreground:#f3f1ea;--surface:#111114;--surface-2:#17171b;--muted:#807f78;--line:rgba(243,241,234,.1);--line-strong:rgba(243,241,234,.22);--accent:#ff3b1d;--accent-2:#ff6a3d;--gutter:2.5rem;--section:9rem}
+*{margin:0;padding:0;box-sizing:border-box}img,video{display:block;max-width:100%}ul{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+html{font-size:16px;background:var(--background)}
+@media(max-width:1920px){html{font-size:.833333vw}}
+@media(max-width:1440px){html{font-size:1.111111vw}}
+@media(max-width:1024px){html{font-size:1.5625vw}}
+@media(max-width:640px){html{font-size:4.444444vw}:root{--gutter:16px}}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--background)}
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:9999px;background:var(--accent)}
+.preloader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.75rem;padding:var(--gutter);background:var(--background);transition:transform .65s cubic-bezier(.22,1,.36,1)}
+@media(min-width:640px){.preloader{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.preloader.wipe{transform:translateY(-100%)}
+.pl-brand{font-family:var(--font-display);font-size:1.75rem;text-transform:uppercase;line-height:1;letter-spacing:-.01em}
+.pl-count{font-family:var(--font-display);font-size:7.5rem;line-height:1;font-variant-numeric:tabular-nums}
+.pl-count span{color:var(--accent)}
+.site-nav{position:fixed;inset-inline:0;top:0;z-index:50;pointer-events:none}
+.site-nav nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;padding:1.5rem var(--gutter)}
+.logo{display:flex;align-items:center;gap:.75rem}
+.mono{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:9999px;border:1px solid var(--line-strong);font-weight:600;letter-spacing:-.01em}
+.logo-name{font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--muted);display:none}
+@media(min-width:640px){.logo-name{display:block}}
+.desk-links{display:none;gap:2.5rem}
+@media(min-width:768px){.desk-links{display:flex}}
+.desk-links a{position:relative;font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.desk-links a::after{content:"";position:absolute;left:0;bottom:-.25rem;height:1px;width:0;background:var(--accent);transition:width .3s}
+.desk-links a:hover{color:var(--foreground)}.desk-links a:hover::after{width:100%}
+.burger{display:grid;place-items:center;width:2.5rem;height:2.5rem;gap:.375rem}
+@media(min-width:768px){.burger{display:none}}
+.burger i{display:block;height:.125rem;width:1.5rem;background:var(--foreground);transition:.3s}
+.burger.open i:nth-child(1){transform:translateY(.5rem) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-.5rem) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:49;background:var(--background);display:flex;flex-direction:column;justify-content:center;padding:var(--gutter);opacity:0;pointer-events:none;transition:opacity .45s}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-family:var(--font-display);font-size:3.25rem;text-transform:uppercase;line-height:1;letter-spacing:-.01em;display:block;margin:.5rem 0;transform:translateY(48px);opacity:0;transition:transform .42s,opacity .42s}
+.mobile-menu.open a{transform:none;opacity:1}
+main{position:relative;width:100%;overflow-x:hidden}
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+.hero-top{position:relative;z-index:30;display:flex;flex-direction:column;gap:2rem;padding:7rem var(--gutter) 0}
+@media(min-width:640px){.hero-top{flex-direction:row;align-items:flex-start;justify-content:space-between;padding-top:8rem}}
+.roles{font-family:var(--font-display);text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;font-size:1.75rem}
+@media(min-width:640px){.roles{font-size:3.25rem}}
+.roles span{display:block;overflow:hidden}.roles span b{display:block;transform:translateY(110%);opacity:0;transition:transform .76s cubic-bezier(.16,1,.3,1),opacity .76s}
+.roles.in span b{transform:none;opacity:1}
+.hero-desc{max-width:26rem;font-size:1.0625rem;line-height:1.6;color:var(--muted);opacity:0;transform:translateY(16px);transition:opacity .52s cubic-bezier(.16,1,.3,1),transform .52s}
+@media(min-width:640px){.hero-desc{text-align:right}}
+.hero-desc.in{opacity:1;transform:none}
+.portrait{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:86vh;width:80vw;z-index:20;pointer-events:none}
+@media(min-width:640px){.portrait{width:48vw}}
+@media(min-width:1024px){.portrait{width:36vw}}
+.portrait figure{position:relative;width:100%;height:100%;overflow:hidden;pointer-events:auto}
+.portrait img,.portrait video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;filter:url(#liquidHero)}
+.hero-fade{position:absolute;inset-inline:0;bottom:0;z-index:20;height:26vh;background:linear-gradient(to bottom,transparent,#08080a);pointer-events:none}
+.giant-name{position:absolute;inset-inline:0;bottom:0;transform:translateY(6%);z-index:10;display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);text-transform:uppercase;line-height:.78;letter-spacing:-.01em;color:var(--accent);font-size:13rem;pointer-events:none}
+@media(min-width:640px){.giant-name{font-size:28rem}}
+.giant-name .line{display:block;white-space:nowrap;overflow:hidden}
+.giant-name .char{display:inline-block;transform:translateY(100%);opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s}
+.giant-name.in .char{transform:none;opacity:1}
+.scroll-cue{position:absolute;bottom:2rem;left:var(--gutter);z-index:30;display:flex;align-items:center;gap:.75rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted);opacity:0;transition:opacity .5s}
+.scroll-cue::before{content:"";width:10px;height:2.5rem;background:var(--accent)}
+.scroll-cue.in{opacity:1}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2rem 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 22s linear infinite}
+.marquee-item{font-family:var(--font-display);font-size:3.25rem;text-transform:uppercase;letter-spacing:-.01em;display:flex;align-items:center}
+.marquee-item i{display:inline-block;margin:0 2rem;width:.625rem;height:.625rem;border-radius:9999px;background:var(--accent)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.section{padding:var(--section) var(--gutter)}
+.section h2{margin-top:1.5rem;font-family:var(--font-display);text-transform:uppercase;line-height:.95;letter-spacing:-.01em;font-size:3.25rem}
+@media(min-width:640px){.section h2{font-size:5rem}}
+.reveal-line{overflow:hidden}.reveal-line span{display:block;transform:translateY(110%);opacity:0;transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .85s}
+.in-view .reveal-line span{transform:none;opacity:1}
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .56s cubic-bezier(.16,1,.3,1),transform .56s}
+.in-view .fade-up,.fade-up.in{opacity:1;transform:none}
+.story-grid{display:grid;gap:3rem}
+@media(min-width:1024px){.story-grid{grid-template-columns:repeat(12,1fr);gap:var(--gutter)}.story-left{grid-column:span 6}.story-right{grid-column:span 6;padding-top:.5rem}}
+.story-body{margin-top:2rem;max-width:46ch;font-size:1.375rem;line-height:1.45;color:var(--muted)}
+.principles li{display:grid;grid-template-columns:auto 1fr;column-gap:1.5rem;border-top:1px solid var(--line);padding:2rem 0}
+.principles li:last-child{border-bottom:1px solid var(--line)}
+.principles .idx{font-size:1.75rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+.principles h3{font-size:1.75rem;font-weight:600;letter-spacing:-.01em}
+.principles p{margin-top:.75rem;max-width:44ch;font-size:1.0625rem;line-height:1.6;color:var(--muted)}
+.ventures-head{display:flex;flex-direction:column;gap:1rem}
+@media(min-width:640px){.ventures-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.v-label{font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.ventures-grid{margin-top:4rem;display:grid;gap:4rem}
+@media(min-width:768px){.ventures-grid{grid-template-columns:1fr 1fr;column-gap:var(--gutter)}.ventures-grid li:nth-child(even){margin-top:6rem}}
+.v-card figure{aspect-ratio:16/11;width:100%;border-radius:.125rem;overflow:hidden;background:var(--surface);position:relative}
+.v-card img{width:100%;height:100%;object-fit:cover;filter:url(#liquidCard);transition:filter .4s}
+.v-meta{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1.25rem;display:flex;justify-content:space-between;gap:1.5rem}
+.v-meta h3{font-size:1.75rem;font-weight:600;letter-spacing:-.01em;transition:color .34s}
+.v-card:hover .v-meta h3{color:var(--accent)}
+.v-meta p{margin-top:.5rem;max-width:42ch;font-size:1.0625rem;color:var(--muted)}
+.v-side{flex-shrink:0;text-align:right;font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.v-side .out{display:block;margin-top:.5rem;font-weight:500;color:var(--accent)}
+.v-cat{margin-top:.75rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.impact-grid{margin-top:4rem;display:grid;border-top:1px solid var(--line)}
+@media(min-width:640px){.impact-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.impact-grid{grid-template-columns:repeat(4,1fr)}}
+.impact-grid > div{display:flex;flex-direction:column;gap:1rem;border-bottom:1px solid var(--line);padding:2.5rem 0}
+@media(min-width:640px){.impact-grid > div:nth-child(even){border-left:1px solid var(--line);padding-left:2rem}}
+@media(min-width:1024px){.impact-grid > div{padding:3rem 0}.impact-grid > div:not(:nth-child(4n+1)){border-left:1px solid var(--line);padding-left:2rem}.impact-grid > div:nth-child(even){border-left:1px solid var(--line)}}
+.impact-grid dd{font-family:var(--font-display);font-size:7.5rem;line-height:1;letter-spacing:-.01em;transition:color .34s}
+.impact-grid > div:hover dd{color:var(--accent)}
+.impact-grid dt{max-width:20ch;font-size:1.0625rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.voices-grid{margin-top:4rem;display:grid;gap:2rem}
+@media(min-width:1024px){.voices-grid{grid-template-columns:repeat(12,1fr);gap:var(--gutter)}.voice-list{grid-column:span 5}.voice-panel{grid-column:span 7}}
+.voice-btn{display:flex;align-items:baseline;gap:1.25rem;border-top:1px solid var(--line);padding:1.75rem 0;width:100%;text-align:left}
+.voice-btn:last-child{border-bottom:1px solid var(--line)}
+.voice-btn .ix{font-size:.8125rem;font-variant-numeric:tabular-nums;letter-spacing:.18em;color:var(--muted)}
+.voice-btn.active .ix{color:var(--accent)}
+.voice-btn .nm{font-size:1.75rem;font-weight:600;letter-spacing:-.01em;color:var(--muted)}
+.voice-btn.active .nm{color:var(--foreground)}
+.voice-btn .rl{margin-top:.25rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.voice-btn .bar{margin-left:auto;width:0;height:1px;background:var(--accent);transition:width .3s;align-self:center}
+.voice-btn.active .bar{width:2.5rem}
+.voice-panel{display:grid;gap:1.5rem}
+@media(min-width:640px){.voice-panel{grid-template-columns:1fr auto;align-items:flex-start}}
+.quote{max-width:30ch;font-size:1.75rem;font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.quote-foot{margin-top:2rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.voice-pic{aspect-ratio:4/5;width:100%;border-radius:.125rem;overflow:hidden;background:var(--surface)}
+@media(min-width:640px){.voice-pic{width:16rem;order:2}.voice-copy{order:1}}
+.voice-pic img{width:100%;height:100%;object-fit:cover;filter:url(#liquidCard)}
+.contact-mail{margin-top:3rem;display:inline-flex;align-items:baseline;gap:.75rem;font-size:1.75rem;font-weight:600;letter-spacing:-.01em;word-break:break-all;transition:transform .34s,color .34s}
+@media(min-width:640px){.contact-mail{font-size:5rem;gap:1rem}}
+.contact-mail:hover{transform:translateX(14px);color:var(--accent)}
+.contact-mail .arr{color:var(--accent)}
+.foot-bar{margin-top:var(--section);border-top:1px solid var(--line);padding:3rem 0;display:grid;gap:2.5rem}
+@media(min-width:1024px){.foot-bar{grid-template-columns:repeat(12,1fr)}.foot-sig{grid-column:span 6}.foot-social{grid-column:span 3}.foot-copy{grid-column:span 3;text-align:right}}
+.foot-sig p:first-child{font-family:var(--font-display);font-size:3.25rem;text-transform:uppercase;line-height:1;letter-spacing:-.01em}
+.foot-sig p:last-child{margin-top:1rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.foot-social a{display:block;font-size:1.0625rem;color:var(--muted);margin:.5rem 0;padding-left:0;border-left:0 solid var(--accent);transition:color .2s,padding .2s,border .2s}
+.foot-social a:hover{color:var(--foreground);padding-left:1.5rem;border-left-width:1px}
+.foot-copy{font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.preloader{display:none!important}.marquee-track{animation:none}.giant-name .char,.roles span b,.hero-desc,.scroll-cue,.reveal-line span,.fade-up{opacity:1;transform:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="liquidHero"><feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1" id="dispHero"/></filter>
+  <filter id="liquidCard"><feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1" id="dispCard"/></filter>
+</defs></svg>
+<div class="preloader" id="preloader" aria-live="polite">
+  <div class="pl-brand">Marcus Vane</div>
+  <div class="pl-count"><b id="pct">0</b><span>%</span></div>
+</div>
+<header class="site-nav">
+  <nav>
+    <a class="logo" href="#top"><span class="mono">MV</span><span class="logo-name">Marcus Vane</span></a>
+    <div class="desk-links">
+      <a href="#story">Story</a><a href="#ventures">Ventures</a><a href="#impact">Impact</a><a href="#voices">Voices</a><a href="#contact">Contact</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mmenu">
+  <a href="#story">Story</a><a href="#ventures">Ventures</a><a href="#impact">Impact</a><a href="#voices">Voices</a><a href="#contact">Contact</a>
+</div>
+<main>
+<section class="hero" id="top">
+  <div class="hero-top">
+    <h2 class="roles" id="roles"><span><b>Founder</b></span><span><b>Investor</b></span><span><b>Operator</b></span><span><b>Contrarian</b></span></h2>
+    <p class="hero-desc" id="heroDesc">I start companies that shouldn't be possible — then make them inevitable. Four exits, one playbook: conviction before consensus.</p>
+  </div>
+  <div class="portrait">
+    <figure>
+      <video autoplay muted loop playsinline preload="auto" poster="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/hero/portrait.webp">
+        <source src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/hero/hero.mp4" type="video/mp4"/>
+      </video>
+    </figure>
+  </div>
+  <div class="hero-fade"></div>
+  <h1 class="giant-name" id="giantName"><span class="line" data-text="Marcus"></span><span class="line" data-text="Vane"></span></h1>
+  <div class="scroll-cue" id="scrollCue">Scroll to enter</div>
+</section>
+<section class="marquee" aria-label="Operating principles">
+  <div class="marquee-track" id="marquee"></div>
+</section>
+<section class="section" id="story">
+  <div class="story-grid">
+    <div class="story-left observe">
+      <div class="eyebrow">The Story</div>
+      <h2><span class="reveal-line" style="transition-delay:0ms"><span>Conviction is a</span></span><span class="reveal-line" style="transition-delay:90ms"><span>competitive advantage.</span></span></h2>
+      <p class="story-body fade-up" style="transition-delay:180ms">For twenty years I've backed the version of the future most people couldn't see yet. From a dorm-room prototype to companies serving a hundred million people, the through-line never changed: find the hard problem everyone avoids, assemble the team nobody else could, and out-stubborn the doubt.</p>
+    </div>
+    <ul class="story-right principles observe" id="principles"></ul>
+  </div>
+</section>
+<section class="section" id="ventures">
+  <div class="ventures-head observe">
+    <div><div class="eyebrow">Selected Ventures</div><h2><span class="reveal-line"><span>The work that</span></span><span class="reveal-line" style="transition-delay:90ms"><span>moved markets.</span></span></h2></div>
+    <div class="v-label">04 / Companies</div>
+  </div>
+  <ul class="ventures-grid" id="ventures"></ul>
+</section>
+<section class="section" id="impact">
+  <div class="observe"><div class="eyebrow">By The Numbers</div><h2><span class="reveal-line"><span>Two decades,</span></span><span class="reveal-line" style="transition-delay:90ms"><span>measured.</span></span></h2></div>
+  <dl class="impact-grid observe" id="impact"></dl>
+</section>
+<section class="section" id="voices">
+  <div class="observe"><div class="eyebrow">Voices</div><h2><span class="reveal-line"><span>What they say.</span></span></h2></div>
+  <div class="voices-grid">
+    <div class="voice-list" id="voiceList"></div>
+    <div class="voice-panel">
+      <div class="voice-copy"><blockquote class="quote" id="quote"></blockquote><footer class="quote-foot" id="quoteFoot"></footer></div>
+      <div class="voice-pic"><img id="voiceImg" alt=""/></div>
+    </div>
+  </div>
+</section>
+<footer class="section" id="contact" style="padding-bottom:0">
+  <div class="observe">
+    <div class="eyebrow">Let's Build</div>
+    <h2><span class="reveal-line"><span>Have something the world</span></span><span class="reveal-line" style="transition-delay:90ms"><span>says can't be done?</span></span></h2>
+    <p class="story-body fade-up" style="transition-delay:160ms">That's usually where I start. I read every message I'm sent.</p>
+    <a class="contact-mail" href="mailto:hello@marcusvane.com">hello@marcusvane.com <span class="arr">↗</span></a>
+  </div>
+  <div class="foot-bar">
+    <div class="foot-sig"><p>Marcus Vane</p><p>Designed &amp; built with conviction.</p></div>
+    <nav class="foot-social" aria-label="Social"><a href="https://www.linkedin.com" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="https://x.com" target="_blank" rel="noreferrer noopener">X / Twitter</a><a href="https://substack.com" target="_blank" rel="noreferrer noopener">Substack</a></nav>
+    <p class="foot-copy">© 2026 Marcus Vane. All rights reserved.</p>
+  </div>
+</footer>
+</main>
+<script type="module">
+import Lenis from 'lenis';
+const ASSET='https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FONT_BASE=16,BASE_W=1920,COEF=.6666;
+function applyAdaptiveGrid(){const w=innerWidth;const reduction=((BASE_W-w)/BASE_W)*100*COEF;const size=FONT_BASE-(FONT_BASE*reduction)/100;if(size>FONT_BASE)document.documentElement.style.fontSize=size+'px';else document.documentElement.style.removeProperty('font-size')}
+applyAdaptiveGrid();addEventListener('resize',applyAdaptiveGrid);
+
+const lenis=reduce?null:new Lenis({smoothWheel:true});
+if(lenis){(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);lenis.stop()}
+window.scrollTo(0,0);
+
+const pre=document.getElementById('preloader');
+const pct=document.getElementById('pct');
+if(reduce){pre.remove();if(lenis)lenis.start();bootHero()}
+else{
+  const t0=performance.now();
+  function tick(now){const p=Math.min(1,(now-t0)/2000);pct.textContent=Math.round(p*100);if(p<1)requestAnimationFrame(tick);else{pre.querySelector('.pl-brand').style.opacity='0';pre.querySelector('.pl-count').style.opacity='0';setTimeout(()=>{pre.classList.add('wipe');setTimeout(()=>{pre.remove();if(lenis)lenis.start();bootHero()},700)},200)}}
+  requestAnimationFrame(tick);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){e.preventDefault();const el=document.querySelector(id);if(!el)return;if(lenis)lenis.scrollTo(el);else el.scrollIntoView({behavior:'smooth'});closeMenu()}}));
+const burger=document.getElementById('burger'),mmenu=document.getElementById('mmenu');
+function closeMenu(){burger.classList.remove('open');mmenu.classList.remove('open');mmenu.querySelectorAll('a').forEach(a=>{a.style.transitionDelay='0ms'})}
+burger.addEventListener('click',()=>{const open=!burger.classList.contains('open');burger.classList.toggle('open',open);mmenu.classList.toggle('open',open);if(open)mmenu.querySelectorAll('a').forEach((a,i)=>a.style.transitionDelay=(120+i*55)+'ms')});
+
+const words=['Build Bold','Scale Relentlessly','Think In Decades','Bet On People','Ship The Future'];
+const track=document.getElementById('marquee');
+[...words,...words].forEach(w=>{const s=document.createElement('span');s.className='marquee-item';s.innerHTML=`${w}<i></i>`;track.appendChild(s)});
+
+[['01',"Move before it's obvious",'The best opportunities look like mistakes right up until they look inevitable. I commit while the room is still hesitating.'],
+['02','Hire founders, not employees','I build teams of people who would start their own thing — then give them a reason not to. Ownership compounds faster than talent alone.'],
+['03','Distribution is the product','Genius unshipped is a hobby. Every venture is engineered around how it reaches the people it was built for.'],
+['04','Play the long game loudly','Patience and ambition are not opposites. I think in decades and act with urgency every single day.']].forEach(([i,t,p],idx)=>{
+  const li=document.createElement('li');li.className='fade-up';li.style.transitionDelay=(idx*90)+'ms';
+  li.innerHTML=`<div class="idx">${i}</div><div><h3>${t}</h3><p>${p}</p></div>`;
+  document.getElementById('principles').appendChild(li);
+});
+
+[['Helix Robotics','Industrial Automation','2019','Acquired — $1.1B','Reinvented warehouse logistics with autonomous fleets now running in 40 countries.','venture-01.webp'],
+['Northwind Energy','Climate Infrastructure','2015','IPO — NYSE: NWND','Brought utility-scale storage to the grid years before the market believed it was viable.','venture-02.webp'],
+['Cadence Health','Digital Medicine','2011','Acquired — $640M','Put a clinician in every pocket and rewired how chronic care gets delivered.','venture-03.webp'],
+['Vane Capital','Venture Investing','2008','Active — $900M AUM','Backing the next generation of contrarian founders building hard, durable companies.','venture-04.webp']].forEach(([n,c,y,o,b,img],i)=>{
+  const li=document.createElement('li');li.className='v-card observe fade-up';li.style.transitionDelay=(i%2?120:0)+'ms';
+  li.innerHTML=`<figure><img src="${ASSET}/ventures/${img}" alt="${n}" loading="lazy"/></figure><div class="v-meta"><div><h3>${n}</h3><p>${b}</p></div><div class="v-side">${y}<span class="out">${o}</span></div></div><div class="v-cat">${c}</div>`;
+  document.getElementById('ventures').appendChild(li);
+});
+
+[['4','Companies founded & exited'],['$3.2B','Enterprise value created'],['120M+','People served by his products'],['2,400','Jobs created across ventures']].forEach(([v,l],i)=>{
+  const d=document.createElement('div');d.className='fade-up';d.style.transitionDelay=(i*110)+'ms';
+  d.innerHTML=`<dd>${v}</dd><dt>${l}</dt>`;document.getElementById('impact').appendChild(d);
+});
+
+const voices=[
+  {q:'Marcus saw the market three years before the rest of us. Betting alongside him changed the trajectory of my entire career.',n:'Elena Cardoso',r:'Managing Partner, Meridian Ventures',img:'voice-01.webp'},
+  {q:"He doesn't just write checks — he gets in the trenches at 6am and refuses to leave until the impossible part is solved.",n:'David Okonkwo',r:'Founder & CEO, Cadence Health',img:'voice-02.webp'},
+  {q:"The most demanding mentor I've ever had, and the only reason our company survived its first winter. Relentless, generous, right.",n:'Priya Nandakumar',r:'CEO, Northwind Energy',img:'voice-03.webp'}
+];
+let active=0;
+const list=document.getElementById('voiceList');
+voices.forEach((v,i)=>{
+  const b=document.createElement('button');b.className='voice-btn'+(i===0?' active':'');b.type='button';
+  b.innerHTML=`<span class="ix">0${i+1}</span><div><div class="nm">${v.n}</div><div class="rl">${v.r}</div></div><span class="bar"></span>`;
+  b.addEventListener('click',()=>setVoice(i));list.appendChild(b);
+});
+function setVoice(i){active=i;list.querySelectorAll('.voice-btn').forEach((b,j)=>b.classList.toggle('active',j===i));const v=voices[i];document.getElementById('voiceImg').src=ASSET+'/voices/'+v.img;document.getElementById('voiceImg').alt=v.n;document.getElementById('quoteFoot').textContent=v.n+' — '+v.r;const q=document.getElementById('quote');q.innerHTML='';const words=v.q.split(' ');words.forEach((w,wi)=>{const s=document.createElement('span');s.textContent=w+(wi<words.length-1?' ':'');s.style.cssText='display:inline-block;opacity:0;transform:translateY(18px);transition:opacity .52s cubic-bezier(.165,.84,.44,1),transform .52s;transition-delay:'+(wi*22)+'ms';q.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.opacity='1';s.style.transform='none'}))});q.insertAdjacentHTML('afterbegin','“');q.insertAdjacentHTML('beforeend','”')}
+setVoice(0);
+
+function bootHero(){
+  const gn=document.getElementById('giantName');
+  gn.querySelectorAll('.line').forEach((line,li)=>{
+    const text=line.dataset.text;line.textContent='';
+    [...text].forEach((ch,ci)=>{const s=document.createElement('span');s.className='char';s.textContent=ch;s.style.transitionDelay=(li*240+ci*52)+'ms';line.appendChild(s)});
+  });
+  setTimeout(()=>gn.classList.add('in'),2500);
+  setTimeout(()=>{const r=document.getElementById('roles');r.classList.add('in');r.querySelectorAll('span b').forEach((b,i)=>b.style.transitionDelay=(i*80)+'ms')},2700);
+  setTimeout(()=>document.getElementById('heroDesc').classList.add('in'),2900);
+  setTimeout(()=>document.getElementById('scrollCue').classList.add('in'),3400);
+}
+
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0});
+document.querySelectorAll('.observe').forEach(el=>io.observe(el));
+
+/* liquid hover */
+const isTouch=matchMedia('(hover:none), (max-width:768px)').matches;
+if(!isTouch){
+  const disp=document.getElementById('dispHero');
+  document.querySelector('.portrait figure')?.addEventListener('mouseenter',()=>{disp.setAttribute('scale','30')});
+  document.querySelector('.portrait figure')?.addEventListener('mouseleave',()=>{disp.setAttribute('scale','1')});
+  document.querySelectorAll('.v-card figure,.voice-pic').forEach(fig=>{
+    fig.addEventListener('mouseenter',()=>document.getElementById('dispCard').setAttribute('scale','22'));
+    fig.addEventListener('mouseleave',()=>document.getElementById('dispCard').setAttribute('scale','1'));
+  });
+}
+</script>
+</body>
+</html>

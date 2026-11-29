@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pure Zero — Diet Soda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<link rel="preload" as="fetch" crossorigin href="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb">
+<link rel="preload" as="fetch" crossorigin href="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb">
+<link rel="preload" as="fetch" crossorigin href="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb">
+<link rel="preload" as="fetch" crossorigin href="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb">
+<style>
+  :root {
+    --pink: #fbcfe8;
+    --c1: #0b8a78;
+    --c2: #044e3b;
+    --c3: #011411;
+    --ink: #f4fffc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100vh; }
+  body {
+    overflow: hidden;
+    height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--c3);
+    position: relative;
+  }
+  /* Background layers (cross-faded on theme switch) */
+  .bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 55% 45%, #0b8a78 0%, #044e3b 45%, #011411 100%);
+  }
+  .bg.blue {
+    background: radial-gradient(ellipse at 55% 45%, #0b4f8a 0%, #04294e 45%, #010c14 100%);
+    opacity: 0;
+  }
+  .vignette {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.45) 100%);
+  }
+
+  /* Bubbles */
+  #bubbles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  .bubble {
+    position: absolute; bottom: -80px;
+    background: url('https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/bubble.png') center/contain no-repeat;
+    opacity: 0; will-change: transform, opacity;
+  }
+
+  /* Header */
+  header {
+    position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+    z-index: 50; display: flex; align-items: center; justify-content: space-between;
+    gap: 48px; padding: 12px 14px 12px 28px; width: min(860px, calc(100% - 40px));
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 10px 40px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .logo { font-family: 'Galada', cursive; font-size: 28px; color: var(--pink); line-height: 1; }
+  nav { display: flex; gap: 32px; }
+  nav a {
+    font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px;
+    color: rgba(244,255,252,.8); text-decoration: none; transition: color .25s;
+  }
+  nav a:hover { color: var(--pink); }
+  .hbtn {
+    font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 14px;
+    padding: 11px 22px; border-radius: 999px; border: none; cursor: pointer;
+    background: var(--pink); color: #3a0b25; transition: transform .2s;
+  }
+  .hbtn:hover { transform: translateY(-1px); }
+
+  /* Stage */
+  .stage { position: fixed; inset: 0; z-index: 10; }
+
+  .hero-left {
+    position: absolute; left: 6vw; top: 50%; transform: translateY(-46%);
+    z-index: 30; max-width: 34vw;
+  }
+  .eyebrow {
+    font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 12px;
+    letter-spacing: .28em; text-transform: uppercase; color: var(--pink); margin-bottom: 18px;
+  }
+  .hero-left h1 {
+    font-family: 'Outfit', sans-serif; font-weight: 800; line-height: .88;
+    font-size: clamp(64px, 10.5vw, 168px); letter-spacing: -.04em;
+  }
+  .hero-left h1 .zero { display: block; font-family: 'Galada', cursive; font-weight: 400; color: var(--pink); letter-spacing: 0; font-size: .82em; margin-top: -.04em; }
+  .hero-left p {
+    font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.6;
+    color: rgba(244,255,252,.75); max-width: 360px; margin: 26px 0 30px;
+  }
+  .cta-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .cta {
+    font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 16px;
+    padding: 16px 34px; border-radius: 999px; border: none; cursor: pointer;
+    background: var(--pink); color: #3a0b25;
+    box-shadow: 0 12px 30px rgba(251,207,232,.28);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(251,207,232,.4); }
+  .award {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.3;
+    color: rgba(244,255,252,.8);
+  }
+  .award svg { width: 36px; height: 36px; flex: none; }
+  .award b { display: block; color: var(--ink); font-family: 'Outfit', sans-serif; font-size: 13px; }
+
+  /* Center model */
+  #can-wrap {
+    position: absolute; left: 50%; top: 52%; width: min(46vw, 760px); height: 92vh;
+    transform: translate(-50%, -50%); z-index: 20;
+  }
+  #can {
+    width: 100%; height: 100%; background: transparent; --poster-color: transparent;
+    --progress-bar-color: transparent; --progress-mask: transparent; outline: none;
+    filter: drop-shadow(0 40px 50px rgba(0,0,0,.45));
+  }
+  .glow {
+    position: absolute; left: 50%; top: 54%; width: 34vw; height: 34vw;
+    transform: translate(-50%, -50%); z-index: 12; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,255,255,.22), transparent 62%);
+    filter: blur(30px);
+  }
+
+  /* Floating 3D props */
+  .prop { position: absolute; pointer-events: none; will-change: transform; background: transparent; --poster-color: transparent; }
+  .prop model-viewer, model-viewer.prop { --progress-bar-color: transparent; }
+  .fg { z-index: 40; }
+  .bg-prop { z-index: 8; filter: blur(2px); opacity: .85; }
+  .leaf { z-index: 15; }
+
+  /* Right carousel */
+  .flavors {
+    position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
+    z-index: 35; display: flex; flex-direction: column; gap: 16px; width: min(270px, 22vw);
+  }
+  .flavors-title {
+    font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 11px;
+    letter-spacing: .26em; text-transform: uppercase; color: rgba(244,255,252,.65);
+    margin-bottom: 4px; text-align: right;
+  }
+  .card {
+    position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 18px;
+    border-radius: 24px; cursor: pointer; border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    transition: background .35s, border-color .35s, transform .35s;
+    filter: url(#frosted);
+    text-align: left; color: inherit; font: inherit; width: 100%;
+  }
+  .card:hover { background: rgba(255,255,255,.12); }
+  .card.active { border-color: var(--pink); background: rgba(251,207,232,.12); transform: translateX(-10px); }
+  .card img { width: 62px; height: 92px; object-fit: contain; flex: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+  .card h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1; }
+  .card span { display: block; margin-top: 6px; font-family: 'Manrope', sans-serif; font-size: 12px; color: rgba(244,255,252,.65); }
+  .card.active span { color: var(--pink); }
+
+  .scroll-hint {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 30;
+    font-family: 'Manrope', sans-serif; font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+    color: rgba(244,255,252,.5);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    header { gap: 12px; padding-left: 22px; }
+    #can-wrap { width: 92vw; height: 62vh; top: 48%; }
+    .hero-left { left: 6vw; top: 17vh; transform: none; max-width: 88vw; }
+    .hero-left h1 { font-size: 22vw; }
+    .hero-left p { display: none; }
+    .cta-row { margin-top: 18px; }
+    .flavors {
+      right: auto; left: 50%; top: auto; bottom: 22px; transform: translateX(-50%);
+      flex-direction: row; width: calc(100% - 32px);
+    }
+    .flavors-title, .scroll-hint { display: none; }
+    .card { padding: 10px 12px; gap: 10px; }
+    .card.active { transform: translateY(-6px); }
+    .card img { width: 36px; height: 54px; }
+    .card h3 { font-size: 15px; }
+    .award { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bubble { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- Frosted glass SVG filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="frosted" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="bg" id="bg-classic"></div>
+<div class="bg blue" id="bg-blue"></div>
+<div class="vignette"></div>
+<div id="bubbles"></div>
+
+<header>
+  <div class="logo">Pure Zero</div>
+  <nav>
+    <a href="#">Flavors</a>
+    <a href="#">Story</a>
+    <a href="#">Stockists</a>
+    <a href="#">Contact</a>
+  </nav>
+  <button class="hbtn">Shop now</button>
+</header>
+
+<main class="stage" id="stage">
+  <!-- Hero copy -->
+  <section class="hero-left" id="hero-left">
+    <div class="eyebrow">Zero sugar · Zero guilt</div>
+    <h1>Pure<span class="zero">Zero</span></h1>
+    <p>Crisp, fruit-forward and sparkling clean. All the fizz, none of the sugar — chilled to perfection.</p>
+    <div class="cta-row">
+      <button class="cta">Taste the fizz</button>
+      <div class="award">
+        <svg viewBox="0 0 36 36" fill="none" stroke="#fbcfe8" stroke-width="1.5" aria-hidden="true">
+          <circle cx="18" cy="15" r="9"/><path d="M13 22l-3 11 8-4 8 4-3-11"/><path d="M18 10l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fbcfe8" stroke="none"/>
+        </svg>
+        <div><b>Best Zero Soda</b>Taste Awards 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow"></div>
+
+  <!-- BG berries (blurred, behind can) -->
+  <model-viewer class="prop bg-prop" id="bgBerry1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb" disable-zoom interaction-prompt="none" orientation="0 0 0" style="left:30%;top:14%;width:150px;height:150px" shadow-intensity="0" exposure="1.1"></model-viewer>
+  <model-viewer class="prop bg-prop" id="bgBerry2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" disable-zoom interaction-prompt="none" style="left:62%;top:72%;width:140px;height:140px" shadow-intensity="0" exposure="1.1"></model-viewer>
+
+  <!-- Leaves -->
+  <model-viewer class="prop leaf" id="leaf1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" disable-zoom interaction-prompt="none" style="left:34%;top:60%;width:260px;height:260px" shadow-intensity="0" exposure="1.1"></model-viewer>
+  <model-viewer class="prop leaf" id="leaf2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" disable-zoom interaction-prompt="none" style="left:58%;top:8%;width:220px;height:220px" shadow-intensity="0" exposure="1.1"></model-viewer>
+
+  <!-- Center can -->
+  <div id="can-wrap">
+    <model-viewer id="can" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb" alt="Pure Zero soda can"
+      camera-orbit="0deg 78deg 105%" min-camera-orbit="auto auto 105%" max-camera-orbit="auto auto 105%"
+      field-of-view="28deg" disable-zoom disable-pan interaction-prompt="none"
+      environment-image="neutral" shadow-intensity="0.8" exposure="1.15" loading="eager" reveal="auto"></model-viewer>
+  </div>
+
+  <!-- FG berries -->
+  <model-viewer class="prop fg" id="fgBerry1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" disable-zoom interaction-prompt="none" style="left:40%;top:70%;width:230px;height:230px" shadow-intensity="0" exposure="1.1"></model-viewer>
+  <model-viewer class="prop fg" id="fgBerry2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb" disable-zoom interaction-prompt="none" style="left:55%;top:24%;width:200px;height:200px" shadow-intensity="0" exposure="1.1"></model-viewer>
+
+  <!-- Flavor carousel -->
+  <aside class="flavors">
+    <div class="flavors-title">Choose flavor</div>
+    <button class="card active" data-flavor="classic" id="card-classic">
+      <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Classic">
+      <div><h3>Classic</h3><span>Crisp cherry-leaf</span></div>
+    </button>
+    <button class="card" data-flavor="blue" id="card-blue">
+      <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Zero Lime">
+      <div><h3>Zero Lime</h3><span>Blueberry &amp; lime zest</span></div>
+    </button>
+  </aside>
+
+  <div class="scroll-hint">Move your cursor</div>
+</main>
+
+<script>
+(function () {
+  var ASSET_BASE = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d';
+
+  var TEXTURES = {
+    classic: ASSET_BASE + '/green%20base%20color.jpg',
+    blue: ASSET_BASE + '/blue%20base%20color.jpg'
+  };
+
+  var can = document.getElementById('can');
+  var bgClassic = document.getElementById('bg-classic');
+  var bgBlue = document.getElementById('bg-blue');
+  var cards = document.querySelectorAll('.card');
+
+  /* ---------- Texture preload ---------- */
+  var textureCache = {};
+  var modelReady = false;
+  Object.keys(TEXTURES).forEach(function (k) {
+    var img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = TEXTURES[k];
+  });
+  var bubbleImg = new Image();
+  bubbleImg.src = ASSET_BASE + '/bubble.png';
+
+  async function getTexture(key) {
+    if (!textureCache[key]) textureCache[key] = can.createTexture(TEXTURES[key]);
+    return textureCache[key];
+  }
+  async function applyTexture(key) {
+    if (!can.model || !can.model.materials.length) return;
+    var tex = await getTexture(key);
+    can.model.materials.forEach(function (m) {
+      var name = (m.name || '').toLowerCase();
+      // Prefer a label/body material; fall back to first
+      if (can.model.materials.length === 1 || /label|body|can|base|soda|mat/.test(name) || m === can.model.materials[0]) {
+        m.pbrMetallicRoughness.baseColorTexture.setTexture(tex);
+      }
+    });
+  }
+  can.addEventListener('load', function () {
+    modelReady = true;
+    applyTexture(currentFlavor);
+    gsap.from('#can-wrap', { y: 60, opacity: 0, duration: 1.2, ease: 'power3.out' });
+  });
+
+  /* ---------- Intro ---------- */
+  gsap.from('.hero-left > *', { y: 40, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', delay: .2 });
+  gsap.from('.flavors > *', { x: 50, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', delay: .5 });
+  gsap.from('header', { y: -40, opacity: 0, duration: .9, ease: 'power3.out' });
+
+  /* ---------- Flavor switching ---------- */
+  var currentFlavor = 'classic';
+  var switching = false;
+  var berryEls = ['bgBerry1', 'bgBerry2', 'fgBerry1', 'fgBerry2'].map(function (id) { return document.getElementById(id); });
+  var spin = { v: 0 };
+  var canYaw = 0; // base yaw (deg) applied on top of cursor tilt
+  var cursor = { x: 0, y: 0 }; // normalized -1..1
+
+  function switchFlavor(key) {
+    if (switching || key === currentFlavor) return;
+    switching = true;
+    var toBlue = key === 'blue';
+    currentFlavor = key;
+    cards.forEach(function (c) { c.classList.toggle('active', c.dataset.flavor === key); });
+    document.documentElement.style.setProperty('--pink', '#fbcfe8');
+
+    var tl = gsap.timeline({ onComplete: function () { switching = false; } });
+
+    // 720° spin with ease
+    tl.to(spin, { v: spin.v + 720, duration: 1.6, ease: 'power3.inOut', onUpdate: function () { canYaw = spin.v; } }, 0);
+    tl.to('#can-wrap', { scale: 1.08, duration: .8, ease: 'power2.out', yoyo: true, repeat: 1 }, 0);
+
+    // Background cross-fade
+    tl.to(bgBlue, { opacity: toBlue ? 1 : 0, duration: 1.4, ease: 'power2.inOut' }, 0);
+
+    // Berries implode toward can center, swap, explode back
+    var cwrap = document.getElementById('can-wrap').getBoundingClientRect();
+    var cx = cwrap.left + cwrap.width / 2, cy = cwrap.top + cwrap.height / 2;
+    berryEls.forEach(function (b, i) {
+      var r = b.getBoundingClientRect();
+      var dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+      tl.to(berryOffsets[i], { x: dx, y: dy, duration: .7, ease: 'power3.in' }, 0.05 * i);
+      tl.to(b, { scale: 0, opacity: 0, duration: .7, ease: 'power3.in' }, 0.05 * i);
+      tl.to(berryOffsets[i], { x: 0, y: 0, duration: 1.0, ease: 'back.out(1.6)' }, 0.85 + 0.05 * i);
+      tl.to(b, { scale: 1, opacity: b.classList.contains('bg-prop') ? .85 : 1, duration: 1.0, ease: 'back.out(1.6)' }, 0.85 + 0.05 * i);
+    });
+
+    // Texture swap at spin mid-point (can is edge-on / hidden by motion)
+    tl.call(function () { applyTexture(key); }, null, 0.8);
+
+    // Theme text accent glow
+    tl.fromTo('.hero-left h1', { filter: 'blur(0px)' }, { filter: 'blur(3px)', duration: .4, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 0.5);
+  }
+  cards.forEach(function (c) { c.addEventListener('click', function () { switchFlavor(c.dataset.flavor); }); });
+
+  /* ---------- Mouse parallax + repulsion (rAF) ---------- */
+  var mouse = { x: innerWidth / 2, y: innerHeight / 2 };
+  var berryOffsets = berryEls.map(function () { return { x: 0, y: 0 }; });
+
+  var props = [];
+  function addProp(id, depth, spin, floatAmp, floatSpeed, phase, repel) {
+    var el = document.getElementById(id);
+    props.push({ el: el, depth: depth, spin: spin, amp: floatAmp, speed: floatSpeed, phase: phase,
+      x: 0, y: 0, vx: 0, vy: 0, rot: 0, repel: repel, idx: berryEls.indexOf(el) });
+  }
+  addProp('leaf1', 22, 6, 18, .0007, 0, 190);
+  addProp('leaf2', -18, -5, 22, .0006, 2, 190);
+  addProp('bgBerry1', -10, 4, 14, .0009, 1, 150);
+  addProp('bgBerry2', -12, -4, 16, .0008, 3, 150);
+  addProp('fgBerry1', 38, 8, 20, .001, 4, 220);
+  addProp('fgBerry2', 42, -7, 18, .0011, 5, 220);
+
+  window.addEventListener('pointermove', function (e) {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    cursor.x = (e.clientX / innerWidth) * 2 - 1;
+    cursor.y = (e.clientY / innerHeight) * 2 - 1;
+  });
+
+  var lastYaw = null, lastPitch = null;
+  function frame(t) {
+    // Can tilts toward cursor via cameraOrbit
+    if (modelReady) {
+      var yaw = canYaw + cursor.x * -28;
+      var pitch = 78 + cursor.y * 10;
+      // smooth
+      lastYaw = lastYaw === null ? yaw : lastYaw + (yaw - lastYaw) * .12;
+      lastPitch = lastPitch === null ? pitch : lastPitch + (pitch - lastPitch) * .12;
+      can.cameraOrbit = lastYaw.toFixed(2) + 'deg ' + lastPitch.toFixed(2) + 'deg 105%';
+    }
+
+    props.forEach(function (p) {
+      var r = p.el.getBoundingClientRect();
+      // rect includes our own transform; compute natural center by subtracting
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = cx - mouse.x, dy = cy - mouse.y;
+      var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (dist < p.repel) {
+        var f = (1 - dist / p.repel);
+        p.vx += (dx / dist) * f * 3.2;
+        p.vy += (dy / dist) * f * 3.2;
+      }
+      // spring back to rest offset
+      var targetX = cursor.x * p.depth;
+      var targetY = cursor.y * p.depth * .7;
+      p.vx += (targetX - p.x) * .035;
+      p.vy += (targetY - p.y) * .035;
+      p.vx *= .88; p.vy *= .88;
+      p.x += p.vx; p.y += p.vy;
+
+      var fy = Math.sin(t * p.speed + p.phase) * p.amp;
+      var fx = Math.cos(t * p.speed * .8 + p.phase) * p.amp * .5;
+      var extraX = 0, extraY = 0;
+      if (p.idx >= 0) { extraX = berryOffsets[p.idx].x; extraY = berryOffsets[p.idx].y; }
+      p.rot += p.spin * .004 + p.vx * .25;
+
+      // Preserve GSAP scale/opacity by only setting translate/rotate via CSS vars-free transform on x/y
+      gsap.set(p.el, { x: p.x + fx + extraX, y: p.y + fy + extraY, rotation: p.rot, force3D: true });
+
+      // Slowly turn the 3D prop itself
+      var o = ((t * .01 * (p.spin > 0 ? 1 : -1)) % 360);
+      p.el.cameraOrbit = o.toFixed(1) + 'deg 75deg auto';
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- Bubble generator (every 400ms) ---------- */
+  var bubbles = document.getElementById('bubbles');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () {
+      if (document.hidden) return;
+      var b = document.createElement('div');
+      b.className = 'bubble';
+      var size = gsap.utils.random(10, 54);
+      b.style.width = b.style.height = size + 'px';
+      b.style.left = gsap.utils.random(0, 100) + 'vw';
+      bubbles.appendChild(b);
+      var dur = gsap.utils.random(5, 10);
+      gsap.to(b, { opacity: gsap.utils.random(.35, .8), duration: .8 });
+      gsap.to(b, {
+        y: -(innerHeight + 160), x: gsap.utils.random(-60, 60), duration: dur, ease: 'none',
+        onComplete: function () { b.remove(); }
+      });
+      gsap.to(b, { opacity: 0, duration: 1, delay: dur - 1 });
+    }, 400);
+  }
+})();
+</script>
+</body>
+</html>

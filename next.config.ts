@@ -27,15 +27,16 @@ const DemoContentSecurityPolicy = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://player.vimeo.com",
+  // GetLayers free templates: GSAP (cdnjs), model-viewer / three / Lenis (unpkg + jsdelivr)
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://player.vimeo.com https://unpkg.com https://cdn.jsdelivr.net https://www.gstatic.com",
   "style-src 'self' 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://api.fontshare.com https://cdn.fontshare.com https://fonts.gstatic.com",
-  // Pexels (SIGNAL) + Vimeo (Niche)
-  "media-src 'self' blob: https://videos.pexels.com https://player.vimeo.com https://*.vimeocdn.com",
+  // Pexels + Vimeo + GetLayers media buckets
+  "media-src 'self' blob: https://videos.pexels.com https://player.vimeo.com https://*.vimeocdn.com https://api.getlayers.ai https://storage.getlayers.ai",
   "frame-src 'self' https://www.youtube.com https://youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
-  "connect-src 'self' https://cdnjs.cloudflare.com https://player.vimeo.com https://*.vimeocdn.com",
-  "worker-src 'self' blob:",
+  "connect-src 'self' https://cdnjs.cloudflare.com https://player.vimeo.com https://*.vimeocdn.com https://unpkg.com https://cdn.jsdelivr.net https://api.getlayers.ai https://storage.getlayers.ai https://www.gstatic.com",
+  "worker-src 'self' blob: https://cdn.jsdelivr.net https://www.gstatic.com https://unpkg.com",
 ].join("; ");
 
 const securityHeaders = [
