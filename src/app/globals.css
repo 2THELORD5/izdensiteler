@@ -532,7 +532,15 @@ body.is-loading {
 .portal-card-media {
   position: relative;
   aspect-ratio: 16 / 11;
-  background: #eee;
+  background: #111114;
+  overflow: hidden;
+}
+.portal-card-shot--m { display: none; }
+.portal-card-shot--d { display: block; }
+@media (max-width: 900px) {
+  .portal-card-media { aspect-ratio: 9 / 14; }
+  .portal-card-shot--m { display: block; }
+  .portal-card-shot--d { display: none; }
 }
 .portal-card-body {
   padding: 1.15rem 1.15rem 1.35rem;
@@ -1536,11 +1544,16 @@ html, body {
   background-color: transparent !important;
   background-image: none !important;
 }
-.portal-dark .gp-field-void { background-color: #111114; }
+.portal-dark .gp-field-void { background-color: #6e6e76; }
 .portal-dark [data-gp-front] { z-index: 6 !important; }
 .portal-dark [data-gp-art] { z-index: 3; }
+.portal-dark [data-gp-art] text,
+.portal-dark [data-gp-glyph] {
+  fill: var(--gp-ink, #c8c8cc) !important;
+  color: var(--gp-ink, #c8c8cc);
+}
 .portal-dark [data-gp-fallback] {
-  color: #6a6a6c !important;
+  color: #9a9a9e !important;
   text-shadow: none;
 }
 .portal-dark [data-gp-caption] { z-index: 8 !important; }
@@ -1550,7 +1563,7 @@ html, body {
   filter: none;
 }
 .portal-dark {
-  --gp-ink: #8b8b8e;
+  --gp-ink: #d4d4d8;
   --gp-field: #111114;
 }
 .portal-dark [data-gp-front] { opacity: 1 !important; }

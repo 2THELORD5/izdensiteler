@@ -44,12 +44,16 @@ export type Site = {
   category: string;
   accent: string;
   preview: string;
+  /** 9:16 mobile capture — falls back to preview when missing */
+  previewMobile?: string;
   externalUrl: string;
   localPath?: string;
   order: number;
   metric: string;
   lane: SiteLane;
 };
+
+const M = (slug: string, v = "20261130") => `/previews/m/${slug}.jpg?v=${v}`;
 
 /**
  * Portal demoları — tek sıralı liste (PORTAL_SITES).
@@ -500,7 +504,12 @@ export const SITES: Site[] = [
 ];
 
 /** Ordered portal list (single stream). */
-export const PORTAL_SITES = [...SITES].sort((a, b) => a.order - b.order);
+export const PORTAL_SITES = [...SITES]
+  .sort((a, b) => a.order - b.order)
+  .map((s) => ({
+    ...s,
+    previewMobile: s.previewMobile ?? M(s.slug),
+  }));
 
 /** @deprecated use PORTAL_SITES */
 export const FILM_SITES = PORTAL_SITES;

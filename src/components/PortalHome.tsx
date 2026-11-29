@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import GlyphPortal from "@/components/ui/glyph-portal";
 import { WebShotButton } from "@/components/ui/web-shot-button";
-import Endless from "@/components/ui/endless";
+import SiteRail from "@/components/ui/site-rail";
 import { PORTAL_SITES, siteEmbedSrc, type Site } from "@/lib/sites";
 import { Logo } from "@/components/Logo";
 import { SurveyForm } from "@/components/SurveyForm";
@@ -23,13 +23,23 @@ function PortalSiteGrid({ sites }: { sites: Site[] }) {
         <article key={site.slug} className="portal-card">
           <div className="portal-card-media">
             <Image
-              src={site.preview}
+              src={site.previewMobile || site.preview}
               alt={site.name}
               fill
               unoptimized
               sizes="(max-width: 900px) 100vw, 33vw"
-              className="object-cover"
-              style={{ objectFit: "cover" }}
+              className="object-cover portal-card-shot--m"
+              style={{ objectFit: "cover", objectPosition: "top center" }}
+            />
+            <Image
+              src={site.preview}
+              alt=""
+              fill
+              unoptimized
+              sizes="(max-width: 900px) 100vw, 33vw"
+              className="object-cover portal-card-shot--d"
+              style={{ objectFit: "cover", objectPosition: "top center" }}
+              aria-hidden
             />
           </div>
           <div className="portal-card-body">
@@ -207,8 +217,8 @@ export function PortalHome() {
         enterLabel="Örneklere geç"
         style={{
           "--gp-paper": "#0a0a0b",
-          "--gp-ink": "#8b8b8e",
-          "--gp-field": "#111114",
+          "--gp-ink": "#d4d4d8",
+          "--gp-field": "#6e6e76",
           "--gp-foreground": "#e8e8ea",
         }}
         background={
@@ -219,7 +229,7 @@ export function PortalHome() {
               position: "absolute",
               inset: 0,
               background:
-                "radial-gradient(ellipse 60% 50% at 50% 45%, #1a1a1e 0%, #0a0a0b 70%)",
+                "radial-gradient(ellipse 62% 52% at 50% 44%, #9a9aa2 0%, #6e6e76 45%, #4a4a52 82%)",
               transform: "scale(var(--gp-field-scale, 1))",
               transformOrigin: "center center",
             }}
@@ -241,7 +251,7 @@ export function PortalHome() {
           </>
         }
       >
-        <Endless />
+        <SiteRail />
         <div className="portal-after">
           <header className="portal-bar">
             <Link href="/" className="portal-brand" aria-label="İzden Siteler">
