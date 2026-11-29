@@ -30,15 +30,12 @@ export type SiteSlug =
   | "forge"
   | "rivet"
   | "amber"
-  | "soda"
-  | "loopstack"
   | "lumora-studio"
   | "baseline"
   | "laocoon"
-  | "kimi"
-  | "marcus-vane";
+  | "kimi";
 
-/** film = scroll/scrub led; motion = section animation, short or no scrub */
+/** Kept for older consumers; portal now shows one ordered list. */
 export type SiteLane = "film" | "motion";
 
 export type Site = {
@@ -56,9 +53,7 @@ export type Site = {
 };
 
 /**
- * Portal demoları.
- * lane=film → scroll / film scrub ağırlıklı
- * lane=motion → kısa scroll veya scrollsüz, bölüm animasyonları
+ * Portal demoları — tek sıralı liste (PORTAL_SITES).
  * Kumrucu & Junesun: marka sahibi — İZDEN agency strip yok
  */
 export const SITES: Site[] = [
@@ -334,7 +329,6 @@ export const SITES: Site[] = [
     metric: "Product reveal",
     lane: "film",
   },
-  // —— Motion lane (şık / bölüm animasyonlu) ——
   {
     slug: "lumen",
     name: "LUMEN",
@@ -466,41 +460,15 @@ export const SITES: Site[] = [
     lane: "motion",
   },
   {
-    slug: "soda",
-    name: "Crisp",
-    tagline: "Zero sugar sparkling — aroma switch + full brand site.",
-    category: "İçecek · Motion",
-    accent: "#0b8a78",
-    preview: "/previews/soda.svg?v=20261129c",
-    externalUrl: "http://127.0.0.1:5270",
-    localPath: "/demos/soda/index.html",
-    order: 0,
-    metric: "3D + chapters",
-    lane: "motion",
-  },
-  {
-    slug: "loopstack",
-    name: "Loopform",
-    tagline: "SaaS product site — features, flow, pricing.",
-    category: "SaaS · Motion",
-    accent: "#39FF14",
-    preview: "/previews/loopstack.svg?v=20261129c",
-    externalUrl: "http://127.0.0.1:5271",
-    localPath: "/demos/loopstack/index.html",
-    order: 1,
-    metric: "Product scroll",
-    lane: "motion",
-  },
-  {
     slug: "lumora-studio",
     name: "Lumora",
     tagline: "Liquid brush hero — studio film landing.",
-    category: "Ajans · Film",
+    category: "Ajans",
     accent: "#b15f2c",
-    preview: "/previews/lumora-studio.svg?v=20261129c",
+    preview: "/previews/lumora-studio.jpg?v=20261130",
     externalUrl: "http://127.0.0.1:5272",
     localPath: "/demos/lumora-studio/index.html",
-    order: 2,
+    order: 0,
     metric: "Liquid brush",
     lane: "film",
   },
@@ -508,12 +476,12 @@ export const SITES: Site[] = [
     slug: "baseline",
     name: "Baseline Club",
     tagline: "Tennis club & academy — court film scroll.",
-    category: "Spor · Film",
+    category: "Spor",
     accent: "#2563c9",
-    preview: "/previews/baseline.svg?v=20261129c",
+    preview: "/previews/baseline.jpg?v=20261130",
     externalUrl: "http://127.0.0.1:5273",
     localPath: "/demos/baseline/index.html",
-    order: 3,
+    order: 1,
     metric: "Court parallax",
     lane: "film",
   },
@@ -521,12 +489,12 @@ export const SITES: Site[] = [
     slug: "laocoon",
     name: "Equus",
     tagline: "Bronz at orbit + gallery continuation.",
-    category: "Sanat · Film",
+    category: "Sanat",
     accent: "#c9a66b",
-    preview: "/previews/laocoon.svg?v=20261129c",
+    preview: "/previews/laocoon.jpg?v=20261130",
     externalUrl: "http://127.0.0.1:5274",
     localPath: "/demos/laocoon/index.html",
-    order: 4,
+    order: 2,
     metric: "Orbit + pages",
     lane: "film",
   },
@@ -534,32 +502,24 @@ export const SITES: Site[] = [
     slug: "kimi",
     name: "GRIDO1",
     tagline: "Driver profile — sticky stack + season chapters.",
-    category: "Motorsport · Film",
+    category: "Motorsport",
     accent: "#02d2e3",
-    preview: "/previews/kimi.svg?v=20261129c",
+    preview: "/previews/kimi.jpg?v=20261130",
     externalUrl: "http://127.0.0.1:5275",
     localPath: "/demos/kimi/index.html",
-    order: 5,
+    order: 3,
     metric: "Sticky stack",
-    lane: "film",
-  },
-  {
-    slug: "marcus-vane",
-    name: "Vane",
-    tagline: "Founder portfolio — portrait, ventures, contact.",
-    category: "Portfolio · Film",
-    accent: "#ff3b1d",
-    preview: "/previews/marcus-vane.svg?v=20261129c",
-    externalUrl: "http://127.0.0.1:5277",
-    localPath: "/demos/marcus-vane/index.html",
-    order: 6,
-    metric: "Name stack",
     lane: "film",
   },
 ];
 
-export const FILM_SITES = SITES.filter((s) => s.lane === "film");
-export const MOTION_SITES = SITES.filter((s) => s.lane === "motion");
+/** Ordered portal list (single stream). */
+export const PORTAL_SITES = [...SITES].sort((a, b) => a.order - b.order);
+
+/** @deprecated use PORTAL_SITES */
+export const FILM_SITES = PORTAL_SITES;
+/** @deprecated empty — motion lane merged */
+export const MOTION_SITES: Site[] = [];
 
 export function siteEmbedSrc(site: Site): string {
   if (site.localPath) return site.localPath;

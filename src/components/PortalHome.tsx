@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import GlyphPortal from "@/components/ui/glyph-portal";
 import { WebShotButton } from "@/components/ui/web-shot-button";
-import { FILM_SITES, MOTION_SITES, siteEmbedSrc, type Site } from "@/lib/sites";
+import { PORTAL_SITES, siteEmbedSrc, type Site } from "@/lib/sites";
 import { Logo } from "@/components/Logo";
 import { SurveyForm } from "@/components/SurveyForm";
 import { AiAssistant } from "@/components/AiAssistant";
@@ -73,8 +73,7 @@ function scrollToHashTarget() {
 }
 
 const PORTAL_NAV = [
-  { href: "#siteler", label: "Scroll film" },
-  { href: "#animasyon", label: "Şık motion" },
+  { href: "#siteler", label: "Örnekler" },
   { href: "#nasil", label: "Süreç" },
   { href: "#teklif", label: "Teklif al" },
 ] as const;
@@ -304,26 +303,13 @@ export function PortalHome() {
 
           <section id="siteler" className="portal-sites">
             <div className="portal-sites-head">
-              <p className="eyebrow">Scroll · Film</p>
-              <h2>Scrub ve cinematic anlatı.</h2>
+              <p className="eyebrow">Örnekler</p>
+              <h2>Canlı demolar. Sıralı portföy.</h2>
               <p>
-                Uzun pin / frame scrub / chapter film. Scroll kaynağı; alt bölümler
-                animasyonla tamamlanır.
+                Beğendiğiniz yönü inceleyin, karşılaştırın, teklif formunda işaretleyin.
               </p>
             </div>
-            <PortalSiteGrid sites={FILM_SITES} />
-          </section>
-
-          <section id="animasyon" className="portal-sites portal-sites--motion">
-            <div className="portal-sites-head">
-              <p className="eyebrow">Şık · Animasyonlu</p>
-              <h2>Scrollsuz veya çok kısa. Bölüm motion.</h2>
-              <p>
-                Hero kompozisyonu + görsel geçişler, reveal’lar ve panel fade.
-                Film scrub yok — marka sahnesi ve tipografi önde.
-              </p>
-            </div>
-            <PortalSiteGrid sites={MOTION_SITES} />
+            <PortalSiteGrid sites={PORTAL_SITES} />
           </section>
 
           <section id="nasil" className="portal-how">
