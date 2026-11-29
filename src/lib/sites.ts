@@ -32,8 +32,7 @@ export type SiteSlug =
   | "amber"
   | "lumora-studio"
   | "baseline"
-  | "laocoon"
-  | "kimi";
+  | "laocoon";
 
 /** Kept for older consumers; portal now shows one ordered list. */
 export type SiteLane = "film" | "motion";
@@ -496,19 +495,6 @@ export const SITES: Site[] = [
     localPath: "/demos/laocoon/index.html",
     order: 2,
     metric: "Orbit + pages",
-    lane: "film",
-  },
-  {
-    slug: "kimi",
-    name: "GRIDO1",
-    tagline: "Kimi Antonelli — helmet veil, sticky stack, season chapters.",
-    category: "Motorsport",
-    accent: "#02d2e3",
-    preview: "/previews/kimi.jpg?v=20261130b",
-    externalUrl: "http://127.0.0.1:5275",
-    localPath: "/demos/kimi/index.html",
-    order: 3,
-    metric: "Helmet + stack",
     lane: "film",
   },
 ];

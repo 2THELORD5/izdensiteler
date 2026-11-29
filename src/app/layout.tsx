@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: "İzden Siteler — Örnek site portalı",
   description:
     "Canlı demoları inceleyin, teklif alın. İzden Creative örnek site portalı.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/favicon.svg" }],
+  },
 };
 
 export const viewport: Viewport = {

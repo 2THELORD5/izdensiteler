@@ -1414,3 +1414,65 @@ html, body {
   .preview-gate__bar > span { transition: none; }
   .preview-gate__slow { animation: none; }
 }
+
+/* —— Yılbaşı season —— */
+html.yilbasi-acik { --yb-strip: 36px; }
+html.yilbasi-acik body { padding-top: var(--yb-strip); }
+html.yilbasi-acik:not(:has(.yb-serit)) { --yb-strip: 0px; }
+.yb-serit {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 90;
+  height: var(--yb-strip, 36px);
+  background: linear-gradient(90deg, #3a0a0e 0%, #5c1218 45%, #2a080c 100%);
+  border-bottom: 1px solid rgba(255, 200, 160, 0.18);
+  color: #f7ece6; font-size: 12px;
+}
+.yb-serit-inner {
+  max-width: 72rem; margin: 0 auto; height: 100%; padding: 0 1rem;
+  display: flex; align-items: center; gap: .65rem;
+}
+.yb-serit-star { color: #e8c27a; font-size: 11px; }
+.yb-serit-label { font-weight: 600; letter-spacing: .04em; }
+.yb-serit-time { font-variant-numeric: tabular-nums; opacity: .85; }
+.yb-serit-cta {
+  margin-left: auto; color: #ffe8d2; text-decoration: none; font-weight: 550;
+  min-height: 28px; display: inline-flex; align-items: center;
+}
+.yb-serit-kapat {
+  border: 0; background: transparent; color: rgba(255,240,230,.7);
+  font-size: 18px; line-height: 1; cursor: pointer; width: 28px; height: 28px;
+}
+.yb-isiklar {
+  position: fixed; top: calc(var(--yb-strip, 0px) + 10px); left: 0; right: 0;
+  height: 18px; z-index: 80; pointer-events: none; overflow: hidden;
+}
+.yb-isiklar i {
+  position: absolute; top: 2px; width: 7px; height: 9px;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 10px currentColor, 0 0 18px currentColor;
+  animation: yb-blink ease-in-out infinite; opacity: .85;
+}
+.yb-isiklar i.s { color: #d4af5a; background: #f0d78a; }
+.yb-isiklar i.k { color: #c43b3b; background: #ef6a6a; }
+.yb-isiklar i.y { color: #3d9a5f; background: #6fd392; }
+@keyframes yb-blink {
+  0%, 100% { opacity: .35; filter: brightness(.85); }
+  50% { opacity: 1; filter: brightness(1.25); }
+}
+.yb-kar { position: fixed; inset: 0; z-index: 85; pointer-events: none; }
+.yb-kar-dugme {
+  position: fixed; right: 1rem; bottom: 5.5rem; z-index: 95;
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .45rem .75rem; border-radius: 999px;
+  border: 1px solid rgba(20,20,20,.18); background: rgba(255,255,255,.86);
+  color: rgba(20,20,20,.88); font-size: 12px; backdrop-filter: blur(10px);
+  cursor: pointer; min-height: 40px;
+}
+.yb-kar-dugme svg { width: 16px; height: 16px; }
+.gp-field-earth canvas { width: 100% !important; height: 100% !important; }
+@media (max-width: 640px) {
+  .yb-serit-label { display: none; }
+  .yb-kar-dugme { bottom: 5rem; right: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yb-isiklar i { animation: none; opacity: .7; }
+}

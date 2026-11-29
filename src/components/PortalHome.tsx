@@ -10,6 +10,8 @@ import { PORTAL_SITES, siteEmbedSrc, type Site } from "@/lib/sites";
 import { Logo } from "@/components/Logo";
 import { SurveyForm } from "@/components/SurveyForm";
 import { AiAssistant } from "@/components/AiAssistant";
+import { GlyphEarthField } from "@/components/GlyphEarthField";
+import { NewYearSeason } from "@/components/season/NewYearSeason";
 
 const GLYPH_FACE = '"Arial Black", Arial, sans-serif';
 
@@ -127,16 +129,9 @@ export function PortalHome() {
       setBootPct((p) => Math.min(92, p + 9));
     }, 160);
 
-    const narrow =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(max-width: 900px), (orientation: portrait)").matches;
-    const hero = narrow
-      ? "/brand/izden-crew-card-mob.jpg"
-      : "/brand/izden-crew-card.jpg";
-
     Promise.all([
       document.fonts?.ready?.catch?.(() => undefined) ?? Promise.resolve(),
-      loadImg(hero),
+      loadImg("/brand/logo-mark.svg"),
       new Promise<void>((resolve) => {
         if (document.readyState === "complete") resolve();
         else {
@@ -189,6 +184,7 @@ export function PortalHome() {
 
   return (
     <div className="portal-light">
+      <NewYearSeason />
       {booting ? (
         <div className="portal-loader" data-iz-boot role="status" aria-live="polite" aria-label="Yükleniyor">
           <p className="portal-loader__mark">İZDEN</p>
@@ -218,32 +214,7 @@ export function PortalHome() {
           "--gp-field": "#111111",
           "--gp-foreground": "#141414",
         }}
-        background={
-          <div
-            aria-hidden
-            className="gp-field-photo"
-            style={{
-              position: "absolute",
-              inset: 0,
-              transform: "scale(var(--gp-field-scale, 1))",
-              transformOrigin: "center center",
-            }}
-          >
-            <picture>
-              <source
-                media="(max-width: 900px), (orientation: portrait)"
-                srcSet="/brand/izden-crew-card-mob.jpg"
-              />
-              <img
-                src="/brand/izden-crew-card.jpg"
-                alt=""
-                draggable={false}
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
-          </div>
-        }
+        background={<GlyphEarthField />}
         front={
           <>
             <div className="gp-top">
