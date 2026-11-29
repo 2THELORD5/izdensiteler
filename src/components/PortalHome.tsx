@@ -6,13 +6,11 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import GlyphPortal from "@/components/ui/glyph-portal";
 import { WebShotButton } from "@/components/ui/web-shot-button";
-import SiteRail from "@/components/ui/site-rail";
 import { PORTAL_SITES, siteEmbedSrc, type Site } from "@/lib/sites";
 import { Logo } from "@/components/Logo";
 import { SurveyForm } from "@/components/SurveyForm";
 import { AiAssistant } from "@/components/AiAssistant";
 import { NewYearSeason } from "@/components/season/NewYearSeason";
-import { SantaHat } from "@/components/season/SantaHat";
 
 const GLYPH_FACE = '"Arial Black", Arial, sans-serif';
 
@@ -23,23 +21,13 @@ function PortalSiteGrid({ sites }: { sites: Site[] }) {
         <article key={site.slug} className="portal-card">
           <div className="portal-card-media">
             <Image
-              src={site.previewMobile || site.preview}
+              src={site.preview}
               alt={site.name}
               fill
               unoptimized
               sizes="(max-width: 900px) 100vw, 33vw"
-              className="object-cover portal-card-shot--m"
+              className="object-cover"
               style={{ objectFit: "cover", objectPosition: "top center" }}
-            />
-            <Image
-              src={site.preview}
-              alt=""
-              fill
-              unoptimized
-              sizes="(max-width: 900px) 100vw, 33vw"
-              className="object-cover portal-card-shot--d"
-              style={{ objectFit: "cover", objectPosition: "top center" }}
-              aria-hidden
             />
           </div>
           <div className="portal-card-body">
@@ -241,9 +229,6 @@ export function PortalHome() {
               <Logo variant="white" className="gp-brand-logo" priority />
               <span className="gp-cat">İzden Creative</span>
             </div>
-            <span className="gp-santa-hat gp-fade" aria-hidden>
-              <SantaHat />
-            </span>
             <p className="gp-eye gp-fade">Örnek site portföyü</p>
             <p className="gp-support gp-fade">
               Canlı demoları inceleyin, beğendiğinizi işaretleyin, teklif alın.
@@ -251,7 +236,6 @@ export function PortalHome() {
           </>
         }
       >
-        <SiteRail />
         <div className="portal-after">
           <header className="portal-bar">
             <Link href="/" className="portal-brand" aria-label="İzden Siteler">
