@@ -37,7 +37,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   overflow-x: clip; /* clip horizontal overflow WITHOUT creating a scroll container */
 }
 html.is-locked { overflow: hidden; height: 100%; }

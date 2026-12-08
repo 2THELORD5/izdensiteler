@@ -332,7 +332,10 @@
 
     if (mode === 'reduced') return; // poster only — never downloads the video
 
-    if (src && !v.src) { v.src = src; v.load(); }
+    if (src && !v.getAttribute('src')) {
+      v.src = src;
+      v.load();
+    }
 
     if (mode === 'ambient') {
       v.loop = true;
@@ -343,45 +346,113 @@
       return;
     }
 
-    // mode === 'scrub'
+    // mode === 'scrub' — proxy + rAF seek (GSAP→video.currentTime stutters / freezes)
+    let setupDone = false;
+    let seeking = false;
+    let pendingT = null;
+    let lastT = -1;
+    const SEEK_EPS = 0.02;
+
+    function flushSeek() {
+      if (pendingT == null || seeking) return;
+      const next = pendingT;
+      pendingT = null;
+      if (Math.abs(next - lastT) < SEEK_EPS && Math.abs(next - (v.currentTime || 0)) < SEEK_EPS * 1.5) {
+        return;
+      }
+      seeking = true;
+      lastT = next;
+      try {
+        if (typeof v.fastSeek === 'function') v.fastSeek(next);
+        else v.currentTime = next;
+      } catch (e) {
+        try { v.currentTime = next; } catch (err) { seeking = false; }
+      }
+      // never leave seeking stuck if seeked never fires (Safari / partial decode)
+      clearTimeout(v._izSeekTO);
+      v._izSeekTO = setTimeout(function () {
+        if (!seeking) return;
+        seeking = false;
+        flushSeek();
+      }, 180);
+    }
+
+    v.addEventListener('seeked', function () {
+      seeking = false;
+      clearTimeout(v._izSeekTO);
+      flushSeek();
+    });
+    v.addEventListener('error', function () {
+      seeking = false;
+      // one quiet retry — intermittent decode / network flake
+      if (src && !v._izRetried) {
+        v._izRetried = true;
+        try { v.load(); } catch (e) {}
+      }
+    });
+
     function setup() {
-      // warm the decoder so the very first seeks actually paint a frame
+      if (setupDone) return;
+      const dur = v.duration;
+      if (!Number.isFinite(dur) || dur <= 0) return;
+      setupDone = true;
+
       try {
         const pp = v.play();
-        if (pp && pp.then) pp.then(function () { v.pause(); v.currentTime = 0; }).catch(function () {});
-        else { v.pause(); v.currentTime = 0; }
+        if (pp && pp.then) pp.then(function () { v.pause(); }).catch(function () {});
+        else v.pause();
       } catch (e) {}
 
-      const dur = v.duration || 10;
-
-      // ONE pinned, scrubbed timeline drives everything that happens during the
-      // hero pin — the frame-by-frame video scrub AND the copy fade. Keeping the
-      // pin ON the scrubbed timeline (not a separate trigger) is what keeps the
-      // video locked to the pinned range; a separate pin trigger offsets every
-      // other hero animation by the pin's spacer height and desyncs the scrub.
+      const proxy = { t: 0 };
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: '.hero',
           start: 'top top',
-          end: '+=280%',
+          end: () => (window.matchMedia('(max-width:768px)').matches ? '+=220%' : '+=280%'),
           pin: true,
-          scrub: 0.45,
+          scrub: 0.7,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          // topmost pin — must refresh before the portfolio pin (see note in
-          // initPortfolio) so the portfolio doesn't pin a screen early.
           refreshPriority: 10,
         },
       });
-      tl.to(v, { currentTime: dur - 0.05, ease: 'none', duration: 1 }, 0);
+      tl.to(proxy, {
+        t: Math.max(0.05, dur - 0.05),
+        ease: 'none',
+        duration: 1,
+        onUpdate: function () {
+          pendingT = proxy.t;
+          flushSeek();
+        },
+      }, 0);
       tl.to('.hero__inner', { autoAlpha: 0, y: -40, ease: 'none', duration: 0.5 }, 0);
       tl.to('.hero__scroll', { autoAlpha: 0, ease: 'none', duration: 0.14 }, 0);
 
       ScrollTrigger.refresh();
     }
 
-    if (v.readyState >= 1) setup();
-    else v.addEventListener('loadedmetadata', setup, { once: true });
+    function onMeta() {
+      setup();
+      // metadata can arrive with duration=NaN on some mobile browsers — wait for canplay
+      if (!setupDone) v.addEventListener('loadeddata', setup, { once: true });
+    }
+
+    if (v.readyState >= 1 && Number.isFinite(v.duration) && v.duration > 0) onMeta();
+    else {
+      v.addEventListener('loadedmetadata', onMeta, { once: true });
+      v.addEventListener('durationchange', onMeta);
+      // safety: if video never becomes scrubbable, unlock ambient loop so hero isn't dead
+      setTimeout(function () {
+        if (setupDone) return;
+        if (Number.isFinite(v.duration) && v.duration > 0) onMeta();
+        else {
+          v.loop = true;
+          v.muted = true;
+          const p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      }, 5000);
+    }
   }
 
   /* ------------------------------------------------------------------ *

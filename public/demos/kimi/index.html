@@ -469,5 +469,6 @@ if (burger) {
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.row').forEach(r=>io.observe(r));
 </script>
+<script src="/demos/_shared/izden-contact-rewrite.js" defer></script>
 </body>
 </html>

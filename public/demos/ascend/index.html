@@ -269,5 +269,6 @@ function animate(){
 animate();
 (()=>{const burger=document.getElementById('burger');const drawer=document.getElementById('drawer');if(!burger||!drawer)return;const setOpen=o=>{drawer.classList.toggle('open',o);drawer.setAttribute('aria-hidden',o?'false':'true');burger.setAttribute('aria-expanded',o?'true':'false')};burger.addEventListener('click',()=>setOpen(!drawer.classList.contains('open')));drawer.querySelectorAll('[data-close]').forEach(a=>a.addEventListener('click',()=>setOpen(false)))})();
 </script>
+<script src="/demos/_shared/izden-contact-rewrite.js" defer></script>
 </body>
 </html>

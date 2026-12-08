@@ -120,6 +120,8 @@
   let raf = 0;
   let inView = true;
   let last = 0;
+  let seekWatch = 0;
+  let loadAttempts = 0;
   /* Stiffer follow on desktop, softer on touch (momentum scroll already smooth) */
   const SEEK_EPS = () => (mobileMq.matches ? 0.024 : 0.014);
   const STIFF = () => (mobileMq.matches ? 18 : 22);
@@ -172,6 +174,13 @@
         seeking = false;
       }
     }
+    if (seekWatch) clearTimeout(seekWatch);
+    seekWatch = setTimeout(() => {
+      seekWatch = 0;
+      if (!seeking) return;
+      seeking = false;
+      flush();
+    }, 160);
   };
 
   const flush = () => {
@@ -183,11 +192,11 @@
 
   video.addEventListener("seeked", () => {
     seeking = false;
+    if (seekWatch) {
+      clearTimeout(seekWatch);
+      seekWatch = 0;
+    }
     flush();
-  });
-  // never let a stalled seek freeze the scrub forever
-  video.addEventListener("error", () => {
-    seeking = false;
   });
 
   const readP = () => {
@@ -212,7 +221,7 @@
     const src = pickSrc();
     applyPoster();
     if (!src) return;
-    if (video.getAttribute("src") === src) {
+    if (video.getAttribute("src") === src && ready && duration > 0) {
       markReady();
       return;
     }
@@ -222,8 +231,37 @@
     seeking = false;
     pending = null;
     video.src = src;
-    video.load();
+    try {
+      video.load();
+    } catch {
+      /* ignore */
+    }
   };
+
+  video.addEventListener("error", () => {
+    seeking = false;
+    if (seekWatch) {
+      clearTimeout(seekWatch);
+      seekWatch = 0;
+    }
+    if (loadAttempts >= 2) return;
+    loadAttempts += 1;
+    const src = pickSrc();
+    if (!src) return;
+    // quiet retry — large films sometimes fail the first decode pass
+    setTimeout(() => {
+      ready = false;
+      video.removeAttribute("src");
+      try {
+        video.load();
+      } catch {
+        /* ignore */
+      }
+      video.src = src;
+      video.load();
+      warm();
+    }, 350 * loadAttempts);
+  });
 
   const stop = () => {
     if (raf) cancelAnimationFrame(raf);

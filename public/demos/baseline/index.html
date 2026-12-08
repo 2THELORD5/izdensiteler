@@ -228,7 +228,7 @@ footer#contact{background:var(--deep);color:#fff;border-radius:var(--card-lg);ma
   <div class="fcta"><div><div class="eyebrow light"><i></i>Get started</div><h2>Ready to<br>play?</h2></div><button class="pill pill-light reveal" data-modal style="transition-delay:.15s">Book a Visit <span class="arr">→</span></button></div>
   <div class="fcols">
     <div><div class="brand" style="justify-content:flex-start;color:#fff;margin-bottom:1rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>Baseline</div><p style="font-size:.875rem;color:rgba(255,255,255,.65);max-width:20rem">A members' tennis club and academy where focused coaching meets championship courts.</p>
-    <address style="font-style:normal;margin-top:1.5rem;font-size:.875rem;color:rgba(255,255,255,.8)"><a href="mailto:play@baseline.club">play@baseline.club</a><br/><a href="tel:+12125550148">+1 (212) 555-0148</a><br/><span style="color:rgba(255,255,255,.55)">120 Court Lane, New York</span></address></div>
+    <address style="font-style:normal;margin-top:1.5rem;font-size:.875rem;color:rgba(255,255,255,.8)"><a href="mailto:info@izdencreative.com">info@izdencreative.com</a><br/><a href="tel:+12125550148">+1 (212) 555-0148</a><br/><span style="color:rgba(255,255,255,.55)">120 Court Lane, New York</span></address></div>
     <nav><h4>Programs</h4><a href="#programs">Junior Development</a><a href="#programs">Performance Squad</a><a href="#programs">Adult Clinics</a><a href="#programs">Private Coaching</a></nav>
     <nav><h4>Club</h4><a href="#facilities">Membership</a><a href="#facilities">Facilities</a><a href="#contact">Events</a><a href="#contact">Pro Shop</a></nav>
     <nav><h4>Company</h4><a href="#trust">About</a><a href="#programs">Coaches</a><a href="#contact">Careers</a><a href="#contact">Contact</a></nav>
@@ -288,5 +288,6 @@ document.getElementById('visit').onsubmit=e=>{e.preventDefault();e.target.queryS
 addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');modal.classList.remove('open');unlock()}});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const el=document.getElementById(id);if(el){e.preventDefault();menu.classList.remove('open');unlock();lenis.scrollTo(el,{offset:-20})}}));
 </script>
+<script src="/demos/_shared/izden-contact-rewrite.js" defer></script>
 </body>
 </html>
