@@ -20,7 +20,6 @@ export type SiteSlug =
   | "niche"
   | "nacre"
   | "pivoine"
-  | "kor"
   | "noir"
   | "meridian"
   | "velvet"
@@ -328,19 +327,6 @@ export const SITES: Site[] = [
     order: 24,
     metric: "Product reveal",
     lane: "film",
-  },
-  {
-    slug: "kor",
-    name: "KOR",
-    tagline: "Open-fire mutfak — video hero + menü tahtası.",
-    category: "Yeme · Motion",
-    accent: "#E85D04",
-    preview: "/previews/kor.jpg?v=20261118",
-    externalUrl: "http://127.0.0.1:5251",
-    localPath: "/demos/atelier-kor/index.html",
-    order: 26,
-    metric: "Fire motion",
-    lane: "motion",
   },
   {
     slug: "noir",

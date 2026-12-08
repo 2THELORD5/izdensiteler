@@ -35,7 +35,6 @@ const TARGETS = [
   { slug: "niche", url: `${BASE}/demos/moos-niche/index.html` },
   { slug: "nacre", url: `${BASE}/demos/ascenta-nacre/index.html` },
   { slug: "pivoine", url: `${BASE}/demos/ascenta-pivoine/index.html` },
-  { slug: "kor", url: `${BASE}/demos/atelier-kor/index.html` },
   { slug: "noir", url: `${BASE}/demos/atelier-noir/index.html` },
   { slug: "meridian", url: `${BASE}/demos/atelier-meridian/index.html` },
   { slug: "velvet", url: `${BASE}/demos/atelier-velvet/index.html` },
