@@ -595,4 +595,7 @@
   }
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
+  window.addEventListener('izden:boot-done', () => {
+    try { ScrollTrigger.refresh(); } catch (e) {}
+  });
 })();

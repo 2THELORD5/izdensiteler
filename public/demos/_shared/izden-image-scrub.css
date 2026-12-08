@@ -16,6 +16,16 @@
   object-fit: cover;
   display: block;
   background: #0a0a0a;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.iz-scrub.is-film-ready video.iz-film {
+  opacity: 1;
+}
+@media (max-width: 900px) {
+  .iz-scrub--film {
+    height: 260vh;
+  }
 }
 .iz-scrub__hint.is-hide {
   opacity: 0;

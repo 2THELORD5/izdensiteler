@@ -50,7 +50,7 @@
 [hidden]{display:none !important}
 
 html,body{margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 
 body{
   min-height:100svh;
@@ -1148,8 +1148,8 @@ h1:focus,h2:focus{outline:none}
 <main id="main">
 
 <section class="iz-scrub iz-scrub--film iz-scrub--kie iz-scrub--has-hero" data-iz-film-scrub
-  data-film-pc="assets/kie-scrub/film-pc.mp4"
-  data-film-mob="assets/kie-scrub/film-mob.mp4"
+  data-film-pc="assets/kie-scrub/film-pc.web.mp4"
+  data-film-mob="assets/kie-scrub/film-mob.web.mp4"
   data-poster="assets/kie-scrub/pc/01.jpg"
   data-poster-mob="assets/kie-scrub/mob/01.jpg"
   aria-label="Green It — a garden growing in, scroll to play">
@@ -2117,8 +2117,10 @@ h1:focus,h2:focus{outline:none}
 <script src="/demos/_shared/izden-agency.js" defer></script>
 
 <script src="/demos/_shared/izden-afterglow.js" defer></script>
+<link rel="stylesheet" href="/demos/_shared/boot.css" />
+<script src="/demos/_shared/boot-loader.js" defer></script>
 <script src="/demos/_shared/izden-contact-rewrite.js" defer></script>
-<script src="/demos/_shared/izden-film-scrub.js" defer></script>
+<script src="/demos/_shared/izden-film-scrub.js?v=3" defer></script>
 <script defer src="/demos/_shared/izden-scroll-gallery.js"></script>
 </body>
 </html>

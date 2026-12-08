@@ -20,13 +20,11 @@ export type SiteSlug =
   | "niche"
   | "nacre"
   | "pivoine"
-  | "lumen"
   | "kor"
   | "noir"
   | "meridian"
   | "velvet"
   | "atlas"
-  | "solace"
   | "forge"
   | "rivet"
   | "amber"
@@ -332,19 +330,6 @@ export const SITES: Site[] = [
     lane: "film",
   },
   {
-    slug: "lumen",
-    name: "LUMEN",
-    tagline: "Vertical fashion — floor scrub + lookbook.",
-    category: "Moda · Motion",
-    accent: "#c5c8ce",
-    preview: "/previews/lumen.jpg?v=20261118",
-    externalUrl: "http://127.0.0.1:5250",
-    localPath: "/demos/atelier-lumen/index.html",
-    order: 25,
-    metric: "Floor scrub",
-    lane: "motion",
-  },
-  {
     slug: "kor",
     name: "KOR",
     tagline: "Open-fire mutfak — video hero + menü tahtası.",
@@ -407,19 +392,6 @@ export const SITES: Site[] = [
     localPath: "/demos/atelier-atlas/index.html",
     order: 30,
     metric: "Map scrub",
-    lane: "motion",
-  },
-  {
-    slug: "solace",
-    name: "Solace Spa",
-    tagline: "Wellness — yavaş wipe geçişler, ritüel adımları.",
-    category: "Wellness · Motion",
-    accent: "#0f766e",
-    preview: "/previews/solace.jpg?v=20261118",
-    externalUrl: "http://127.0.0.1:5256",
-    localPath: "/demos/atelier-solace/index.html",
-    order: 31,
-    metric: "Wipe ritual",
     lane: "motion",
   },
   {

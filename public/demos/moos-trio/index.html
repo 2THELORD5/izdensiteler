@@ -73,16 +73,22 @@
   <span id="top"></span>
   <main id="main">
 
-<section class="iz-scrub iz-scrub--film iz-scrub--kie" data-iz-film-scrub
-  data-film-pc="assets/kie-scrub/film-pc.mp4"
-  data-film-mob="assets/kie-scrub/film-mob.mp4"
+<section class="iz-scrub iz-scrub--film iz-scrub--kie iz-scrub--has-hero" data-iz-film-scrub
+  data-film-pc="assets/kie-scrub/film-pc.web.mp4"
+  data-film-mob="assets/kie-scrub/film-mob.web.mp4"
   data-poster="assets/kie-scrub/pc/01.jpg"
+  data-poster-mob="assets/kie-scrub/mob/01.jpg"
   aria-label="Film chapter scrub">
   <div class="iz-scrub__pin">
     <div class="iz-scrub__stage">
       <video class="iz-film" muted playsinline preload="auto" poster="assets/kie-scrub/pc/01.jpg" disablePictureInPicture></video>
     </div>
     <div class="iz-scrub__veil" aria-hidden="true"></div>
+    <div class="iz-scrub__hero trio-hero">
+      <p class="eyebrow">Trio Landscaping</p>
+      <h1 class="display">Peyzaj, <em>mühendislik.</em></h1>
+      <p class="lede">Design · Build · Sustain — Dubai gardens rooted in craft.</p>
+    </div>
     <div class="iz-scrub__ui">
       <p class="iz-scrub__act" data-iz-act></p>
       <h2 class="iz-scrub__title" data-iz-title></h2>
@@ -94,28 +100,19 @@
 </section>
 
 
-    <!-- ============================ HERO ============================ -->
-    <section class="hero" data-hero aria-label="Trio Landscaping">
-      <div class="hero__pin">
-        <video class="hero__video" data-hero-video muted playsinline preload="auto" aria-hidden="true">
-          <source src="assets/hero/hero.mp4" type="video/mp4" />
-        </video>
+    <!-- Legacy pinned hero removed — film scrub owns the first scroll. -->
+    <section class="hero hero--static" aria-label="Trio Landscaping">
+      <div class="hero__pin hero__pin--static">
         <div class="hero__scrim" aria-hidden="true"></div>
 
         <div class="hero__stage">
-          <h1 class="hero__title display" data-hero-title="0">
-            <span class="line-mask"><span>Peyzaj,</span></span>
-            <span class="line-mask"><span class="accent-serif">mühendislik.</span></span>
-          </h1>
-          <p class="hero__title display" data-hero-title="1" aria-hidden="true">
-            <span>Rooted in <span class="accent-serif">Dubai.</span></span>
-          </p>
-          <p class="hero__title display" data-hero-title="2" aria-hidden="true">
-            <span>Design · Build · <span class="accent-serif">Sustain.</span></span>
-          </p>
+          <h2 class="hero__title display">
+            <span class="line-mask"><span>Rooted in</span></span>
+            <span class="line-mask"><span class="accent-serif">Dubai.</span></span>
+          </h2>
         </div>
 
-        <div class="hero__hint" data-hero-hint aria-hidden="true">
+        <div class="hero__hint" aria-hidden="true" hidden>
           <span>Kaydırın</span>
           <i></i>
         </div>
@@ -555,7 +552,24 @@
 
 <script src="/demos/_shared/izden-afterglow.js" defer></script>
 <script src="/demos/_shared/izden-contact-rewrite.js" defer></script>
-<script src="/demos/_shared/izden-film-scrub.js" defer></script>
+<link rel="stylesheet" href="/demos/_shared/boot.css" />
+<script src="/demos/_shared/boot-loader.js" defer></script>
+<script src="/demos/_shared/izden-film-scrub.js?v=3" defer></script>
 <script defer src="/demos/_shared/izden-scroll-gallery.js"></script>
+<style>
+.trio-hero{position:relative;z-index:2;align-self:end;justify-self:start;margin:0 0 clamp(4rem,12vh,7rem) clamp(1.25rem,4vw,3rem);max-width:min(34rem,88vw);color:#f4f0ea;text-shadow:0 2px 24px rgba(0,0,0,.55);transition:opacity .45s ease,transform .45s ease}
+.trio-hero .eyebrow{margin:0 0 .55rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.trio-hero .display{margin:0 0 .7rem;font-size:clamp(2.2rem,7vw,4.2rem);line-height:.95;letter-spacing:-.03em}
+.trio-hero .display em{font-style:italic;font-weight:500}
+.trio-hero .lede{margin:0;max-width:32ch;opacity:.82;line-height:1.45}
+.iz-scrub.is-past-hero .trio-hero{opacity:0;transform:translateY(-18px);pointer-events:none}
+.hero--static{min-height:0}
+.hero--static .hero__pin--static{position:relative;height:auto;min-height:42svh;padding:clamp(3rem,8vh,5rem) 0}
+.hero--static .hero__video{display:none!important}
+@media(max-width:900px){
+  .iz-scrub--film{height:280vh!important}
+  .trio-hero{margin-bottom:clamp(5.5rem,16vh,8rem)}
+}
+</style>
 </body>
 </html>

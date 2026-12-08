@@ -1,0 +1,50 @@
+/* Black Block — sharper first scrub + mobile parity */
+.vhero.iz-vhero-scrub {
+  /* give mobile enough travel for fluid scrub */
+  min-height: 240vh;
+}
+@media (min-width: 901px) {
+  .vhero.iz-vhero-scrub {
+    min-height: 280vh;
+  }
+}
+.vhero.iz-vhero-scrub .vhero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.vhero.iz-vhero-scrub .vhero__video {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.vhero.iz-vhero-scrub.is-vhero-ready .vhero__video[data-ready="true"] {
+  opacity: 1;
+}
+.vhero.iz-vhero-scrub.is-vhero-ready .vhero__poster {
+  opacity: 0.18;
+  filter: none;
+}
+.vhero .vhero__poster {
+  object-fit: cover;
+}
+@media (max-width: 900px) {
+  .vhero.iz-vhero-scrub .vhero__title {
+    font-size: clamp(1.85rem, 8.2vw, 2.6rem);
+    max-width: 14ch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vhero.iz-vhero-scrub {
+    min-height: 0;
+  }
+  .vhero.iz-vhero-scrub .vhero__stage {
+    position: relative;
+    height: auto;
+    min-height: 70svh;
+  }
+}

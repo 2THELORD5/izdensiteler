@@ -210,7 +210,8 @@
     return 1 - (p - c) / (d - c);
   };
 
-  if (hero && !reduce) {
+  /* Dual video scrub removed — first scroll is owned by izden-film-scrub. */
+  if (false && hero && !reduce) {
     let duration = 0, targetTime = 0, curTime = 0, rafing = false;
 
     if (heroVideo) {

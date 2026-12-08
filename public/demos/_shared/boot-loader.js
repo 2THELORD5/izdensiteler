@@ -8,8 +8,14 @@
   window.__izdenBootRunning = true;
 
   const opts = window.IZDEN_BOOT || {};
-  const minMs = opts.minMs || 700;
-  const maxMs = opts.maxMs || 9000;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const slowNet =
+    conn &&
+    (/2g|slow-2g/i.test(conn.effectiveType || "") ||
+      conn.saveData === true ||
+      (typeof conn.downlink === "number" && conn.downlink > 0 && conn.downlink < 1.5));
+  const minMs = opts.minMs || (slowNet ? 1100 : 800);
+  const maxMs = opts.maxMs || (slowNet ? 18000 : 12000);
   const brand =
     opts.brand ||
     document.body?.dataset?.brand ||
@@ -113,13 +119,31 @@
       video.addEventListener("canplay", end, { once: true });
       video.addEventListener("loadeddata", end, { once: true });
       video.addEventListener("error", end, { once: true });
-      try { video.preload = "auto"; video.load?.(); } catch {}
-      setTimeout(end, Math.min(maxMs, 9000));
+      try {
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = "auto";
+        // Ensure a concrete src exists before waiting (static exports sometimes leave empty video tags).
+        if (!video.getAttribute("src") && !video.querySelector("source")) {
+          const host = video.closest("[data-iz-film-scrub], .vhero, .hero");
+          let fromData =
+            host?.dataset?.filmPc ||
+            host?.dataset?.filmMob ||
+            video.dataset?.src ||
+            "";
+          if (fromData && !/\.web\.mp4/i.test(fromData)) {
+            fromData = fromData.replace(/\.mp4(\?|$)/i, ".web.mp4$1");
+          }
+          if (fromData) video.src = fromData;
+        }
+        video.load?.();
+      } catch {}
+      setTimeout(end, Math.min(maxMs, slowNet ? 16000 : 11000));
     });
 
   const heroVideo = () =>
     document.querySelector(
-      "[data-iz-film-scrub] video, .iz-scrub--film video.iz-film, #vVariety, #v, .vhero__video"
+      "[data-iz-film-scrub] video.iz-film, [data-iz-film-scrub] video, .iz-scrub--film video.iz-film, .vhero__video[data-ready='true'], .vhero__video, .hero__video, #vVariety, #v"
     );
 
   const waitImages = () => {

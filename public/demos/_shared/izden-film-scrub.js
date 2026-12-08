@@ -1,29 +1,7 @@
 (() => {
   /**
-   * Continuous film scrub — currentTime seek, NOT still opacity crossfade.
-   *
-   * Markup:
-   * <section class="iz-scrub iz-scrub--film" data-iz-film-scrub
-   *          data-film-pc="…" data-film-mob="…" data-poster="…" data-poster-mob="…">
-   *   <div class="iz-scrub__pin">
-   *     <div class="iz-scrub__stage"><video class="iz-film" muted playsinline preload="auto"></video></div>
-   *     <div class="iz-scrub__veil"></div>
-   *     optional: <div class="iz-scrub__hero">…brand hero copy, fades out by p≈0.1…</div>
-   *     <div class="iz-scrub__ui">… data-iz-act/title/body …</div>
-   *   </div>
-   *   optional: <script type="application/json" data-iz-chapters>[…]</script>
-   * </section>
-   *
-   * Exposes on the section:
-   *   --iz-p            0..1 scroll progress (CSS can fade hero / drift video)
-   *   .is-past-hero     added once p > HERO_END (hero overlay no longer interactive)
-   *   data-iz-chapter   current chapter index
-   *
-   * Jank rules:
-   *   - scroll handler only stores a target (no seeking per wheel tick)
-   *   - all seeks happen inside one rAF loop, one in flight at a time (coalesced)
-   *   - rAF loop sleeps when settled / section offscreen
-   *   - prefers-reduced-motion → poster only, video is never downloaded
+   * Continuous film scrub — coalesced currentTime seeks (bidirectional).
+   * Prefer dense-keyframe .web.mp4 sources when present.
    */
   const root = document.querySelector("[data-iz-film-scrub]");
   if (!root) return;
@@ -45,9 +23,11 @@
       stage.prepend(v);
       return v;
     })();
+
   video.muted = true;
   video.defaultMuted = true;
   video.playsInline = true;
+  video.preload = "auto";
   video.removeAttribute("loop");
   video.removeAttribute("autoplay");
 
@@ -79,14 +59,24 @@
     });
   }
 
+  const preferWeb = (url) => {
+    if (!url) return "";
+    if (/\.web\.mp4(\?|$)/i.test(url)) return url;
+    if (/\.mp4(\?|$)/i.test(url)) {
+      const web = url.replace(/\.mp4(\?|$)/i, ".web.mp4$1");
+      return web;
+    }
+    return url;
+  };
+
   const pickSrc = () => {
     const mob = mobileMq.matches;
-    return (
+    const raw =
       (mob && root.dataset.filmMob) ||
       root.dataset.filmPc ||
       video.getAttribute("src") ||
-      ""
-    );
+      "";
+    return preferWeb(raw) || raw;
   };
 
   const pickPoster = () => {
@@ -99,6 +89,7 @@
       ""
     );
   };
+
   const applyPoster = () => {
     const p = pickPoster();
     if (p && video.getAttribute("poster") !== p) video.setAttribute("poster", p);
@@ -112,19 +103,21 @@
   let seeking = false;
   let pending = null;
   let lastApplied = -1;
+  let lastDir = 0;
   let lastChapter = -1;
   let lastPublished = -1;
   let pastHero = null;
   let targetP = 0;
   let currentP = 0;
   let raf = 0;
-  let inView = true;
   let last = 0;
   let seekWatch = 0;
   let loadAttempts = 0;
-  /* Stiffer follow on desktop, softer on touch (momentum scroll already smooth) */
-  const SEEK_EPS = () => (mobileMq.matches ? 0.024 : 0.014);
-  const STIFF = () => (mobileMq.matches ? 18 : 22);
+  let activeSrc = "";
+
+  /* Mobile: slightly softer follow; desktop: snappier. Direction flips skip EPS gate. */
+  const SEEK_EPS = () => (mobileMq.matches ? 0.012 : 0.008);
+  const STIFF = () => (mobileMq.matches ? 26 : 32);
 
   const applyChapter = (p) => {
     if (!chapters.length) return;
@@ -139,7 +132,7 @@
   };
 
   const publish = (p) => {
-    if (Math.abs(p - lastPublished) < 0.0006 && lastPublished >= 0) return;
+    if (Math.abs(p - lastPublished) < 0.0005 && lastPublished >= 0) return;
     lastPublished = p;
     root.style.setProperty("--iz-p", p.toFixed(4));
     const past = p > HERO_END;
@@ -149,30 +142,40 @@
     }
   };
 
+  const flush = () => {
+    if (pending == null) return;
+    const t = pending;
+    pending = null;
+    seek(t);
+  };
+
   const seek = (t) => {
     if (!ready || duration <= 0) return;
-    const next = clamp(t, 0, Math.max(0, duration - 0.04));
+    const next = clamp(t, 0, Math.max(0, duration - 0.05));
+    const dir = Math.sign(next - lastApplied) || lastDir;
+    const reversed = lastDir !== 0 && dir !== 0 && dir !== lastDir;
+    lastDir = dir || lastDir;
+
+    const eps = reversed ? SEEK_EPS() * 0.25 : SEEK_EPS();
     if (
-      Math.abs(next - lastApplied) < SEEK_EPS() &&
-      Math.abs(next - video.currentTime) < SEEK_EPS() * 1.5
+      !reversed &&
+      Math.abs(next - lastApplied) < eps &&
+      Math.abs(next - (video.currentTime || 0)) < eps * 1.4
     ) {
       return;
     }
     if (seeking) {
-      pending = next; // coalesce: only the latest wanted time survives
+      pending = next;
       return;
     }
     seeking = true;
     lastApplied = next;
     try {
-      if (typeof video.fastSeek === "function") video.fastSeek(next);
-      else video.currentTime = next;
+      // Prefer currentTime over fastSeek — more reliable reverse scrub on Safari
+      video.currentTime = next;
     } catch {
-      try {
-        video.currentTime = next;
-      } catch {
-        seeking = false;
-      }
+      seeking = false;
+      return;
     }
     if (seekWatch) clearTimeout(seekWatch);
     seekWatch = setTimeout(() => {
@@ -180,14 +183,8 @@
       if (!seeking) return;
       seeking = false;
       flush();
-    }, 160);
-  };
-
-  const flush = () => {
-    if (pending == null) return;
-    const t = pending;
-    pending = null;
-    seek(t);
+      wake();
+    }, mobileMq.matches ? 120 : 90);
   };
 
   video.addEventListener("seeked", () => {
@@ -200,9 +197,8 @@
   });
 
   const readP = () => {
-    /* Match sticky pin offset (e.g. retro header) so progress hits 1 before page continues */
-    const pin = root.querySelector(".iz-scrub__pin");
-    const pinTop = pin ? parseFloat(getComputedStyle(pin).top) || 0 : 0;
+    const pinEl = root.querySelector(".iz-scrub__pin");
+    const pinTop = pinEl ? parseFloat(getComputedStyle(pinEl).top) || 0 : 0;
     const travelH = Math.max(1, window.innerHeight - pinTop);
     const total = Math.max(1, root.offsetHeight - travelH);
     const top = root.getBoundingClientRect().top;
@@ -211,20 +207,19 @@
 
   const markReady = () => {
     const d = video.duration;
-    if (Number.isFinite(d) && d > 0) {
+    if (Number.isFinite(d) && d > 0.2) {
       duration = d;
       ready = true;
+      root.classList.add("is-film-ready");
+      return true;
     }
+    return false;
   };
 
-  const loadSrc = () => {
-    const src = pickSrc();
-    applyPoster();
+  const setSrc = (src) => {
     if (!src) return;
-    if (video.getAttribute("src") === src && ready && duration > 0) {
-      markReady();
-      return;
-    }
+    if (activeSrc === src && ready) return;
+    activeSrc = src;
     ready = false;
     duration = 0;
     lastApplied = -1;
@@ -238,18 +233,48 @@
     }
   };
 
+  const loadSrc = () => {
+    applyPoster();
+    const preferred = pickSrc();
+    if (!preferred) return;
+    // Try .web.mp4 first; on error fall back to original .mp4
+    setSrc(preferred);
+  };
+
+  const fallbackOriginal = () => {
+    const mob = mobileMq.matches;
+    const raw =
+      (mob && root.dataset.filmMob) ||
+      root.dataset.filmPc ||
+      "";
+    if (!raw || raw === activeSrc) return false;
+    if (/\.web\.mp4/i.test(activeSrc) && /\.mp4/i.test(raw) && !/\.web\.mp4/i.test(raw)) {
+      setSrc(raw);
+      return true;
+    }
+    // if dataset already points at .web, strip .web
+    if (/\.web\.mp4/i.test(activeSrc)) {
+      setSrc(activeSrc.replace(/\.web\.mp4/i, ".mp4"));
+      return true;
+    }
+    return false;
+  };
+
   video.addEventListener("error", () => {
     seeking = false;
     if (seekWatch) {
       clearTimeout(seekWatch);
       seekWatch = 0;
     }
-    if (loadAttempts >= 2) return;
+    if (loadAttempts >= 3) return;
     loadAttempts += 1;
-    const src = pickSrc();
-    if (!src) return;
-    // quiet retry — large films sometimes fail the first decode pass
+    if (fallbackOriginal()) {
+      warm();
+      return;
+    }
     setTimeout(() => {
+      const src = activeSrc || pickSrc();
+      if (!src) return;
       ready = false;
       video.removeAttribute("src");
       try {
@@ -257,10 +282,9 @@
       } catch {
         /* ignore */
       }
-      video.src = src;
-      video.load();
+      setSrc(src);
       warm();
-    }, 350 * loadAttempts);
+    }, 280 * loadAttempts);
   });
 
   const stop = () => {
@@ -270,22 +294,22 @@
 
   const tick = (now) => {
     raf = 0;
-    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+    const dt = Math.min(0.045, Math.max(0.001, (now - last) / 1000));
     last = now;
     const k = 1 - Math.exp(-STIFF() * dt);
     currentP += (targetP - currentP) * k;
-    const settled = Math.abs(targetP - currentP) < 0.00035;
+    const settled = Math.abs(targetP - currentP) < 0.00025;
     if (settled) currentP = targetP;
+
     if (ready && duration > 0) {
       seek(currentP * Math.max(0.05, duration - 0.05));
-      /* Chapters follow decoded frame time — avoids text racing ahead of video */
-      const played = duration > 0 ? clamp(video.currentTime / duration) : currentP;
-      applyChapter(played);
+      // Follow scroll progress for chapter copy (stable on reverse)
+      applyChapter(currentP);
     } else {
       applyChapter(currentP);
     }
     publish(currentP);
-    // keep looping while moving; sleep once settled (wake() on next scroll)
+
     if (!settled || seeking || pending != null) raf = requestAnimationFrame(tick);
   };
 
@@ -298,13 +322,9 @@
   const onScroll = () => {
     targetP = readP();
     if (hintEl) hintEl.classList.toggle("is-hide", targetP > 0.04);
-    // Always wake on scroll — IO can briefly mark offscreen during sticky pin
-    // and leave the scrub frozen mid-section on mobile.
-    inView = true;
     wake();
   };
 
-  /* ——— reduced motion: poster only, hero copy readable, no video download ——— */
   if (reduced) {
     root.classList.add("iz-scrub--static");
     applyPoster();
@@ -316,26 +336,26 @@
     return;
   }
 
-  /* ——— warm the decoder so the first seeks paint a frame ——— */
   const warm = async () => {
     await new Promise((resolve) => {
-      if (video.readyState >= 1 && video.duration > 0) return resolve();
-      video.addEventListener("loadedmetadata", resolve, { once: true });
-      video.addEventListener("error", resolve, { once: true });
-      setTimeout(resolve, mobileMq.matches ? 3500 : 8000);
+      if (video.readyState >= 2 && video.duration > 0) return resolve();
+      const done = () => resolve();
+      video.addEventListener("loadeddata", done, { once: true });
+      video.addEventListener("loadedmetadata", done, { once: true });
+      video.addEventListener("error", done, { once: true });
+      setTimeout(done, mobileMq.matches ? 5000 : 10000);
     });
-    markReady();
-    if (!ready) return;
+    if (!markReady()) return;
     try {
       video.pause();
       const p = video.play();
       if (p && typeof p.then === "function") await p.catch(() => {});
       video.pause();
     } catch {
-      /* autoplay blocked — unlock() on first touch handles it */
+      /* unlock on gesture */
     }
     try {
-      video.currentTime = Math.max(0.02, readP() * duration);
+      video.currentTime = Math.max(0.01, readP() * duration);
     } catch {
       /* ignore */
     }
@@ -351,6 +371,10 @@
     wake();
   });
   video.addEventListener("durationchange", markReady);
+  video.addEventListener("canplay", () => {
+    markReady();
+    wake();
+  });
 
   const unlock = () => {
     try {
@@ -362,29 +386,29 @@
       /* ignore */
     }
     markReady();
+    wake();
   };
 
   loadSrc();
   warm();
 
   mobileMq.addEventListener?.("change", () => {
+    loadAttempts = 0;
     loadSrc();
     warm();
   });
 
-  // only run the loop while the section is on / near screen
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(
       (entries) => {
-        inView = entries.some((e) => e.isIntersecting);
-        if (inView) {
+        if (entries.some((e) => e.isIntersecting)) {
           targetP = readP();
           wake();
         } else if (Math.abs(targetP - currentP) < 0.002 && !seeking && pending == null) {
           stop();
         }
       },
-      { rootMargin: "40% 0px 40% 0px" }
+      { rootMargin: "50% 0px 50% 0px" }
     ).observe(root);
   }
 
@@ -393,13 +417,17 @@
   window.addEventListener("touchstart", unlock, { once: true, passive: true });
   window.addEventListener("pointerdown", unlock, { once: true });
   window.addEventListener("load", onScroll, { once: true });
+  window.addEventListener("izden:boot-done", () => {
+    markReady();
+    onScroll();
+    wake();
+  });
 
   targetP = readP();
   currentP = targetP;
   applyChapter(currentP);
   publish(currentP);
 
-  // Hide legacy still frames — film owns the stage
   root.querySelectorAll(".iz-scrub__frame").forEach((f) => {
     f.style.opacity = "0";
     f.style.pointerEvents = "none";

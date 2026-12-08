@@ -400,7 +400,13 @@
 
   /* ───────────── 3. re-inject shared layer after hydration ───────────── */
   const need = {
-    css: ["izden-image-scrub.css", "izden-afterglow.css", "izden-scroll-visuals.css", "izden-agency.css"],
+    css: [
+      "izden-image-scrub.css",
+      "izden-afterglow.css",
+      "izden-scroll-visuals.css",
+      "izden-agency.css",
+      "/demos/moos-blok/izden-blok.css",
+    ],
   };
   let healCount = 0;
 
@@ -452,8 +458,8 @@
     sec.className = "iz-scrub iz-scrub--film iz-scrub--kie";
     sec.setAttribute("data-iz-film-scrub", "");
     sec.setAttribute("aria-label", "Film chapter scrub");
-    sec.dataset.filmPc = `${BASE}assets/kie-scrub/film-pc.mp4?v=story1`;
-    sec.dataset.filmMob = `${BASE}assets/kie-scrub/film-mob.mp4?v=story1`;
+    sec.dataset.filmPc = `${BASE}assets/kie-scrub/film-pc.web.mp4`;
+    sec.dataset.filmMob = `${BASE}assets/kie-scrub/film-mob.web.mp4`;
     sec.dataset.poster = poster;
     sec.dataset.posterMob = `${BASE}assets/kie-scrub/mob/01.jpg`;
     if (f.hero) sec.classList.add("iz-scrub--has-hero");
@@ -524,6 +530,10 @@
     fixAll();
     const filmAdded = mountFilm();
     if (filmAdded) loadScript("izden-film-scrub.js");
+    if (SLUG === "moos-blok" && isHome) {
+      loadScript("izden-vhero-scrub.js");
+      loadScript("izden-film-scrub.js");
+    }
     if (healCount === 1 || filmAdded) {
       if (cfg.gallery) loadScript("izden-scroll-gallery.js");
       loadScript("izden-afterglow.js");
