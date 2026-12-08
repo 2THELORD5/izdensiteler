@@ -45,7 +45,6 @@ const TARGETS = [
   { slug: "forge", url: `${BASE}/demos/atelier-forge/index.html` },
   { slug: "rivet", url: `${BASE}/demos/atelier-rivet/index.html` },
   { slug: "amber", url: `${BASE}/demos/atelier-amber/index.html` },
-  { slug: "lumora-studio", url: `${BASE}/demos/lumora-studio/index.html` },
   { slug: "baseline", url: `${BASE}/demos/baseline/index.html` },
   { slug: "laocoon", url: `${BASE}/demos/laocoon/index.html` },
 ];

@@ -41,11 +41,13 @@ export function wipeAllPreviewArtifacts() {
 
 
 /** After this long the loading screen offers a manual "open anyway". */
-const GATE_SLOW_MS = 25000;
+const GATE_SLOW_MS = 12000;
 /** Absolute ceiling — never trap a visitor behind a loader forever. */
-const GATE_HARD_MS = 90000;
+const GATE_HARD_MS = 32000;
 /** Cross-origin demos that never report: open after this long. */
-const GATE_SILENT_MS = 15000;
+const GATE_SILENT_MS = 9000;
+/** If progress sits at the soft cap (~97) with no ready, force-open. */
+const GATE_HIGH_STALL_MS = 5500;
 
 type Gate = {
   pct: number;
@@ -104,6 +106,7 @@ function useDemoGate(
     }
 
     let reported = 0;
+    let highAt: number | null = null;
     const onMsg = (e: MessageEvent) => {
       const f = frameRef.current;
       if (!f || e.source !== f.contentWindow) return;
@@ -133,6 +136,7 @@ function useDemoGate(
       }
       if (crossOrigin) {
         if (elapsed > GATE_SILENT_MS && reported === 0) finish();
+        else if (reported >= 90 && elapsed > GATE_HIGH_STALL_MS) finish();
         return;
       }
       if (!activeProbe && frameRef.current) activeProbe = createSameOriginProbe(frameRef.current);
@@ -142,7 +146,17 @@ function useDemoGate(
         (window as unknown as { __izGate?: unknown }).__izGate = snap;
         setPct((p) => Math.max(p, snap.pct));
         setLabel(snap.label);
-        if (snap.ready) finish();
+        if (snap.ready) {
+          finish();
+          return;
+        }
+        // Soft-cap stall (classic 97% hang): open once we've been there long enough
+        if (snap.pct >= 90) {
+          if (highAt === null) highAt = performance.now();
+          else if (performance.now() - highAt > GATE_HIGH_STALL_MS) finish();
+        } else {
+          highAt = null;
+        }
       } catch {
         // Frame navigated mid-probe — try again next tick
       }

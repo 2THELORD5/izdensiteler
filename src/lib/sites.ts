@@ -30,7 +30,6 @@ export type SiteSlug =
   | "forge"
   | "rivet"
   | "amber"
-  | "lumora-studio"
   | "baseline"
   | "laocoon";
 
@@ -461,19 +460,6 @@ export const SITES: Site[] = [
     order: 34,
     metric: "Macro orbit",
     lane: "motion",
-  },
-  {
-    slug: "lumora-studio",
-    name: "Lumora",
-    tagline: "Liquid brush hero — studio film landing.",
-    category: "Ajans",
-    accent: "#b15f2c",
-    preview: "/previews/lumora-studio.jpg?v=20261130",
-    externalUrl: "http://127.0.0.1:5272",
-    localPath: "/demos/lumora-studio/index.html",
-    order: 4,
-    metric: "Liquid brush",
-    lane: "film",
   },
   {
     slug: "baseline",

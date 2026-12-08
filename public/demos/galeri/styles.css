@@ -366,11 +366,14 @@ body.nav-open { overflow: hidden; }
   overflow: hidden;
 }
 .race__car {
-  position: absolute; top: .85rem; left: 0; width: 2.2rem; height: 1.1rem;
-  background: var(--ink); border-radius: 2px;
+  position: absolute; top: .55rem; left: 0; width: 2.75rem; height: 1.65rem;
+  display: grid; place-items: center; color: #8ec8ff;
+  filter: drop-shadow(0 0 10px rgba(142,200,255,.55));
   transition: left 2.4s cubic-bezier(.2,.8,.2,1);
+  background: none; border-radius: 0;
 }
-.race__car--b { top: 3.1rem; background: var(--danger); }
+.race__car svg { width: 2.4rem; height: 2.4rem; display: block; }
+.race__car--b { top: 2.85rem; color: var(--danger); filter: drop-shadow(0 0 10px rgba(201,120,120,.55)); }
 .race__stats {
   display: grid; gap: .75rem; font-size: .85rem; color: var(--muted);
 }

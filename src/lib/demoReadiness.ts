@@ -64,13 +64,18 @@ const FILM_STAGE_SELECTOR = [
 ].join(",");
 
 /** Stall window: browser stopped buffering a huge file but playback is possible */
-const STALL_ACCEPT_MS = 8000;
+const STALL_ACCEPT_MS = 4500;
 /** Minimum buffered fraction before a stall can count as ready */
-const STALL_MIN_FRAC = 0.72;
+const STALL_MIN_FRAC = 0.55;
 /** DOM must stay unchanged this long before we call it ready */
-const SETTLE_MS = 1100;
+const SETTLE_MS = 700;
 /** Never settle earlier than this after the iframe `load` event */
-const MIN_AFTER_LOAD_MS = 1600;
+const MIN_AFTER_LOAD_MS = 900;
+/** If we're stuck near the end with no meaningful progress, open anyway */
+const HIGH_STALL_MS = 4200;
+const HIGH_STALL_PCT = 88;
+/** Film stage without a scrub video forever — give up waiting */
+const FILM_ORPHAN_MS = 7000;
 
 function bufferedFraction(v: HTMLVideoElement): number {
   const d = v.duration;
@@ -95,6 +100,19 @@ function videoSrc(v: HTMLVideoElement): string {
   );
 }
 
+function isScrubVideo(v: HTMLVideoElement, doc: Document): boolean {
+  if (v.matches(SCRUB_VIDEO_SELECTOR)) return true;
+  // Only treat non-loop videos as scrub when a film stage exists AND the video
+  // sits inside that stage — not every hero MP4 without loop.
+  if (!doc.querySelector(FILM_STAGE_SELECTOR)) return false;
+  if (v.loop) return false;
+  return Boolean(
+    v.closest(
+      "[data-iz-film-scrub], .iz-scrub--film, .stage-pin, .stage-track, #track"
+    )
+  );
+}
+
 function visibleOverlay(win: Window, el: Element): boolean {
   const cs = win.getComputedStyle(el);
   if (cs.display === "none" || cs.visibility === "hidden") return false;
@@ -102,6 +120,11 @@ function visibleOverlay(win: Window, el: Element): boolean {
   if (cs.position !== "fixed" && cs.position !== "absolute") return false;
   const r = el.getBoundingClientRect();
   return r.width >= win.innerWidth * 0.6 && r.height >= win.innerHeight * 0.6;
+}
+
+function imageDone(img: HTMLImageElement): boolean {
+  // complete + naturalWidth 0 = broken asset; treat as done so it never blocks at 97%
+  return img.complete;
 }
 
 export type SameOriginProbe = {
@@ -112,6 +135,8 @@ export function createSameOriginProbe(frame: HTMLIFrameElement): SameOriginProbe
   let bestPct = 0;
   let sig = "";
   let sigSince = performance.now();
+  let highSince: number | null = null;
+  let filmOrphanSince: number | null = null;
   /* The iframe is server-rendered, so its `load` event can fire before React
      hydrates — never rely on onLoad; watch readyState instead. */
   let completeAt: number | null = null;
@@ -164,37 +189,47 @@ export function createSameOriginProbe(frame: HTMLIFrameElement): SameOriginProbe
       for (const img of imgs) {
         if (img.loading === "lazy" && !primed.has(img)) {
           primed.add(img);
-          try { img.loading = "eager"; } catch { /* noop */ }
+          try {
+            img.loading = "eager";
+          } catch {
+            /* noop */
+          }
         }
-        if (img.complete) imgDone += 1;
+        // Broken images (complete + naturalWidth 0) must not block forever
+        if (imageDone(img) || (img.complete && img.naturalWidth === 0)) imgDone += 1;
       }
       if (imgs.length) {
         units.push({
           key: "img",
-          weight: Math.min(20, Math.max(0.5, imgs.length * 0.25)),
+          weight: Math.min(12, Math.max(0.5, imgs.length * 0.2)),
           frac: imgDone / imgs.length,
           label: "Görseller hazırlanıyor",
         });
-        if (imgDone < imgs.length) pending.push(`img ${imgDone}/${imgs.length}`);
+        // Don't block ready on a few leftover images once most are in
+        const imgFrac = imgDone / imgs.length;
+        if (imgFrac < 0.92) pending.push(`img ${imgDone}/${imgs.length}`);
       }
 
-      // 4. Videos — include scrub targets even before src is assigned (blob boot)
+      // 4. Videos — ONLY real scrub/film targets, not every non-looping clip
       const videoEls = Array.from(doc.querySelectorAll("video"));
-      const scrubEls = videoEls.filter((v) => v.matches(SCRUB_VIDEO_SELECTOR) || !v.loop);
-      const expectsFilm = Boolean(doc.querySelector(FILM_STAGE_SELECTOR)) || scrubEls.length > 0;
+      const scrubEls = videoEls.filter((v) => isScrubVideo(v, doc));
+      const expectsFilm =
+        Boolean(doc.querySelector(FILM_STAGE_SELECTOR)) || scrubEls.length > 0;
       let scrubReadyCount = 0;
 
       for (const v of videoEls) {
         const url = videoSrc(v);
-        const scrub = v.matches(SCRUB_VIDEO_SELECTOR) || !v.loop;
+        const scrub = isScrubVideo(v, doc);
         if (!primed.has(v)) {
           primed.add(v);
           try {
-            if (v.preload !== "auto") {
+            if (scrub && v.preload !== "auto") {
               v.preload = "auto";
               if (url && v.readyState === 0) v.load();
             }
-          } catch { /* noop */ }
+          } catch {
+            /* noop */
+          }
         }
         if (v.error) continue; // never block on a broken file
 
@@ -202,7 +237,7 @@ export function createSameOriginProbe(frame: HTMLIFrameElement): SameOriginProbe
           if (scrub) {
             units.push({
               key: `vid:pending:${scrubReadyCount}`,
-              weight: 18,
+              weight: 14,
               frac: 0.08,
               label: "Sahneler yükleniyor",
             });
@@ -215,15 +250,26 @@ export function createSameOriginProbe(frame: HTMLIFrameElement): SameOriginProbe
         if (scrub) {
           askSize(url);
           const size = sizes.get(url) || 0;
-          // Weight ≈ megabytes, so the bar tracks what the visitor actually waits for
-          const weight = size ? Math.min(80, Math.max(2, size / 1e6)) : 15;
-          let done = frac >= 0.98 || (v.readyState >= 3 && frac >= 0.9);
+          const weight = size ? Math.min(60, Math.max(2, size / 1e6)) : 12;
+          let done =
+            frac >= 0.92 ||
+            (v.readyState >= 3 && frac >= 0.75) ||
+            (v.readyState >= 4 && frac >= 0.55);
           if (!done && v.readyState >= 1) {
             const st = stalls.get(v);
             if (!st || frac > st.frac + 0.004) {
               stalls.set(v, { frac, since: now });
-            } else if (now - st.since > STALL_ACCEPT_MS && frac >= STALL_MIN_FRAC) {
-              done = true; // browser stopped buffering a very large file; seeks stream the rest
+            } else if (
+              now - st.since > STALL_ACCEPT_MS &&
+              frac >= STALL_MIN_FRAC
+            ) {
+              done = true;
+            } else if (
+              now - st.since > STALL_ACCEPT_MS * 1.6 &&
+              v.readyState >= 2
+            ) {
+              // Metadata + some buffer: enough for seek-scrub to start
+              done = true;
             }
           }
           if (done) scrubReadyCount += 1;
@@ -234,26 +280,49 @@ export function createSameOriginProbe(frame: HTMLIFrameElement): SameOriginProbe
             frac: f,
             label: "Sahneler yükleniyor",
           });
-          if (!done) pending.push(`scrub ${url.split("/").pop()} ${Math.round(frac * 100)}%`);
+          if (!done)
+            pending.push(
+              `scrub ${url.split("/").pop()} ${Math.round(frac * 100)}%`
+            );
         } else {
-          const done = v.readyState >= 2;
-          units.push({ key: `vid:${url}`, weight: 1.5, frac: done ? 1 : 0, label: "Medya hazırlanıyor" });
-          if (!done) pending.push(`loop ${url.split("/").pop()}`);
+          // Ambient / loop / hero clip — only need first frames
+          const done = v.readyState >= 2 || frac >= 0.15;
+          units.push({
+            key: `vid:${url}`,
+            weight: 1.2,
+            frac: done ? 1 : Math.max(0.1, frac),
+            label: "Medya hazırlanıyor",
+          });
+          if (!done) pending.push(`clip ${url.split("/").pop()}`);
         }
       }
 
-      // Film stage present but scrub not ready yet (src arrives after hydration / blob fetch)
+      // Film stage present but scrub not ready yet (src arrives after hydration)
       if (expectsFilm && scrubReadyCount === 0) {
         const alreadyPendingScrub = pending.some((p) => p.startsWith("scrub"));
         if (!alreadyPendingScrub) {
-          units.push({
-            key: "film-stage",
-            weight: 20,
-            frac: 0.12,
-            label: "Sahneler yükleniyor",
-          });
-          pending.push("film stage");
+          if (filmOrphanSince === null) filmOrphanSince = now;
+          const orphanLong = now - (filmOrphanSince || now) > FILM_ORPHAN_MS;
+          if (!orphanLong) {
+            units.push({
+              key: "film-stage",
+              weight: 16,
+              frac: 0.18,
+              label: "Sahneler yükleniyor",
+            });
+            pending.push("film stage");
+          } else {
+            // Stage marker without a real scrub video — don't trap at 97%
+            units.push({
+              key: "film-stage",
+              weight: 2,
+              frac: 1,
+              label: "Sahneler yükleniyor",
+            });
+          }
         }
+      } else {
+        filmOrphanSince = null;
       }
 
       // 5. The demo's own loading screen / loading classes
@@ -261,7 +330,11 @@ export function createSameOriginProbe(frame: HTMLIFrameElement): SameOriginProbe
       for (const sel of LOADER_SELECTORS) {
         const el = doc.querySelector(sel);
         if (!el) continue;
-        if (el.classList.contains("is-done") || el.getAttribute("aria-hidden") === "true") continue;
+        if (
+          el.classList.contains("is-done") ||
+          el.getAttribute("aria-hidden") === "true"
+        )
+          continue;
         if (el && visibleOverlay(win, el)) {
           loaderUp = true;
           break;
@@ -270,13 +343,14 @@ export function createSameOriginProbe(frame: HTMLIFrameElement): SameOriginProbe
       const rootLoading =
         doc.documentElement.classList.contains("is-loading") ||
         Boolean(doc.body?.classList.contains("is-loading"));
+      // Soft-wait on page loaders: don't hard-block forever if only loader remains
       if (loaderUp || rootLoading) {
         pending.push("page loader");
       }
       units.push({
         key: "loader",
-        weight: 1.2,
-        frac: loaderUp || rootLoading ? 0.25 : 1,
+        weight: 1.0,
+        frac: loaderUp || rootLoading ? 0.4 : 1,
         label: "Deneyim hazırlanıyor",
       });
 
@@ -288,9 +362,22 @@ export function createSameOriginProbe(frame: HTMLIFrameElement): SameOriginProbe
         fSum += u.weight * u.frac;
       }
       const raw = wSum ? fSum / wSum : 0;
-      const allDone = pending.length === 0;
 
-      // DOM stability — catches content injected after hydration (film mounts etc.)
+      // Critical pending = scrub/doc/fonts; soft pending can be waived when high
+      const criticalPending = pending.filter(
+        (p) =>
+          p === "document" ||
+          p === "fonts" ||
+          p === "frame" ||
+          p.startsWith("scrub") ||
+          p === "film stage"
+      );
+      const softOnly =
+        pending.length > 0 &&
+        criticalPending.length === 0 &&
+        raw >= 0.9;
+
+      // DOM stability
       const nextSig = [
         imgs.length,
         videoEls.length,
@@ -304,12 +391,25 @@ export function createSameOriginProbe(frame: HTMLIFrameElement): SameOriginProbe
         sigSince = now;
       }
       const settled = now - sigSince >= SETTLE_MS;
-      const afterLoad = completeAt !== null && now - completeAt >= MIN_AFTER_LOAD_MS;
-      const ready = allDone && settled && afterLoad;
+      const afterLoad =
+        completeAt !== null && now - completeAt >= MIN_AFTER_LOAD_MS;
 
-      bestPct = Math.max(bestPct, ready ? 100 : Math.min(97, Math.round(raw * 100)));
+      let ready =
+        (pending.length === 0 || softOnly) && settled && afterLoad;
 
-      // Label: the least-complete, heaviest unit
+      // High-stall escape: stuck at ~97 visually because ready never flips
+      const displayPct = ready ? 100 : Math.min(97, Math.round(raw * 100));
+      if (!ready && displayPct >= HIGH_STALL_PCT) {
+        if (highSince === null) highSince = now;
+        else if (now - highSince > HIGH_STALL_MS && afterLoad) {
+          ready = true;
+        }
+      } else if (!ready) {
+        highSince = null;
+      }
+
+      bestPct = Math.max(bestPct, ready ? 100 : displayPct);
+
       const worst = units
         .filter((u) => u.frac < 1)
         .sort((a, b) => b.weight * (1 - b.frac) - a.weight * (1 - a.frac))[0];
