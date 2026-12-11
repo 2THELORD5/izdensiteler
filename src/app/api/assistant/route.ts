@@ -7,9 +7,10 @@ import {
   SYSTEM_PROMPT,
   type ChatTurn,
 } from "@/lib/assistant";
-import { clientKey, rateLimit } from "@/lib/rate-limit";
+import { rateLimitStack } from "@/lib/rate-limit";
 import {
   assertSameOrigin,
+  looksLikePromptAbuse,
   safeGroqModel,
   stripControls,
 } from "@/lib/security";
@@ -22,7 +23,8 @@ export async function POST(req: Request) {
   const originBlock = assertSameOrigin(req);
   if (originBlock) return originBlock;
 
-  const limited = rateLimit(clientKey(req, "assistant"), 30, 60_000);
+  // 8/min + 40/day per IP — stops anonymous quota burn without breaking chat UX.
+  const limited = rateLimitStack(req, "assistant", 8, 40);
   if (!limited.ok) {
     return NextResponse.json(
       {
@@ -39,7 +41,7 @@ export async function POST(req: Request) {
 
   try {
     const rawText = await req.text();
-    if (rawText.length > 24_000) {
+    if (rawText.length > 12_000) {
       return NextResponse.json(
         {
           answer: "Mesaj çok uzun. Lütfen kısaltıp tekrar deneyin.",
@@ -55,9 +57,18 @@ export async function POST(req: Request) {
     } catch {
       return NextResponse.json(answerAssistant(""), { status: 400 });
     }
-    const message = stripControls(String(body.message || ""), 1200);
+    const message = stripControls(String(body.message || ""), 800);
     if (!message.trim()) {
       return NextResponse.json(answerAssistant(""));
+    }
+
+    if (looksLikePromptAbuse(message)) {
+      return NextResponse.json({
+        answer: "Üzgünüm, bu konuda yardımcı olamıyorum.",
+        suggestions: ["Siteler listesi", "Teklif nasıl alınır?"],
+        actions: inferActions("teklif"),
+        source: "local",
+      });
     }
 
     const inferred = inferActions(message);
@@ -65,6 +76,7 @@ export async function POST(req: Request) {
     const model = safeGroqModel(process.env.GROQ_MODEL);
 
     if (apiKey) {
+      // Never accept client "system" roles — only user/assistant, capped depth.
       const history = Array.isArray(body.history)
         ? body.history
             .filter(
@@ -74,10 +86,10 @@ export async function POST(req: Request) {
                 typeof t.content === "string" &&
                 t.content.trim()
             )
-            .slice(-8)
+            .slice(-6)
             .map((t) => ({
               role: t.role as "user" | "assistant",
-              content: stripControls(t.content, 1200),
+              content: stripControls(t.content, 800),
             }))
         : [];
 
@@ -87,7 +99,7 @@ export async function POST(req: Request) {
         const payload: Record<string, unknown> = {
           model,
           temperature: 0.45,
-          max_tokens: 480,
+          max_tokens: 360,
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
             ...history,

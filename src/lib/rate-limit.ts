@@ -46,3 +46,16 @@ export function clientKey(req: Request, prefix: string): string {
   const ip = (fwd || real || "local").slice(0, 64);
   return `${prefix}:${ip}`;
 }
+
+/** Minute + day quotas. Day key rolls with UTC date. */
+export function rateLimitStack(
+  req: Request,
+  prefix: string,
+  perMinute = 8,
+  perDay = 40
+): { ok: true } | { ok: false; retryAfter: number } {
+  const minute = rateLimit(clientKey(req, `${prefix}:m`), perMinute, 60_000);
+  if (!minute.ok) return minute;
+  const dayKey = `${prefix}:d:${new Date().toISOString().slice(0, 10)}`;
+  return rateLimit(clientKey(req, dayKey), perDay, 86_400_000);
+}

@@ -10,15 +10,17 @@ const ContentSecurityPolicy = [
   "object-src 'none'",
   "frame-ancestors 'self'",
   "form-action 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  // Portal: no unsafe-eval. Inline kept for Next/App Router hydration.
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://api.fontshare.com https://cdn.fontshare.com https://fonts.gstatic.com",
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
-  "connect-src 'self' https://api.groq.com https://api.resend.com https://api.web3forms.com https://threejs.org",
-  // Same-origin /demos/* + canlı embeds (Kumrucu / Junesun / Ascenta concepts)
-  "frame-src 'self' https://kumrucu-kale.vercel.app https://www.junesun.com.tr https://junesun.com.tr https://ascentastudio.com http://127.0.0.1:* http://localhost:*",
+  // Groq/Resend/Web3Forms are server-only — do not expose in browser connect-src.
+  "connect-src 'self'",
+  // Production embeds only (no localhost leftovers)
+  "frame-src 'self' https://kumrucu-kale.vercel.app https://www.junesun.com.tr https://junesun.com.tr https://ascentastudio.com",
   "upgrade-insecure-requests",
 ].join("; ");
 

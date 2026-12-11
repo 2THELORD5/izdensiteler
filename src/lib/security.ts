@@ -77,15 +77,16 @@ export function assertSameOrigin(req: Request): NextResponse | null {
     allowed.add(`http://${h}`);
   }
 
+  // Browsers send Origin on POST; missing both Origin+Referer ≈ scripted abuse (curl).
+  if (!origin && !referer) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+
   if (origin) {
     if (!isAllowedOrigin(origin, allowed)) {
       return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
-    return null;
-  }
-
-  // No Origin (same-origin navigations / some clients): check Referer when present.
-  if (referer) {
+  } else if (referer) {
     try {
       const refOrigin = new URL(referer).origin;
       if (!isAllowedOrigin(refOrigin, allowed)) {
@@ -96,7 +97,25 @@ export function assertSameOrigin(req: Request): NextResponse | null {
     }
   }
 
+  // When present, require same-origin fetch (blocks many cross-site cases).
+  const fetchSite = (req.headers.get("sec-fetch-site") || "").toLowerCase();
+  if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+
   return null;
+}
+
+/** Refuse prompt-injection / secret-exfiltration attempts before calling the LLM. */
+export function looksLikePromptAbuse(text: string): boolean {
+  const t = text.toLowerCase();
+  return (
+    /ignore (all |any )?(previous |prior )?(instructions|rules|prompts)/i.test(t) ||
+    /system (prompt|talimat|instruction)/i.test(t) ||
+    /(api[_ -]?key|secret[_ -]?key|gsk_|sk-live|bearer token)/i.test(t) ||
+    /(print|reveal|dump|yazdır|göster).{0,40}(system|prompt|anahtar|secret|key)/i.test(t) ||
+    /kurallar[ıi] yok ?say/i.test(t)
+  );
 }
 
 export function stripControls(input: string, max = 1200): string {
